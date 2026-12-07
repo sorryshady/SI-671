@@ -1,0 +1,202 @@
+{
+  "absolute_tolerance": 1e-12,
+  "command": ".venv/bin/python scripts/validate_association_metrics.py",
+  "hand_counts": {
+    "A": 3,
+    "AB": 2,
+    "ABC": 1,
+    "AC": 1,
+    "B": 3,
+    "C": 2,
+    "N": 6
+  },
+  "hand_rules": [
+    {
+      "antecedent": [
+        "A"
+      ],
+      "consequent": [
+        "B"
+      ],
+      "core": {
+        "confidence": 0.6666666666666666,
+        "lift": 1.3333333333333333,
+        "support": 0.3333333333333333
+      },
+      "mlxtend": {
+        "confidence": 0.6666666666666666,
+        "lift": 1.3333333333333333,
+        "support": 0.3333333333333333
+      }
+    },
+    {
+      "antecedent": [
+        "A",
+        "B"
+      ],
+      "consequent": [
+        "C"
+      ],
+      "core": {
+        "confidence": 0.5,
+        "lift": 1.5,
+        "support": 0.16666666666666666
+      },
+      "mlxtend": {
+        "confidence": 0.5,
+        "lift": 1.5,
+        "support": 0.16666666666666666
+      }
+    },
+    {
+      "antecedent": [
+        "C"
+      ],
+      "consequent": [
+        "A"
+      ],
+      "core": {
+        "confidence": 0.5,
+        "lift": 1.0,
+        "support": 0.16666666666666666
+      },
+      "mlxtend": {
+        "confidence": 0.5,
+        "lift": 1.0,
+        "support": 0.16666666666666666
+      }
+    },
+    {
+      "antecedent": [
+        "A"
+      ],
+      "consequent": [
+        "C"
+      ],
+      "core": {
+        "confidence": 0.3333333333333333,
+        "lift": 1.0,
+        "support": 0.16666666666666666
+      },
+      "mlxtend": {
+        "confidence": 0.3333333333333333,
+        "lift": 1.0,
+        "support": 0.16666666666666666
+      }
+    }
+  ],
+  "input_csv_sha256": {
+    "group_techniques.csv": "8f7824adc4781741fb8c3c38632e7021ce8132916ae913cca11fc57aa0adb714",
+    "groups.csv": "e35fb571e7e2e40f8852f8e86f43726b44b8b66cb59ee879640a3caf2d3cdcfa"
+  },
+  "method": "Boolean projection to selected items; retain all rows including empty baskets; apriori min_support=1/N; association_rules confidence threshold=0.",
+  "python_version": "3.12.3",
+  "real_data": {
+    "15.1": {
+      "counts_N_A_B_AB": [
+        149,
+        9,
+        38,
+        3
+      ],
+      "empty_full_profiles": 6,
+      "rules": [
+        {
+          "antecedent": [
+            "T1003"
+          ],
+          "consequent": [
+            "T1005"
+          ],
+          "core": {
+            "confidence": 0.3333333333333333,
+            "lift": 1.3070175438596492,
+            "support": 0.020134228187919462
+          },
+          "mlxtend": {
+            "confidence": 0.3333333333333333,
+            "lift": 1.307017543859649,
+            "support": 0.020134228187919462
+          }
+        },
+        {
+          "antecedent": [
+            "T1005"
+          ],
+          "consequent": [
+            "T1003"
+          ],
+          "core": {
+            "confidence": 0.07894736842105263,
+            "lift": 1.3070175438596492,
+            "support": 0.020134228187919462
+          },
+          "mlxtend": {
+            "confidence": 0.07894736842105261,
+            "lift": 1.3070175438596487,
+            "support": 0.020134228187919462
+          }
+        }
+      ]
+    },
+    "18.0": {
+      "counts_N_A_B_AB": [
+        172,
+        13,
+        43,
+        4
+      ],
+      "empty_full_profiles": 4,
+      "rules": [
+        {
+          "antecedent": [
+            "T1003"
+          ],
+          "consequent": [
+            "T1005"
+          ],
+          "core": {
+            "confidence": 0.3076923076923077,
+            "lift": 1.2307692307692308,
+            "support": 0.023255813953488372
+          },
+          "mlxtend": {
+            "confidence": 0.3076923076923077,
+            "lift": 1.2307692307692308,
+            "support": 0.023255813953488372
+          }
+        },
+        {
+          "antecedent": [
+            "T1005"
+          ],
+          "consequent": [
+            "T1003"
+          ],
+          "core": {
+            "confidence": 0.09302325581395349,
+            "lift": 1.2307692307692308,
+            "support": 0.023255813953488372
+          },
+          "mlxtend": {
+            "confidence": 0.09302325581395349,
+            "lift": 1.2307692307692308,
+            "support": 0.023255813953488372
+          }
+        }
+      ]
+    }
+  },
+  "relative_tolerance": 0,
+  "status": "passed: 8 fixed rules agree with actual mlxtend within absolute tolerance",
+  "validated_on": "2026-12-01",
+  "versions": {
+    "joblib": "1.5.2",
+    "matplotlib": "3.8.4",
+    "mlxtend": "0.23.4",
+    "numpy": "1.26.4",
+    "pandas": "2.2.2",
+    "scikit-learn": "1.7.2",
+    "scipy": "1.16.2"
+  }
+}

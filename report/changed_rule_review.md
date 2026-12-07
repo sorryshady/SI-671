@@ -1,0 +1,43 @@
+# What changed in 20 documented rules
+
+**Two catalog edits affected several rules.** Chimera and Confucius each had an active relationship to System Information Discovery (T1082) in v15.1. In v18.0 the same two relationship UUIDs point to Local Storage Discovery (T1680). Together these two edits explain the entire two-group decline in R18. Other reviewed rules changed confidence even when exactly the same groups still documented both techniques.
+
+## How to read the cases
+
+For a directed rule A → B, the fraction is **groups documenting both A and B / groups documenting A**. Each fraction uses only the 148 groups active in both releases. Fractions are shown in release order, v15.1 then v18.0. An arrow gives the direction of the conditional fraction. The snapshots contain no event sequence for these pairs.
+
+The review took one direction per pair from the fixed 111-pair cohort, choosing the larger absolute confidence change. It then took the ten largest increases and ten largest decreases. Exact fractions and technique IDs resolved ties. Each case names two groups selected by a rule fixed before inspection. Across cases those 40 examples cover 14 distinct groups. The examples explain particular records. They do not estimate the prevalence of reasons for changes across the catalog. [Selection and witness criteria](../memory%20bank/Robustness%20design.md)
+
+This qualitative review, dated December 2, 2026, checked the group and technique IDs, active relationship endpoints, relationship UUIDs, and citation metadata in both local MITRE STIX bundles for all 40 examples. It also checked group-level numerator and denominator gains and losses against the raw bundles. “Appears” and “disappears” below refer to qualifying direct links in those snapshots. External publications appear here only as citation metadata supplied by MITRE; those publications were not read and the underlying incidents were not verified. Full UUIDs and references can be looked up by case ID. [Case evidence](../results/changed_rule_dossiers.json) · [Release sources and hashes](../data/validation.json)
+
+## Ten confidence increases
+
+| Case and direction | Both / antecedent | What the records show |
+|---|---|---|
+| R01 · File and Directory Discovery → Tool | 22/41 → 27/43 | Lotus Blossom went from neither link to both. Its two new records cite the same Cisco Lotus Blossom report. Gamaredon already had the discovery link and gained the Tool link. These are two different ways to enter the numerator. |
+| R02 · System Information Discovery → Tool | 23/46 → 26/45 | FIN7 already had Tool and gained the discovery link. Confucius left the denominator when its existing discovery relationship changed target to T1680. Five groups entered the numerator and two left even as the denominator shrank by one. |
+| R03 · Web Protocols → Tool | 27/47 → 30/47 | The same 47 groups documented Web Protocols in both releases. Gamaredon and OilRig each gained a Tool link, accounting for two of the three numerator additions. Their records cite different publications. |
+| R04 · Scheduled Task → Tool | 30/44 → 35/47 | Sandworm Team already had Tool and gained Scheduled Task. Ember Bear switched from Tool only to Scheduled Task only. Ember Bear enlarged the denominator while contributing to neither numerator. |
+| R05 · File Deletion → Tool | 26/38 → 29/39 | Gamaredon acquired the Tool link while retaining File Deletion. Ember Bear newly qualified for the denominator after its v15.1 Tool link disappeared. Three groups entered the numerator even though only one entered the denominator. |
+| R06 · Windows Command Shell → Match Legitimate Resource Name or Location | 30/60 → 33/59 | Turla retained its shell link and gained the second technique. Its new record cites ESET's Lunar report. Ember Bear lost its shell link and gained the second technique, leaving the denominator. Three numerator additions and one denominator loss reinforced the increase. |
+| R07 · Valid Accounts → PowerShell | 22/34 → 26/37 | Indrik Spider already had PowerShell when its Valid Accounts record appeared. Scattered Spider went from neither link to both. The two groups add equally to the numerator despite different starting profiles. |
+| R08 · PowerShell → Remote System Discovery | 24/69 → 29/72 | APT41 acquired the discovery link while retaining PowerShell. CURIUM gained PowerShell alone, increasing only the denominator. The five new joint memberships outweighed dilution from the larger denominator. |
+| R09 · PowerShell → Remote Desktop Protocol | 24/69 → 29/72 | The fractions are identical to R08, but the first joint witness is Indrik Spider. Its new Remote Desktop Protocol relationship cites Mandiant UNC2165. CURIUM again enters only the denominator. Equal fractions can summarize different group changes. |
+| R10 · PowerShell → Match Legitimate Resource Name or Location | 31/69 → 36/72 | This numerator includes Turla's new link to the second technique. It is the same relationship that helped raise R06 for a different antecedent. CURIUM entered the PowerShell denominator without the second link. |
+
+## Ten confidence decreases
+
+| Case and direction | Both / antecedent | What the records show |
+|---|---|---|
+| R11 · File and Directory Discovery → System Information Discovery | 27/41 → 25/43 | Chimera retained File and Directory Discovery. Its other record changed target from T1082 to T1680, removing Chimera from the numerator. Lotus Blossom entered the denominator with File and Directory Discovery alone. |
+| R12 · Malicious Link → Spearphishing Link | 39/39 → 37/40 | Every antecedent group in the older release had both links. APT28 retained Malicious Link, while its former Spearphishing Link relationship UUID was absent from v18.0. Gamaredon gained Malicious Link alone. These changes broke the earlier 39-of-39 agreement. |
+| R13 · System Network Configuration Discovery → System Information Discovery | 27/35 → 26/37 | Chimera's same target edit removed it from this pair too. Lotus Blossom acquired the network configuration link alone. The net loss of one joint membership conceals one entrant and two departures. |
+| R14 · Scheduled Task → System Information Discovery | 24/44 → 23/47 | Sandworm Team's new Scheduled Task link actually added a joint membership. Ember Bear acquired Scheduled Task alone. Across all groups two joined and three left the numerator, so the first witnessed addition alone would give the wrong impression of the direction. |
+| R15 · Match Legitimate Resource Name or Location → Malicious File | 32/50 → 32/54 | OilRig already had Malicious File and joined the joint set when the antecedent appeared. Another joint group left, keeping the numerator at 32. Turla gained the antecedent alone. Growth in the denominator lowered confidence. |
+| R16 · Scheduled Task → Windows Command Shell | 32/44 → 32/47 | Exactly the same 32 groups documented both. Sandworm Team gained Scheduled Task alone. Ember Bear gained Scheduled Task and lost its shell link, also entering only the denominator. The full decline comes from three additional antecedent groups. |
+| R17 · PowerShell → Spearphishing Link | 28/69 → 26/72 | APT28 retained PowerShell and lost the same qualifying Spearphishing Link record seen in R12. CURIUM gained PowerShell only. Two joint departures and three new antecedent groups moved the fraction in the same direction. |
+| R18 · Web Protocols → System Information Discovery | 29/47 → 27/47 | Chimera and Confucius supply both joint departures. The old relationship UUIDs begin `c3556085` and `8135fc16`, respectively. Both remain active with their original source group in v18.0, but their targets are now T1680. The same 47 groups retained Web Protocols. |
+| R19 · Scheduled Task → Registry Run Keys / Startup Folder | 29/44 → 29/47 | Sandworm Team and Ember Bear each gained only the antecedent for this pair. None of the 29 joint groups entered or left. The same three extra Scheduled Task groups that lowered R16 also lowered this rule's confidence. |
+| R20 · System Network Configuration Discovery → Windows Command Shell | 27/35 → 27/37 | Lotus Blossom and Scattered Spider gained the antecedent alone. They account for the entire two-group increase in the denominator. All 27 original joint groups remained, so confidence fell without any joint-membership turnover. |
+
+R02, R11, R13 and R18 share evidence from the two retargeted discovery records. R16 and R19 share a denominator. Counting each rule as a separate case is appropriate for comparing fractions, but counting them as independent changes in threat behavior would give repeated catalog edits undue weight.

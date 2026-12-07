@@ -1,0 +1,6 @@
+{
+  "url": "https://raw.githubusercontent.com/mitre-attack/attack-stix-data/master/LICENSE.txt",
+  "sha256": "738144f7fb054722a4ef9d3367c51710341dc12fc574c6ac3a41daaaecd8bf5e",
+  "retrieved_on": "2026-12-03",
+  "scope": "Upstream license, distinct from original per-release notices in data/validation.json."
+}

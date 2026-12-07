@@ -1,0 +1,62 @@
+{
+  "checks": {
+    "csv_counts_reconciled": true,
+    "csv_endpoints_in_active_universes": true,
+    "csv_sorted_unique_rows": true,
+    "tests_passed": 2,
+    "two_runs_byte_identical": true
+  },
+  "command": "python3 scripts/reproduce_tables.py RAW_DIRECTORY",
+  "csv_sha256_first_run": {
+    "group_techniques.csv": "8f7824adc4781741fb8c3c38632e7021ce8132916ae913cca11fc57aa0adb714",
+    "groups.csv": "e35fb571e7e2e40f8852f8e86f43726b44b8b66cb59ee879640a3caf2d3cdcfa",
+    "techniques.csv": "5c64827d8a94c573001816faa8d638165ff91627bfbfa4aae76fe67e9636c6c3"
+  },
+  "csv_sha256_second_run": {
+    "group_techniques.csv": "8f7824adc4781741fb8c3c38632e7021ce8132916ae913cca11fc57aa0adb714",
+    "groups.csv": "e35fb571e7e2e40f8852f8e86f43726b44b8b66cb59ee879640a3caf2d3cdcfa",
+    "techniques.csv": "5c64827d8a94c573001816faa8d638165ff91627bfbfa4aae76fe67e9636c6c3"
+  },
+  "license_reference": "https://github.com/mitre-attack/attack-stix-data/blob/master/LICENSE.txt",
+  "python_version": "3.12.3",
+  "record_note": "Dated validation record; the CLI generates CSVs only and does not regenerate this JSON.",
+  "scope": "Offline ingestion only; no association-rule analysis.",
+  "sources": {
+    "15.1": {
+      "copyright_notices": [
+        "Copyright 2015-2024, The MITRE Corporation. MITRE ATT&CK and ATT&CK are registered trademarks of The MITRE Corporation."
+      ],
+      "counts": {
+        "direct_relationship_rows": 3387,
+        "groups": 149,
+        "objects": 21542,
+        "techniques": 637,
+        "unique_pairs": 3387,
+        "zero_degree_groups": 6,
+        "zero_degree_techniques": 216
+      },
+      "filename": "enterprise-attack-15.1.json",
+      "sha256": "a57988bffe402bb3e19d92dbe80a12143e1970b814e013e080f9df2fa5a3f6bc",
+      "url": "https://raw.githubusercontent.com/mitre-attack/attack-stix-data/master/enterprise-attack/enterprise-attack-15.1.json"
+    },
+    "18.0": {
+      "copyright_notices": [
+        "Copyright 2015-2025, The MITRE Corporation. MITRE ATT&CK and ATT&CK are registered trademarks of The MITRE Corporation."
+      ],
+      "counts": {
+        "direct_relationship_rows": 4362,
+        "groups": 172,
+        "objects": 24774,
+        "techniques": 691,
+        "unique_pairs": 4362,
+        "zero_degree_groups": 4,
+        "zero_degree_techniques": 203
+      },
+      "filename": "enterprise-attack-18.0.json",
+      "sha256": "ff94838b09edfe7d59eec1cd7af0a1e229c4bc0ae0bdfa98ad170aeec9c3e272",
+      "url": "https://raw.githubusercontent.com/mitre-attack/attack-stix-data/master/enterprise-attack/enterprise-attack-18.0.json"
+    }
+  },
+  "test_command": "python3 -m unittest discover -s tests -v",
+  "validated_on": "2026-12-01"
+}

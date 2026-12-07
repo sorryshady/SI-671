@@ -1,0 +1,592 @@
+{
+  "cache_reuse": {
+    "license_reference": "https://github.com/mitre-attack/attack-stix-data/blob/master/LICENSE.txt",
+    "license_source": {
+      "retrieved_on": "2026-12-03",
+      "scope": "Upstream license, distinct from original per-release notices in data/validation.json.",
+      "sha256": "738144f7fb054722a4ef9d3367c51710341dc12fc574c6ac3a41daaaecd8bf5e",
+      "url": "https://raw.githubusercontent.com/mitre-attack/attack-stix-data/master/LICENSE.txt"
+    },
+    "release_notices": {
+      "15.1": [
+        "Copyright 2015-2024, The MITRE Corporation. MITRE ATT&CK and ATT&CK are registered trademarks of The MITRE Corporation."
+      ],
+      "18.0": [
+        "Copyright 2015-2025, The MITRE Corporation. MITRE ATT&CK and ATT&CK are registered trademarks of The MITRE Corporation."
+      ]
+    },
+    "sources": {
+      "15.1": {
+        "bytes": 43474692,
+        "sha256": "a57988bffe402bb3e19d92dbe80a12143e1970b814e013e080f9df2fa5a3f6bc",
+        "status": "verified_cache",
+        "url": "https://raw.githubusercontent.com/mitre-attack/attack-stix-data/master/enterprise-attack/enterprise-attack-15.1.json"
+      },
+      "18.0": {
+        "bytes": 50778972,
+        "sha256": "ff94838b09edfe7d59eec1cd7af0a1e229c4bc0ae0bdfa98ad170aeec9c3e272",
+        "status": "verified_cache",
+        "url": "https://raw.githubusercontent.com/mitre-attack/attack-stix-data/master/enterprise-attack/enterprise-attack-18.0.json"
+      }
+    }
+  },
+  "candidate": "/private/var/folders/dd/7ms5bbc54lv6jqmspk1h54800000gn/T/si671-clean-iil7x76f/candidate",
+  "comparisons": [
+    {
+      "actual_sha256": "8f7824adc4781741fb8c3c38632e7021ce8132916ae913cca11fc57aa0adb714",
+      "comparison": "exact_manifest_hash",
+      "expected_sha256": "8f7824adc4781741fb8c3c38632e7021ce8132916ae913cca11fc57aa0adb714",
+      "passed": true,
+      "path": "data/processed/group_techniques.csv"
+    },
+    {
+      "actual_sha256": "e35fb571e7e2e40f8852f8e86f43726b44b8b66cb59ee879640a3caf2d3cdcfa",
+      "comparison": "exact_manifest_hash",
+      "expected_sha256": "e35fb571e7e2e40f8852f8e86f43726b44b8b66cb59ee879640a3caf2d3cdcfa",
+      "passed": true,
+      "path": "data/processed/groups.csv"
+    },
+    {
+      "actual_sha256": "5c64827d8a94c573001816faa8d638165ff91627bfbfa4aae76fe67e9636c6c3",
+      "comparison": "exact_manifest_hash",
+      "expected_sha256": "5c64827d8a94c573001816faa8d638165ff91627bfbfa4aae76fe67e9636c6c3",
+      "passed": true,
+      "path": "data/processed/techniques.csv"
+    },
+    {
+      "actual_sha256": "cbaba22f7cdb9b36205bffeedd7a6979d8603893b61c22f41a3cf6f98145ba5b",
+      "comparison": "exact_bytes",
+      "expected_sha256": "cbaba22f7cdb9b36205bffeedd7a6979d8603893b61c22f41a3cf6f98145ba5b",
+      "normalized_sha256": "cbaba22f7cdb9b36205bffeedd7a6979d8603893b61c22f41a3cf6f98145ba5b",
+      "passed": true,
+      "path": "results/changed_rule_dossiers.json"
+    },
+    {
+      "actual_sha256": "9a308d2ef8c8a1dfc4645f066d3eeb576ff931368f134b2a6f887383b7cf246b",
+      "comparison": "exact_bytes",
+      "expected_sha256": "9a308d2ef8c8a1dfc4645f066d3eeb576ff931368f134b2a6f887383b7cf246b",
+      "normalized_sha256": "9a308d2ef8c8a1dfc4645f066d3eeb576ff931368f134b2a6f887383b7cf246b",
+      "passed": true,
+      "path": "results/community_contributions.csv"
+    },
+    {
+      "actual_sha256": "bb7c9b2f4d25d4322c41185cf3fcae4c19559f9c76c05c8eb7af4b000effcf52",
+      "comparison": "exact_bytes",
+      "expected_sha256": "bb7c9b2f4d25d4322c41185cf3fcae4c19559f9c76c05c8eb7af4b000effcf52",
+      "normalized_sha256": "bb7c9b2f4d25d4322c41185cf3fcae4c19559f9c76c05c8eb7af4b000effcf52",
+      "passed": true,
+      "path": "results/community_membership.csv"
+    },
+    {
+      "actual_sha256": "6267b025646d9842fec38d6e7bf6891abf10495bfa1f25fcac4cd7e89fb735d1",
+      "comparison": "exact_bytes",
+      "expected_sha256": "6267b025646d9842fec38d6e7bf6891abf10495bfa1f25fcac4cd7e89fb735d1",
+      "normalized_sha256": "6267b025646d9842fec38d6e7bf6891abf10495bfa1f25fcac4cd7e89fb735d1",
+      "passed": true,
+      "path": "results/community_null.csv"
+    },
+    {
+      "actual_sha256": "28ecfa88db3c7495cb92d1d3156cb60dabf6c52ac7af6666413ac4401f7b5fd6",
+      "comparison": "exact_bytes",
+      "expected_sha256": "28ecfa88db3c7495cb92d1d3156cb60dabf6c52ac7af6666413ac4401f7b5fd6",
+      "normalized_sha256": "28ecfa88db3c7495cb92d1d3156cb60dabf6c52ac7af6666413ac4401f7b5fd6",
+      "passed": true,
+      "path": "results/community_summary.json"
+    },
+    {
+      "actual_sha256": "b2bd07f3e5732dc71e4649efb2f8b31214dd3b801ed5c2194aa4bcbd95b2d187",
+      "comparison": "exact_bytes",
+      "expected_sha256": "b2bd07f3e5732dc71e4649efb2f8b31214dd3b801ed5c2194aa4bcbd95b2d187",
+      "normalized_sha256": "b2bd07f3e5732dc71e4649efb2f8b31214dd3b801ed5c2194aa4bcbd95b2d187",
+      "passed": true,
+      "path": "results/pair_decomposition.csv"
+    },
+    {
+      "actual_sha256": "b137faf8c9e1c15a5fd9d965243007cb3fb7a444ffaf6e302f7c64123768e77d",
+      "comparison": "exact_bytes",
+      "expected_sha256": "b137faf8c9e1c15a5fd9d965243007cb3fb7a444ffaf6e302f7c64123768e77d",
+      "normalized_sha256": "b137faf8c9e1c15a5fd9d965243007cb3fb7a444ffaf6e302f7c64123768e77d",
+      "passed": true,
+      "path": "results/pair_null.csv"
+    },
+    {
+      "actual_sha256": "edc08c5ae6295f070dcfb66be24e080bacc52103d5be8cbb19c37fed53479cf2",
+      "comparison": "exact_bytes",
+      "expected_sha256": "edc08c5ae6295f070dcfb66be24e080bacc52103d5be8cbb19c37fed53479cf2",
+      "normalized_sha256": "edc08c5ae6295f070dcfb66be24e080bacc52103d5be8cbb19c37fed53479cf2",
+      "passed": true,
+      "path": "results/pair_null_summary.json"
+    },
+    {
+      "actual_sha256": "fc64fa9a64e20a737e63fd4c903c96b0daefb1ef592aa9fb40e4e3ec5d5fb8e6",
+      "comparison": "exact_bytes",
+      "expected_sha256": "fc64fa9a64e20a737e63fd4c903c96b0daefb1ef592aa9fb40e4e3ec5d5fb8e6",
+      "normalized_sha256": "fc64fa9a64e20a737e63fd4c903c96b0daefb1ef592aa9fb40e4e3ec5d5fb8e6",
+      "passed": true,
+      "path": "results/pair_null_traces.json"
+    },
+    {
+      "actual_sha256": "607e61f4da63e4a1a1fc2465c7e861001630db2b429f187aa1da63ff71ae4b55",
+      "comparison": "exact_bytes",
+      "expected_sha256": "607e61f4da63e4a1a1fc2465c7e861001630db2b429f187aa1da63ff71ae4b55",
+      "normalized_sha256": "607e61f4da63e4a1a1fc2465c7e861001630db2b429f187aa1da63ff71ae4b55",
+      "passed": true,
+      "path": "results/pair_summary.json"
+    },
+    {
+      "actual_sha256": "2f98e7b2447244d2b9c923f3d7397a632ad9feed56da8cf3c0b45cad9ca1a84b",
+      "comparison": "exact_bytes",
+      "expected_sha256": "2f98e7b2447244d2b9c923f3d7397a632ad9feed56da8cf3c0b45cad9ca1a84b",
+      "normalized_sha256": "2f98e7b2447244d2b9c923f3d7397a632ad9feed56da8cf3c0b45cad9ca1a84b",
+      "passed": true,
+      "path": "results/robustness_crosswalk.csv"
+    },
+    {
+      "actual_sha256": "d329ae1e462a465703f3f95cb66f88b37ed5092f21a445723859d115b0222e48",
+      "comparison": "validated exact actual command; replaced only raw-directory argument with baseline",
+      "expected_sha256": "010561dc04d640fcbaf04be361d7d8c40a97cabe55af4cf7b4e08825114e0056",
+      "normalized_sha256": "010561dc04d640fcbaf04be361d7d8c40a97cabe55af4cf7b4e08825114e0056",
+      "passed": true,
+      "path": "results/robustness_summary.json"
+    },
+    {
+      "actual_sha256": "67c6c8332743b9f429eff7c19fa1a6c459ca4aa7268e6c2f5a255829a7f08fa0",
+      "comparison": "exact_bytes",
+      "expected_sha256": "67c6c8332743b9f429eff7c19fa1a6c459ca4aa7268e6c2f5a255829a7f08fa0",
+      "normalized_sha256": "67c6c8332743b9f429eff7c19fa1a6c459ca4aa7268e6c2f5a255829a7f08fa0",
+      "passed": true,
+      "path": "results/rule_bootstrap.csv"
+    },
+    {
+      "actual_sha256": "c1b23c6201088ff8da2c9d7e07a50d84bbe487894a8f1b7e1f2eef45abce3f72",
+      "comparison": "exact_bytes",
+      "expected_sha256": "c1b23c6201088ff8da2c9d7e07a50d84bbe487894a8f1b7e1f2eef45abce3f72",
+      "normalized_sha256": "c1b23c6201088ff8da2c9d7e07a50d84bbe487894a8f1b7e1f2eef45abce3f72",
+      "passed": true,
+      "path": "results/rule_bootstrap_summary.json"
+    },
+    {
+      "actual_sha256": "4f58ee400666f8cc8ebd5521b876fdbe790f1795472594bf574904d243a6e545",
+      "comparison": "exact_bytes",
+      "expected_sha256": "4f58ee400666f8cc8ebd5521b876fdbe790f1795472594bf574904d243a6e545",
+      "normalized_sha256": "4f58ee400666f8cc8ebd5521b876fdbe790f1795472594bf574904d243a6e545",
+      "passed": true,
+      "path": "report/figures/rule_bootstrap.png"
+    },
+    {
+      "actual_sha256": "f953892b6e7435020ac48110e16d62a3f517d266021238a6ef8f921456ad9b04",
+      "comparison": "validated actual run validated_on; replaced only with validated historical date",
+      "expected_sha256": "1fb7c6e3fd5d4d19e742d9c602788ab42af2b78fce9ba34f296caf6494a50df2",
+      "normalized_sha256": "1fb7c6e3fd5d4d19e742d9c602788ab42af2b78fce9ba34f296caf6494a50df2",
+      "passed": true,
+      "path": "data/association_validation.json"
+    }
+  ],
+  "fresh_download": {
+    "license_reference": "https://github.com/mitre-attack/attack-stix-data/blob/master/LICENSE.txt",
+    "license_source": {
+      "retrieved_on": "2026-12-03",
+      "scope": "Upstream license, distinct from original per-release notices in data/validation.json.",
+      "sha256": "738144f7fb054722a4ef9d3367c51710341dc12fc574c6ac3a41daaaecd8bf5e",
+      "url": "https://raw.githubusercontent.com/mitre-attack/attack-stix-data/master/LICENSE.txt"
+    },
+    "release_notices": {
+      "15.1": [
+        "Copyright 2015-2024, The MITRE Corporation. MITRE ATT&CK and ATT&CK are registered trademarks of The MITRE Corporation."
+      ],
+      "18.0": [
+        "Copyright 2015-2025, The MITRE Corporation. MITRE ATT&CK and ATT&CK are registered trademarks of The MITRE Corporation."
+      ]
+    },
+    "sources": {
+      "15.1": {
+        "bytes": 43474692,
+        "sha256": "a57988bffe402bb3e19d92dbe80a12143e1970b814e013e080f9df2fa5a3f6bc",
+        "status": "downloaded",
+        "url": "https://raw.githubusercontent.com/mitre-attack/attack-stix-data/master/enterprise-attack/enterprise-attack-15.1.json"
+      },
+      "18.0": {
+        "bytes": 50778972,
+        "sha256": "ff94838b09edfe7d59eec1cd7af0a1e229c4bc0ae0bdfa98ad170aeec9c3e272",
+        "status": "downloaded",
+        "url": "https://raw.githubusercontent.com/mitre-attack/attack-stix-data/master/enterprise-attack/enterprise-attack-18.0.json"
+      }
+    }
+  },
+  "input_inventory_sha256": {
+    "data/validation.json": "b8528e1c08324f0855908a307ec67a31e4845261ddeb6d2e03d58011e01b1629",
+    "memory bank/Community design.md": "0494435a999cbb7efb29acce603e2af4036dbba68a42b91f849cfa3c4f674e89",
+    "memory bank/Pair null design.md": "f4be16a972dd8dadb26f6ec209782c0e0a84544cb0f5c94199f26e21d9b19d0e",
+    "memory bank/Robustness design.md": "d46ad6ff1779abc6b0a71d8fa31ba26eb963098bdf7b6c6198a9109a5ec72049",
+    "memory bank/Rule bootstrap design.md": "f949e5f3daed67860e691bcb14932a015107b7820428b21d6d273896eb7ce98f",
+    "notebooks/pair_inspection.ipynb": "62ebbcf6c46b9b49d0a17d22123941d0a1bea3cfe3d862d571b99cad4d351339",
+    "requirements-analysis.txt": "5eef55e7fc17af7e5e7a1d3dfd46d4ed9d97ad16278d4ac5934821afb3178fe5",
+    "requirements-reproduce.txt": "ed8d54ddf1f27a7ef39ee86ba63e635949ce3084e694c8410f40b4d3c740269c",
+    "requirements-validation.txt": "cbc1b0261df7d0d4478ccca3e344140a8a4457a8181481d7b6d44f13f481d3be",
+    "scripts/MITRE-LICENSE.txt": "738144f7fb054722a4ef9d3367c51710341dc12fc574c6ac3a41daaaecd8bf5e",
+    "scripts/association_metrics.py": "57ad8d735af63d79f513bc0ba461a9d9cd4867929e223439968b09b625e4592a",
+    "scripts/bootstrap_rules.py": "3f4172f467845bceb5e1d557ee7a2e3296ebe51b37d6d7ef156cd967fddbe5b9",
+    "scripts/clean_reproduce.py": "a992aed99afd43c759f42603f2d9c03c1767f8edad56cb37d22a0f731fe3fb8f",
+    "scripts/communities.py": "2ac4601f9134cd975fb7f4bf7d2fa2ddfa9312ec2eb1dfeb596a228bfb4da675",
+    "scripts/decompose_pairs.py": "fcbd7676ceed7cc4ee294cca60710986475ad173e55643c8a9413f246a66cd3a",
+    "scripts/download_sources.py": "85f4262b900511b49d61de9fbd0385527b11871261fc2439fe3aed2b7de35fc3",
+    "scripts/execute_notebook.py": "cb0e1345dda6068c8b7930d362790a6c38dc71be4dd0d0d76e8fcc230e6cde1d",
+    "scripts/inspect_pair.py": "c43076352359505367cb8e8da35b324035ca885e360bdff8e0d49d4413a33b10",
+    "scripts/license_source.json": "9fb61937dfaf2b1d0c91486733522187738acb5c31c2987e5121080f5feb8380",
+    "scripts/pair_null.py": "b7399e34614ce65e374f7cefd02a47b546e41da78f916b38cd7eaf2deb2e367e",
+    "scripts/reproduce_tables.py": "ab8d17b9f1dc3fc2d9382678c0487d37a42bdb4ce6a76240a4085892d2710754",
+    "scripts/robustness.py": "ded3135e5e0dccabb8cbbdf761659d028a891783e53067958dd658c615bc3be5",
+    "scripts/validate_association_metrics.py": "a05c4bff5532147efbfe540d0f42a5da9a2aec9c5239237f464e5d2e1fb57eb3",
+    "tests/test_association_metrics.py": "f5836c8c91843dc1460d66cdcf7e92fa80d8152e775defa5bfb5562d2150914e",
+    "tests/test_bootstrap_rules.py": "1acfa482c6776f3d083f642a241d462c6220025b016af075506bf4d59a1c1b78",
+    "tests/test_communities.py": "44bbc0162a38eba4136341254359bdd9a8b7b4c67fd32ab0a7f9d67fc2c016bf",
+    "tests/test_decompose_pairs.py": "6acd91b3ac8cefaf89f5acd049271e4a39f914cd8dcfb94659d2ee6775b04e51",
+    "tests/test_delivery.py": "e7909462e6ea88b1cd49919bb267d9895afba805850b9253716c92da4f9ca106",
+    "tests/test_pair_null.py": "bc0f7de7220ae81e407da1c8a8a6bb92db8bb2fde76591ff4c6bb20f7f6302f5",
+    "tests/test_reproduce_tables.py": "e7e802e0b58de6b3222f12bdbf8c9ac5183742adc3eece5287a810c6cebdbe38",
+    "tests/test_robustness.py": "2e4b3a1e277b74ee02eaa5b83d909aed943e5fb401781bf55b064ba9cde217f8"
+  },
+  "isolation_before_run": {
+    "allowlist": "scripts/tests/requirements/cleared notebook, four original designs from frozen Git base, attribution-removed data/validation.json only",
+    "cleared_notebook_outputs": true,
+    "forbidden_generated_inputs_absent": true,
+    "raw_directory_empty": true,
+    "references_outside_candidate": true
+  },
+  "notebook": {
+    "evidence": {
+      "count_decomposition": {
+        "catalog": 2,
+        "common_links": -2,
+        "delta": 0
+      },
+      "explanation": "T1204.001 / T1566.002: full documented counts 39 \u2192 39; common-group counts 39 \u2192 37. Net count change +0 = catalog contribution +2 + common-link contribution -2. Metrics use their labeled denominators; count bookkeeping zeros do not replace unavailable metrics. Null quantiles exist only for the fixed selected cohort and are not confidence intervals or significance tests. Documentation change does not establish behavioral change.",
+      "matched_eligible": true,
+      "null": {
+        "15.1": {
+          "diagnostics_passed": true,
+          "null_mean": 16.89453125,
+          "q95": 21,
+          "status": "fixed_cohort_empirical_reference",
+          "strict_observed_gt_q95": true
+        },
+        "18.0": {
+          "diagnostics_passed": true,
+          "null_mean": 18.5859375,
+          "q95": 23,
+          "status": "fixed_cohort_empirical_reference",
+          "strict_observed_gt_q95": true
+        }
+      },
+      "pair": [
+        "T1204.001",
+        "T1566.002"
+      ],
+      "releases": {
+        "15.1": {
+          "catalog_available": true,
+          "full_group_denominator": 149,
+          "full_metrics": {
+            "lift": 3.6341463414634148,
+            "status": "available",
+            "support": 0.26174496644295303
+          },
+          "full_pair_count": 39,
+          "matched_group_denominator": 148,
+          "matched_metrics": {
+            "lift": 3.6097560975609757,
+            "status": "available",
+            "support": 0.2635135135135135
+          },
+          "matched_pair_count": 39,
+          "names": {
+            "T1204.001": "Malicious Link",
+            "T1566.002": "Spearphishing Link"
+          }
+        },
+        "18.0": {
+          "catalog_available": true,
+          "full_group_denominator": 172,
+          "full_metrics": {
+            "lift": 3.3191489361702127,
+            "status": "available",
+            "support": 0.22674418604651161
+          },
+          "full_pair_count": 39,
+          "matched_group_denominator": 148,
+          "matched_metrics": {
+            "lift": 3.51025641025641,
+            "status": "available",
+            "support": 0.25
+          },
+          "matched_pair_count": 37,
+          "names": {
+            "T1204.001": "Malicious Link",
+            "T1566.002": "Spearphishing Link"
+          }
+        }
+      }
+    },
+    "executed_code_cells": 4,
+    "kernel_executable": "/private/var/folders/dd/7ms5bbc54lv6jqmspk1h54800000gn/T/si671-clean-iil7x76f/candidate/.venv/bin/python",
+    "kernel_prefix": "/private/var/folders/dd/7ms5bbc54lv6jqmspk1h54800000gn/T/si671-clean-iil7x76f/candidate/.venv",
+    "pair": [
+      "T1204.001",
+      "T1566.002"
+    ],
+    "semantic_checks": "passed"
+  },
+  "raw_directory": "/private/var/folders/dd/7ms5bbc54lv6jqmspk1h54800000gn/T/si671-clean-iil7x76f/raw",
+  "reference_commit": "49e8b7ec809663e197af1d91486b8f546b5c5f0e",
+  "runtime": {
+    "base_prefix": "/Library/Frameworks/Python.framework/Versions/3.12",
+    "executable": "/private/var/folders/dd/7ms5bbc54lv6jqmspk1h54800000gn/T/si671-clean-iil7x76f/candidate/.venv/bin/python",
+    "packages": {
+      "appnope": "1.0.0",
+      "asttokens": "3.0.2",
+      "attrs": "26.1.0",
+      "certifi": "2024.2.2",
+      "comm": "0.2.3",
+      "contourpy": "1.2.1",
+      "cycler": "0.12.1",
+      "debugpy": "1.8.22",
+      "executing": "2.3.0",
+      "fastjsonschema": "2.22.3",
+      "fonttools": "4.51.0",
+      "ipykernel": "7.1.0",
+      "ipython": "9.19.1",
+      "ipython_pygments_lexers": "1.2.0",
+      "jedi": "0.20.1",
+      "joblib": "1.5.2",
+      "jsonschema": "4.26.0",
+      "jsonschema-specifications": "2025.9.1",
+      "jupyter_client": "8.10.0",
+      "jupyter_core": "5.9.1",
+      "kiwisolver": "1.4.5",
+      "matplotlib": "3.8.4",
+      "matplotlib-inline": "0.2.2",
+      "mlxtend": "0.23.4",
+      "nbclient": "0.10.2",
+      "nbformat": "5.10.4",
+      "nest-asyncio": "1.6.0",
+      "networkx": "3.4.2",
+      "numpy": "1.26.4",
+      "packaging": "25.0",
+      "pandas": "2.2.2",
+      "parso": "0.8.7",
+      "pexpect": "4.9.0",
+      "pillow": "10.2.0",
+      "pip": "24.0",
+      "platformdirs": "4.14.9",
+      "prompt_toolkit": "3.0.53",
+      "psutil": "7.2.2",
+      "ptyprocess": "0.7.0",
+      "pure_eval": "0.2.4",
+      "pygments": "2.21.0",
+      "pyparsing": "3.1.2",
+      "python-dateutil": "2.9.0.post0",
+      "pytz": "2024.1",
+      "pyzmq": "27.3.0",
+      "referencing": "0.37.0",
+      "rpds-py": "2026.9.1",
+      "scikit-learn": "1.7.2",
+      "scipy": "1.16.2",
+      "six": "1.16.0",
+      "stack-data": "0.6.3",
+      "threadpoolctl": "3.6.0",
+      "tornado": "6.6.2",
+      "traitlets": "5.16.1",
+      "typing_extensions": "4.16.0",
+      "tzdata": "2024.1",
+      "wcwidth": "0.9.6"
+    },
+    "prefix": "/private/var/folders/dd/7ms5bbc54lv6jqmspk1h54800000gn/T/si671-clean-iil7x76f/candidate/.venv",
+    "python": "3.12.3",
+    "sys_path": [
+      "",
+      "/Library/Frameworks/Python.framework/Versions/3.12/lib/python312.zip",
+      "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12",
+      "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/lib-dynload",
+      "/private/var/folders/dd/7ms5bbc54lv6jqmspk1h54800000gn/T/si671-clean-iil7x76f/candidate/.venv/lib/python3.12/site-packages"
+    ],
+    "user_site_enabled": false
+  },
+  "scientific_artifacts_passed": 19,
+  "stages": [
+    {
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.12/bin/python3",
+        "-m",
+        "venv",
+        "/private/var/folders/dd/7ms5bbc54lv6jqmspk1h54800000gn/T/si671-clean-iil7x76f/candidate/.venv"
+      ],
+      "log": "/private/var/folders/dd/7ms5bbc54lv6jqmspk1h54800000gn/T/si671-clean-iil7x76f/logs/venv.log",
+      "name": "venv",
+      "returncode": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_tail": ""
+    },
+    {
+      "command": [
+        "/private/var/folders/dd/7ms5bbc54lv6jqmspk1h54800000gn/T/si671-clean-iil7x76f/candidate/.venv/bin/python",
+        "-m",
+        "pip",
+        "install",
+        "-r",
+        "requirements-reproduce.txt"
+      ],
+      "log": "/private/var/folders/dd/7ms5bbc54lv6jqmspk1h54800000gn/T/si671-clean-iil7x76f/logs/install.log",
+      "name": "install",
+      "returncode": 0,
+      "stdout_sha256": "c5c821b92a215e7d900a5a7587c059356f8bc9001490eec09eebc303c25af078",
+      "stdout_tail": "ormat, nbclient\nSuccessfully installed appnope-1.0.0 asttokens-3.0.2 attrs-26.1.0 certifi-2024.2.2 comm-0.2.3 contourpy-1.2.1 cycler-0.12.1 debugpy-1.8.22 executing-2.3.0 fastjsonschema-2.22.3 fonttools-4.51.0 ipykernel-7.1.0 ipython-9.19.1 ipython-pygments-lexers-1.2.0 jedi-0.20.1 joblib-1.5.2 jsonschema-4.26.0 jsonschema-specifications-2025.9.1 jupyter-client-8.10.0 jupyter-core-5.9.1 kiwisolver-1.4.5 matplotlib-3.8.4 matplotlib-inline-0.2.2 mlxtend-0.23.4 nbclient-0.10.2 nbformat-5.10.4 nest-asyncio-1.6.0 networkx-3.4.2 numpy-1.26.4 packaging-25.0 pandas-2.2.2 parso-0.8.7 pexpect-4.9.0 pillow-10.2.0 platformdirs-4.14.9 prompt_toolkit-3.0.53 psutil-7.2.2 ptyprocess-0.7.0 pure-eval-0.2.4 pygments-2.21.0 pyparsing-3.1.2 python-dateutil-2.9.0.post0 pytz-2024.1 pyzmq-27.3.0 referencing-0.37.0 rpds-py-2026.9.1 scikit-learn-1.7.2 scipy-1.16.2 six-1.16.0 stack_data-0.6.3 threadpoolctl-3.6.0 tornado-6.6.2 traitlets-5.16.1 typing-extensions-4.16.0 tzdata-2024.1 wcwidth-0.9.6\n\n[notice] A new release of pip is available: 24.0 -> 26.3\n[notice] To update, run: /private/var/folders/dd/7ms5bbc54lv6jqmspk1h54800000gn/T/si671-clean-iil7x76f/candidate/.venv/bin/python -m pip install --upgrade pip\n"
+    },
+    {
+      "command": [
+        "/private/var/folders/dd/7ms5bbc54lv6jqmspk1h54800000gn/T/si671-clean-iil7x76f/candidate/.venv/bin/python",
+        "-c",
+        "import importlib.metadata as m,json,sys,site,platform; print(json.dumps({'python':platform.python_version(),'executable':sys.executable,'prefix':sys.prefix,'base_prefix':sys.base_prefix,'user_site_enabled':site.ENABLE_USER_SITE,'sys_path':sys.path,'packages':{d.metadata['Name'].lower():d.version for d in m.distributions()}}))"
+      ],
+      "log": "/private/var/folders/dd/7ms5bbc54lv6jqmspk1h54800000gn/T/si671-clean-iil7x76f/logs/runtime.log",
+      "name": "runtime",
+      "returncode": 0,
+      "stdout_sha256": "4b770e4e919a69304c9dd191ecd2d0fb41d9c9563c8eefd67ebe4c8bc33be5e0",
+      "stdout_tail": "ect\": \"4.9.0\", \"tzdata\": \"2024.1\", \"nest-asyncio\": \"1.6.0\", \"ptyprocess\": \"0.7.0\", \"ipython\": \"9.19.1\", \"scikit-learn\": \"1.7.2\", \"pygments\": \"2.21.0\", \"prompt_toolkit\": \"3.0.53\", \"jsonschema-specifications\": \"2025.9.1\", \"pyzmq\": \"27.3.0\", \"pip\": \"24.0\", \"jsonschema\": \"4.26.0\", \"six\": \"1.16.0\", \"pandas\": \"2.2.2\", \"networkx\": \"3.4.2\", \"matplotlib-inline\": \"0.2.2\", \"pytz\": \"2024.1\", \"platformdirs\": \"4.14.9\", \"traitlets\": \"5.16.1\", \"jedi\": \"0.20.1\", \"ipython_pygments_lexers\": \"1.2.0\", \"fonttools\": \"4.51.0\", \"numpy\": \"1.26.4\", \"pyparsing\": \"3.1.2\", \"nbformat\": \"5.10.4\", \"contourpy\": \"1.2.1\", \"stack-data\": \"0.6.3\", \"pillow\": \"10.2.0\", \"nbclient\": \"0.10.2\", \"appnope\": \"1.0.0\", \"fastjsonschema\": \"2.22.3\", \"python-dateutil\": \"2.9.0.post0\", \"matplotlib\": \"3.8.4\", \"jupyter_client\": \"8.10.0\", \"jupyter_core\": \"5.9.1\", \"certifi\": \"2024.2.2\", \"packaging\": \"25.0\", \"pure_eval\": \"0.2.4\", \"cycler\": \"0.12.1\", \"referencing\": \"0.37.0\", \"mlxtend\": \"0.23.4\", \"rpds-py\": \"2026.9.1\", \"attrs\": \"26.1.0\", \"executing\": \"2.3.0\", \"debugpy\": \"1.8.22\", \"typing_extensions\": \"4.16.0\", \"asttokens\": \"3.0.2\", \"scipy\": \"1.16.2\", \"wcwidth\": \"0.9.6\", \"psutil\": \"7.2.2\", \"parso\": \"0.8.7\", \"joblib\": \"1.5.2\", \"comm\": \"0.2.3\"}}\n"
+    },
+    {
+      "command": [
+        "/private/var/folders/dd/7ms5bbc54lv6jqmspk1h54800000gn/T/si671-clean-iil7x76f/candidate/.venv/bin/python",
+        "scripts/download_sources.py",
+        "/private/var/folders/dd/7ms5bbc54lv6jqmspk1h54800000gn/T/si671-clean-iil7x76f/raw"
+      ],
+      "log": "/private/var/folders/dd/7ms5bbc54lv6jqmspk1h54800000gn/T/si671-clean-iil7x76f/logs/download.log",
+      "name": "download",
+      "returncode": 0,
+      "stdout_sha256": "1cbb14bc34032b6ab26dc718dce16b9c6bb9b4c0a6c3e5671bfb005db49ed876",
+      "stdout_tail": "Upstream license, distinct from original per-release notices in data/validation.json.\",\n    \"sha256\": \"738144f7fb054722a4ef9d3367c51710341dc12fc574c6ac3a41daaaecd8bf5e\",\n    \"url\": \"https://raw.githubusercontent.com/mitre-attack/attack-stix-data/master/LICENSE.txt\"\n  },\n  \"release_notices\": {\n    \"15.1\": [\n      \"Copyright 2015-2024, The MITRE Corporation. MITRE ATT&CK and ATT&CK are registered trademarks of The MITRE Corporation.\"\n    ],\n    \"18.0\": [\n      \"Copyright 2015-2025, The MITRE Corporation. MITRE ATT&CK and ATT&CK are registered trademarks of The MITRE Corporation.\"\n    ]\n  },\n  \"sources\": {\n    \"15.1\": {\n      \"bytes\": 43474692,\n      \"sha256\": \"a57988bffe402bb3e19d92dbe80a12143e1970b814e013e080f9df2fa5a3f6bc\",\n      \"status\": \"downloaded\",\n      \"url\": \"https://raw.githubusercontent.com/mitre-attack/attack-stix-data/master/enterprise-attack/enterprise-attack-15.1.json\"\n    },\n    \"18.0\": {\n      \"bytes\": 50778972,\n      \"sha256\": \"ff94838b09edfe7d59eec1cd7af0a1e229c4bc0ae0bdfa98ad170aeec9c3e272\",\n      \"status\": \"downloaded\",\n      \"url\": \"https://raw.githubusercontent.com/mitre-attack/attack-stix-data/master/enterprise-attack/enterprise-attack-18.0.json\"\n    }\n  }\n}\n"
+    },
+    {
+      "command": [
+        "/private/var/folders/dd/7ms5bbc54lv6jqmspk1h54800000gn/T/si671-clean-iil7x76f/candidate/.venv/bin/python",
+        "scripts/download_sources.py",
+        "/private/var/folders/dd/7ms5bbc54lv6jqmspk1h54800000gn/T/si671-clean-iil7x76f/raw"
+      ],
+      "log": "/private/var/folders/dd/7ms5bbc54lv6jqmspk1h54800000gn/T/si671-clean-iil7x76f/logs/cache.log",
+      "name": "cache",
+      "returncode": 0,
+      "stdout_sha256": "fa903947a99c05c5e2ada0df52c54eefd4f0517573dfe7c25d09114a3c0d41c8",
+      "stdout_tail": " license, distinct from original per-release notices in data/validation.json.\",\n    \"sha256\": \"738144f7fb054722a4ef9d3367c51710341dc12fc574c6ac3a41daaaecd8bf5e\",\n    \"url\": \"https://raw.githubusercontent.com/mitre-attack/attack-stix-data/master/LICENSE.txt\"\n  },\n  \"release_notices\": {\n    \"15.1\": [\n      \"Copyright 2015-2024, The MITRE Corporation. MITRE ATT&CK and ATT&CK are registered trademarks of The MITRE Corporation.\"\n    ],\n    \"18.0\": [\n      \"Copyright 2015-2025, The MITRE Corporation. MITRE ATT&CK and ATT&CK are registered trademarks of The MITRE Corporation.\"\n    ]\n  },\n  \"sources\": {\n    \"15.1\": {\n      \"bytes\": 43474692,\n      \"sha256\": \"a57988bffe402bb3e19d92dbe80a12143e1970b814e013e080f9df2fa5a3f6bc\",\n      \"status\": \"verified_cache\",\n      \"url\": \"https://raw.githubusercontent.com/mitre-attack/attack-stix-data/master/enterprise-attack/enterprise-attack-15.1.json\"\n    },\n    \"18.0\": {\n      \"bytes\": 50778972,\n      \"sha256\": \"ff94838b09edfe7d59eec1cd7af0a1e229c4bc0ae0bdfa98ad170aeec9c3e272\",\n      \"status\": \"verified_cache\",\n      \"url\": \"https://raw.githubusercontent.com/mitre-attack/attack-stix-data/master/enterprise-attack/enterprise-attack-18.0.json\"\n    }\n  }\n}\n"
+    },
+    {
+      "command": [
+        "/private/var/folders/dd/7ms5bbc54lv6jqmspk1h54800000gn/T/si671-clean-iil7x76f/candidate/.venv/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "log": "/private/var/folders/dd/7ms5bbc54lv6jqmspk1h54800000gn/T/si671-clean-iil7x76f/logs/tests.log",
+      "name": "tests",
+      "returncode": 0,
+      "stdout_sha256": "340299c16a4a63fa5f4e8c3da3691a917132c3e6b9f90a0e8ec2d9d1c64e35bc",
+      "stdout_tail": "s_and_fixed_seed (test_pair_null.PairNullTests.test_tiny_matching_support_stays_and_fixed_seed) ... ok\ntest_valid_swap_and_invalid_stays_keep_isolates_degrees (test_pair_null.PairNullTests.test_valid_swap_and_invalid_stays_keep_isolates_degrees) ... ok\ntest_active_direct_edges_and_full_universes (test_reproduce_tables.ReproductionTests.test_active_direct_edges_and_full_universes) ... ok\ntest_failures_preserve_previous_outputs (test_reproduce_tables.ReproductionTests.test_failures_preserve_previous_outputs) ... ok\ntest_active_hierarchy_not_id_prefix_and_profile_dedup (test_robustness.RobustnessTests.test_active_hierarchy_not_id_prefix_and_profile_dedup) ... ok\ntest_frequency_ties_empty_groups_and_exact_thresholds (test_robustness.RobustnessTests.test_frequency_ties_empty_groups_and_exact_thresholds) ... ok\ntest_mapped_self_changed_alias_and_ineligible (test_robustness.RobustnessTests.test_mapped_self_changed_alias_and_ineligible) ... ok\ntest_rational_orientation_ranking_and_witness_priority (test_robustness.RobustnessTests.test_rational_orientation_ranking_and_witness_priority) ... ok\n\n----------------------------------------------------------------------\nRan 32 tests in 0.102s\n\nOK\n"
+    },
+    {
+      "command": [
+        "/private/var/folders/dd/7ms5bbc54lv6jqmspk1h54800000gn/T/si671-clean-iil7x76f/candidate/.venv/bin/python",
+        "scripts/reproduce_tables.py",
+        "/private/var/folders/dd/7ms5bbc54lv6jqmspk1h54800000gn/T/si671-clean-iil7x76f/raw"
+      ],
+      "log": "/private/var/folders/dd/7ms5bbc54lv6jqmspk1h54800000gn/T/si671-clean-iil7x76f/logs/ingestion.log",
+      "name": "ingestion",
+      "returncode": 0,
+      "stdout_sha256": "2817063db18c6f2b19db635db11ba3748976a83088fdccb9ad72c34febb30d31",
+      "stdout_tail": "{\n  \"15.1\": {\n    \"direct_relationship_rows\": 3387,\n    \"groups\": 149,\n    \"objects\": 21542,\n    \"techniques\": 637,\n    \"unique_pairs\": 3387,\n    \"zero_degree_groups\": 6,\n    \"zero_degree_techniques\": 216\n  },\n  \"18.0\": {\n    \"direct_relationship_rows\": 4362,\n    \"groups\": 172,\n    \"objects\": 24774,\n    \"techniques\": 691,\n    \"unique_pairs\": 4362,\n    \"zero_degree_groups\": 4,\n    \"zero_degree_techniques\": 203\n  }\n}\nWrote 3 CSV tables to /private/var/folders/dd/7ms5bbc54lv6jqmspk1h54800000gn/T/si671-clean-iil7x76f/candidate/data/processed\n"
+    },
+    {
+      "command": [
+        "/private/var/folders/dd/7ms5bbc54lv6jqmspk1h54800000gn/T/si671-clean-iil7x76f/candidate/.venv/bin/python",
+        "scripts/validate_association_metrics.py"
+      ],
+      "log": "/private/var/folders/dd/7ms5bbc54lv6jqmspk1h54800000gn/T/si671-clean-iil7x76f/logs/library_parity.log",
+      "name": "library_parity",
+      "returncode": 0,
+      "stdout_sha256": "bae0d5c24324c6622fc029e9270042e937bc92042ea541428c586c8c5587051f",
+      "stdout_tail": "passed: 8 fixed rules agree with actual mlxtend within absolute tolerance\nWrote /private/var/folders/dd/7ms5bbc54lv6jqmspk1h54800000gn/T/si671-clean-iil7x76f/candidate/data/association_validation.json\n"
+    },
+    {
+      "command": [
+        "/private/var/folders/dd/7ms5bbc54lv6jqmspk1h54800000gn/T/si671-clean-iil7x76f/candidate/.venv/bin/python",
+        "scripts/decompose_pairs.py"
+      ],
+      "log": "/private/var/folders/dd/7ms5bbc54lv6jqmspk1h54800000gn/T/si671-clean-iil7x76f/logs/decomposition.log",
+      "name": "decomposition",
+      "returncode": 0,
+      "stdout_sha256": "b001221cddef3b1ce90959b56013a9496d69e8b1b66d0aaad181b7a85a8bf7e8",
+      "stdout_tail": "Selected 111 pairs; overlap 89; all 40234 observed-pair count identities passed.\n"
+    },
+    {
+      "command": [
+        "/private/var/folders/dd/7ms5bbc54lv6jqmspk1h54800000gn/T/si671-clean-iil7x76f/candidate/.venv/bin/python",
+        "scripts/pair_null.py"
+      ],
+      "log": "/private/var/folders/dd/7ms5bbc54lv6jqmspk1h54800000gn/T/si671-clean-iil7x76f/logs/pair_null.log",
+      "name": "pair_null",
+      "returncode": 0,
+      "stdout_sha256": "7c57fe707461dfc81dbfd72405fdb4ec8a90ee9e0a0f9eb0736f29efe2fd5922",
+      "stdout_tail": "15.1: schedule burn=20E/gap=1E; diagnostics passed\n18.0: schedule burn=20E/gap=1E; diagnostics passed\n"
+    },
+    {
+      "command": [
+        "/private/var/folders/dd/7ms5bbc54lv6jqmspk1h54800000gn/T/si671-clean-iil7x76f/candidate/.venv/bin/python",
+        "scripts/bootstrap_rules.py"
+      ],
+      "log": "/private/var/folders/dd/7ms5bbc54lv6jqmspk1h54800000gn/T/si671-clean-iil7x76f/logs/bootstrap.log",
+      "name": "bootstrap",
+      "returncode": 0,
+      "stdout_sha256": "1d394ba44eeafdb7aca547ba3298fb0bc7e9eee9029c13fa97c23690a286f452",
+      "stdout_tail": "{\"inconclusive\": 27, \"within_both_bands\": 84}\n"
+    },
+    {
+      "command": [
+        "/private/var/folders/dd/7ms5bbc54lv6jqmspk1h54800000gn/T/si671-clean-iil7x76f/candidate/.venv/bin/python",
+        "scripts/communities.py"
+      ],
+      "log": "/private/var/folders/dd/7ms5bbc54lv6jqmspk1h54800000gn/T/si671-clean-iil7x76f/logs/communities.log",
+      "name": "communities",
+      "returncode": 0,
+      "stdout_sha256": "0118f42757176aeff898d1f9e0343cd8b14de2569583ac7565fbb2a88ea24293",
+      "stdout_tail": "15.1: 8 nonisolated communities; replay/refit 64 null graphs complete\n18.0: 9 nonisolated communities; replay/refit 64 null graphs complete\n"
+    },
+    {
+      "command": [
+        "/private/var/folders/dd/7ms5bbc54lv6jqmspk1h54800000gn/T/si671-clean-iil7x76f/candidate/.venv/bin/python",
+        "scripts/robustness.py",
+        "/private/var/folders/dd/7ms5bbc54lv6jqmspk1h54800000gn/T/si671-clean-iil7x76f/raw"
+      ],
+      "log": "/private/var/folders/dd/7ms5bbc54lv6jqmspk1h54800000gn/T/si671-clean-iil7x76f/logs/robustness.log",
+      "name": "robustness",
+      "returncode": 0,
+      "stdout_sha256": "f9c13b2799670edec8e45ca5b82f0ffb1b2910fe668b8ded6d38a245cbf43a54",
+      "stdout_tail": "{\"frequency_survivors\": 2, \"manual_cases\": {\"count\": 20, \"negative\": 10, \"positive\": 10, \"review_note\": \"dossiers only; independent qualitative review is separate report/changed_rule_review.md, not human signoff\", \"witness_count\": 40}, \"parent_status_counts\": {\"comparable\": 107, \"self_collision\": 4}, \"retained_under_each_separate_check\": 0, \"unique_comparable_parent_pairs\": 79}\n"
+    },
+    {
+      "command": [
+        "/private/var/folders/dd/7ms5bbc54lv6jqmspk1h54800000gn/T/si671-clean-iil7x76f/candidate/.venv/bin/python",
+        "scripts/execute_notebook.py",
+        "/private/var/folders/dd/7ms5bbc54lv6jqmspk1h54800000gn/T/si671-clean-iil7x76f/candidate/notebooks/pair_inspection.ipynb"
+      ],
+      "log": "/private/var/folders/dd/7ms5bbc54lv6jqmspk1h54800000gn/T/si671-clean-iil7x76f/logs/notebook.log",
+      "name": "notebook",
+      "returncode": 0,
+      "stdout_sha256": "5c777cdcb32d0144622908dd7ead2c4033d32257a3ab80e225966371a608e172",
+      "stdout_tail": "], \"releases\": {\"15.1\": {\"catalog_available\": true, \"full_group_denominator\": 149, \"full_metrics\": {\"lift\": 3.6341463414634148, \"status\": \"available\", \"support\": 0.26174496644295303}, \"full_pair_count\": 39, \"matched_group_denominator\": 148, \"matched_metrics\": {\"lift\": 3.6097560975609757, \"status\": \"available\", \"support\": 0.2635135135135135}, \"matched_pair_count\": 39, \"names\": {\"T1204.001\": \"Malicious Link\", \"T1566.002\": \"Spearphishing Link\"}}, \"18.0\": {\"catalog_available\": true, \"full_group_denominator\": 172, \"full_metrics\": {\"lift\": 3.3191489361702127, \"status\": \"available\", \"support\": 0.22674418604651161}, \"full_pair_count\": 39, \"matched_group_denominator\": 148, \"matched_metrics\": {\"lift\": 3.51025641025641, \"status\": \"available\", \"support\": 0.25}, \"matched_pair_count\": 37, \"names\": {\"T1204.001\": \"Malicious Link\", \"T1566.002\": \"Spearphishing Link\"}}}}, \"executed_code_cells\": 4, \"kernel_executable\": \"/private/var/folders/dd/7ms5bbc54lv6jqmspk1h54800000gn/T/si671-clean-iil7x76f/candidate/.venv/bin/python\", \"kernel_prefix\": \"/private/var/folders/dd/7ms5bbc54lv6jqmspk1h54800000gn/T/si671-clean-iil7x76f/candidate/.venv\", \"pair\": [\"T1204.001\", \"T1566.002\"], \"semantic_checks\": \"passed\"}\n"
+    }
+  ],
+  "status": "passed",
+  "test_count": 32,
+  "validated_on": "2026-12-07",
+  "workspace": "/private/var/folders/dd/7ms5bbc54lv6jqmspk1h54800000gn/T/si671-clean-iil7x76f"
+}

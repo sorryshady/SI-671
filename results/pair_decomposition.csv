@@ -1,0 +1,112 @@
+technique_a,technique_b,name_a,name_b,rank_15_1,rank_18_0,selected_15_1,selected_18_0,matched_eligible,full_count_15_1,full_count_18_0,matched_count_15_1,matched_count_18_0,catalog_contribution,common_link_contribution,delta_count,component_category
+T1003.001,T1059.001,LSASS Memory,PowerShell,62,53,True,True,True,28,34,28,30,4,2,6,both_same_sign
+T1003.001,T1059.003,LSASS Memory,Windows Command Shell,98,76,True,True,True,25,31,25,26,5,1,6,both_same_sign
+T1003.001,T1105,LSASS Memory,Ingress Tool Transfer,82,77,True,True,True,26,31,26,28,3,2,5,both_same_sign
+T1003.001,T1588.002,LSASS Memory,Tool,83,85,True,True,True,26,30,26,28,2,2,4,both_same_sign
+T1005,T1059.001,Data from Local System,PowerShell,63,63,True,True,True,28,33,28,32,1,4,5,both_same_sign
+T1005,T1059.003,Data from Local System,Windows Command Shell,71,78,True,True,True,27,31,27,29,2,2,4,both_same_sign
+T1005,T1105,Data from Local System,Ingress Tool Transfer,72,86,True,True,True,27,30,27,30,0,3,3,common_link_only
+T1005,T1588.002,Data from Local System,Tool,84,101,True,False,True,26,29,26,29,0,3,3,common_link_only
+T1016,T1059.001,System Network Configuration Discovery,PowerShell,99,87,True,True,True,25,30,25,26,4,1,5,both_same_sign
+T1016,T1059.003,System Network Configuration Discovery,Windows Command Shell,73,88,True,True,True,27,30,27,27,3,0,3,catalog_only
+T1016,T1082,System Network Configuration Discovery,System Information Discovery,74,79,True,True,True,27,31,27,26,5,-1,4,both_opposing
+T1016,T1105,System Network Configuration Discovery,Ingress Tool Transfer,75,64,True,True,True,27,33,27,29,4,2,6,both_same_sign
+T1018,T1059.001,Remote System Discovery,PowerShell,108,68,False,True,True,24,32,24,29,3,5,8,both_same_sign
+T1021.001,T1059.001,Remote Desktop Protocol,PowerShell,109,80,False,True,True,24,31,24,29,2,5,7,both_same_sign
+T1027.013,T1204.002,Encrypted/Encoded File,Malicious File,85,103,True,False,True,26,29,26,25,4,-1,3,both_opposing
+T1033,T1059.001,System Owner/User Discovery,PowerShell,76,81,True,True,True,27,31,27,28,3,1,4,both_same_sign
+T1033,T1105,System Owner/User Discovery,Ingress Tool Transfer,64,54,True,True,True,28,34,28,30,4,2,6,both_same_sign
+T1036.005,T1053.005,Match Legitimate Resource Name or Location,Scheduled Task,113,89,False,True,True,24,30,24,28,2,4,6,both_same_sign
+T1036.005,T1059.001,Match Legitimate Resource Name or Location,PowerShell,44,21,True,True,True,31,39,31,36,3,5,8,both_same_sign
+T1036.005,T1059.003,Match Legitimate Resource Name or Location,Windows Command Shell,52,37,True,True,True,30,36,30,33,3,3,6,both_same_sign
+T1036.005,T1082,Match Legitimate Resource Name or Location,System Information Discovery,86,104,True,False,True,26,29,26,27,2,1,3,both_same_sign
+T1036.005,T1083,Match Legitimate Resource Name or Location,File and Directory Discovery,65,82,True,True,True,28,31,28,29,2,1,3,both_same_sign
+T1036.005,T1105,Match Legitimate Resource Name or Location,Ingress Tool Transfer,26,20,True,True,True,34,40,34,38,2,4,6,both_same_sign
+T1036.005,T1204.002,Match Legitimate Resource Name or Location,Malicious File,38,55,True,True,True,32,34,32,32,2,0,2,catalog_only
+T1036.005,T1547.001,Match Legitimate Resource Name or Location,Registry Run Keys / Startup Folder,87,105,True,False,True,26,29,26,27,2,1,3,both_same_sign
+T1036.005,T1566.001,Match Legitimate Resource Name or Location,Spearphishing Attachment,66,90,True,True,True,28,30,28,29,1,1,2,both_same_sign
+T1036.005,T1588.002,Match Legitimate Resource Name or Location,Tool,53,28,True,True,True,30,37,30,34,3,4,7,both_same_sign
+T1047,T1059.001,Windows Management Instrumentation,PowerShell,59,56,True,True,True,29,34,29,31,3,2,5,both_same_sign
+T1053.005,T1059.001,Scheduled Task,PowerShell,18,10,True,True,True,36,45,36,39,6,3,9,both_same_sign
+T1053.005,T1059.003,Scheduled Task,Windows Command Shell,39,43,True,True,True,32,35,32,32,3,0,3,catalog_only
+T1053.005,T1059.005,Scheduled Task,Visual Basic,88,91,True,True,True,26,30,26,28,2,2,4,both_same_sign
+T1053.005,T1071.001,Scheduled Task,Web Protocols,100,69,True,True,True,25,32,25,26,6,1,7,both_same_sign
+T1053.005,T1082,Scheduled Task,System Information Discovery,114,92,False,True,True,24,30,24,23,7,-1,6,both_opposing
+T1053.005,T1105,Scheduled Task,Ingress Tool Transfer,19,17,True,True,True,36,41,36,37,4,1,5,both_same_sign
+T1053.005,T1204.002,Scheduled Task,Malicious File,32,29,True,True,True,33,37,33,35,2,2,4,both_same_sign
+T1053.005,T1547.001,Scheduled Task,Registry Run Keys / Startup Folder,60,70,True,True,True,29,32,29,29,3,0,3,catalog_only
+T1053.005,T1566.001,Scheduled Task,Spearphishing Attachment,40,38,True,True,True,32,36,32,33,3,1,4,both_same_sign
+T1053.005,T1588.002,Scheduled Task,Tool,54,39,True,True,True,30,36,30,35,1,5,6,both_same_sign
+T1057,T1059.001,Process Discovery,PowerShell,101,93,False,True,True,25,30,25,26,4,1,5,both_same_sign
+T1059.001,T1059.003,PowerShell,Windows Command Shell,8,8,True,True,True,43,50,43,42,8,-1,7,both_opposing
+T1059.001,T1059.005,PowerShell,Visual Basic,41,57,True,True,True,32,34,32,32,2,0,2,catalog_only
+T1059.001,T1070.004,PowerShell,File Deletion,55,40,True,True,True,30,36,30,31,5,1,6,both_same_sign
+T1059.001,T1071.001,PowerShell,Web Protocols,45,30,True,True,True,31,37,31,31,6,0,6,catalog_only
+T1059.001,T1078,PowerShell,Valid Accounts,154,94,False,True,True,22,30,22,26,4,4,8,both_same_sign
+T1059.001,T1082,PowerShell,System Information Discovery,56,31,True,True,True,30,37,30,29,8,-1,7,both_opposing
+T1059.001,T1083,PowerShell,File and Directory Discovery,67,44,True,True,True,28,35,28,30,5,2,7,both_same_sign
+T1059.001,T1105,PowerShell,Ingress Tool Transfer,4,2,True,True,True,49,56,49,50,6,1,7,both_same_sign
+T1059.001,T1190,PowerShell,Exploit Public-Facing Application,132,83,False,True,True,23,31,23,25,6,2,8,both_same_sign
+T1059.001,T1204.001,PowerShell,Malicious Link,77,71,True,True,True,27,32,27,28,4,1,5,both_same_sign
+T1059.001,T1204.002,PowerShell,Malicious File,6,9,True,True,True,45,48,45,45,3,0,3,catalog_only
+T1059.001,T1547.001,PowerShell,Registry Run Keys / Startup Folder,23,25,True,True,True,35,38,35,35,3,0,3,catalog_only
+T1059.001,T1560.001,PowerShell,Archive via Utility,89,95,True,True,True,26,30,26,27,3,1,4,both_same_sign
+T1059.001,T1566.001,PowerShell,Spearphishing Attachment,10,11,True,True,True,42,45,42,42,3,0,3,catalog_only
+T1059.001,T1566.002,PowerShell,Spearphishing Link,68,109,True,False,True,28,29,28,26,3,-2,1,both_opposing
+T1059.001,T1588.002,PowerShell,Tool,7,4,True,True,True,45,52,45,48,4,3,7,both_same_sign
+T1059.003,T1070.004,Windows Command Shell,File Deletion,57,32,True,True,True,30,37,30,30,7,0,7,catalog_only
+T1059.003,T1071.001,Windows Command Shell,Web Protocols,46,45,True,True,True,31,35,31,31,4,0,4,catalog_only
+T1059.003,T1082,Windows Command Shell,System Information Discovery,47,46,True,True,True,31,35,31,29,6,-2,4,both_opposing
+T1059.003,T1083,Windows Command Shell,File and Directory Discovery,58,33,True,True,True,30,37,30,31,6,1,7,both_same_sign
+T1059.003,T1105,Windows Command Shell,Ingress Tool Transfer,5,5,True,True,True,46,52,46,46,6,0,6,catalog_only
+T1059.003,T1204.002,Windows Command Shell,Malicious File,20,22,True,True,True,36,39,36,35,4,-1,3,both_opposing
+T1059.003,T1547.001,Windows Command Shell,Registry Run Keys / Startup Folder,33,34,True,True,True,33,37,33,33,4,0,4,catalog_only
+T1059.003,T1566.001,Windows Command Shell,Spearphishing Attachment,24,35,True,True,True,35,37,35,34,3,-1,2,both_opposing
+T1059.003,T1588.002,Windows Command Shell,Tool,27,18,True,True,True,34,41,34,36,5,2,7,both_same_sign
+T1059.005,T1071.001,Visual Basic,Web Protocols,90,124,True,False,True,26,28,26,26,2,0,2,catalog_only
+T1059.005,T1105,Visual Basic,Ingress Tool Transfer,28,58,True,True,True,34,34,34,34,0,0,0,neither
+T1059.005,T1204.002,Visual Basic,Malicious File,11,15,True,True,True,40,42,40,40,2,0,2,catalog_only
+T1059.005,T1547.001,Visual Basic,Registry Run Keys / Startup Folder,78,112,True,False,True,27,29,27,27,2,0,2,catalog_only
+T1059.005,T1566.001,Visual Basic,Spearphishing Attachment,17,26,True,True,True,37,38,37,37,1,0,1,catalog_only
+T1059.005,T1566.002,Visual Basic,Spearphishing Link,91,125,True,False,True,26,28,26,26,2,0,2,catalog_only
+T1070.004,T1105,File Deletion,Ingress Tool Transfer,48,41,True,True,True,31,36,31,32,4,1,5,both_same_sign
+T1070.004,T1588.002,File Deletion,Tool,92,65,True,True,True,26,33,26,29,4,3,7,both_same_sign
+T1071.001,T1082,Web Protocols,System Information Discovery,61,59,True,True,True,29,34,29,27,7,-2,5,both_opposing
+T1071.001,T1083,Web Protocols,File and Directory Discovery,93,114,True,False,True,26,29,26,26,3,0,3,catalog_only
+T1071.001,T1105,Web Protocols,Ingress Tool Transfer,13,12,True,True,True,39,44,39,39,5,0,5,catalog_only
+T1071.001,T1204.002,Web Protocols,Malicious File,34,47,True,True,True,33,35,33,33,2,0,2,catalog_only
+T1071.001,T1547.001,Web Protocols,Registry Run Keys / Startup Folder,49,60,True,True,True,31,34,31,31,3,0,3,catalog_only
+T1071.001,T1566.001,Web Protocols,Spearphishing Attachment,42,48,True,True,True,32,35,32,32,3,0,3,catalog_only
+T1071.001,T1588.002,Web Protocols,Tool,79,66,True,True,True,27,33,27,30,3,3,6,both_same_sign
+T1078,T1588.002,Valid Accounts,Tool,94,61,True,True,True,26,34,26,29,5,3,8,both_same_sign
+T1082,T1083,System Information Discovery,File and Directory Discovery,80,96,True,True,True,27,30,27,25,5,-2,3,both_opposing
+T1082,T1105,System Information Discovery,Ingress Tool Transfer,25,19,True,True,True,35,41,35,35,6,0,6,catalog_only
+T1082,T1204.002,System Information Discovery,Malicious File,81,84,True,True,True,27,31,27,28,3,1,4,both_same_sign
+T1082,T1547.001,System Information Discovery,Registry Run Keys / Startup Folder,69,72,True,True,True,28,32,28,28,4,0,4,catalog_only
+T1082,T1566.001,System Information Discovery,Spearphishing Attachment,95,97,True,True,True,26,30,26,27,3,1,4,both_same_sign
+T1082,T1588.002,System Information Discovery,Tool,136,98,False,True,True,23,30,23,26,4,3,7,both_same_sign
+T1083,T1105,File and Directory Discovery,Ingress Tool Transfer,50,42,True,True,True,31,36,31,33,3,2,5,both_same_sign
+T1083,T1547.001,File and Directory Discovery,Registry Run Keys / Startup Folder,96,126,True,False,True,26,28,26,26,2,0,2,catalog_only
+T1083,T1588.002,File and Directory Discovery,Tool,158,99,False,True,True,22,30,22,27,3,5,8,both_same_sign
+T1105,T1140,Ingress Tool Transfer,Deobfuscate/Decode Files or Information,105,67,False,True,True,25,33,25,29,4,4,8,both_same_sign
+T1105,T1203,Ingress Tool Transfer,Exploitation for Client Execution,97,159,True,False,True,26,26,26,26,0,0,0,neither
+T1105,T1204.001,Ingress Tool Transfer,Malicious Link,43,49,True,True,True,32,35,32,33,2,1,3,both_same_sign
+T1105,T1204.002,Ingress Tool Transfer,Malicious File,2,3,True,True,True,53,54,53,52,2,-1,1,both_opposing
+T1105,T1547.001,Ingress Tool Transfer,Registry Run Keys / Startup Folder,12,14,True,True,True,40,43,40,40,3,0,3,catalog_only
+T1105,T1566.001,Ingress Tool Transfer,Spearphishing Attachment,3,6,True,True,True,50,51,50,49,2,-1,1,both_opposing
+T1105,T1566.002,Ingress Tool Transfer,Spearphishing Link,35,73,True,True,True,33,32,33,31,1,-2,-1,both_opposing
+T1105,T1588.002,Ingress Tool Transfer,Tool,9,7,True,True,True,43,51,43,47,4,4,8,both_same_sign
+T1203,T1204.002,Exploitation for Client Execution,Malicious File,29,50,True,True,True,34,35,34,34,1,0,1,catalog_only
+T1203,T1566.001,Exploitation for Client Execution,Spearphishing Attachment,30,51,True,True,True,34,35,34,34,1,0,1,catalog_only
+T1204.001,T1204.002,Malicious Link,Malicious File,36,36,True,True,True,33,37,33,34,3,1,4,both_same_sign
+T1204.001,T1566.001,Malicious Link,Spearphishing Attachment,51,52,True,True,True,31,35,31,32,3,1,4,both_same_sign
+T1204.001,T1566.002,Malicious Link,Spearphishing Link,14,23,True,True,True,39,39,39,37,2,-2,0,both_opposing
+T1204.002,T1547.001,Malicious File,Registry Run Keys / Startup Folder,16,16,True,True,True,38,42,38,38,4,0,4,catalog_only
+T1204.002,T1566.001,Malicious File,Spearphishing Attachment,1,1,True,True,True,70,74,70,70,4,0,4,catalog_only
+T1204.002,T1566.002,Malicious File,Spearphishing Link,31,62,True,True,True,34,34,34,32,2,-2,0,both_opposing
+T1204.002,T1583.001,Malicious File,Domains,139,100,False,True,True,23,30,23,26,4,3,7,both_same_sign
+T1204.002,T1588.002,Malicious File,Tool,15,13,True,True,True,39,44,39,41,3,2,5,both_same_sign
+T1547.001,T1566.001,Registry Run Keys / Startup Folder,Spearphishing Attachment,21,27,True,True,True,36,38,36,36,2,0,2,catalog_only
+T1547.001,T1588.002,Registry Run Keys / Startup Folder,Tool,70,74,True,True,True,28,32,28,30,2,2,4,both_same_sign
+T1566.001,T1566.002,Spearphishing Attachment,Spearphishing Link,37,75,True,True,True,33,32,33,31,1,-2,-1,both_opposing
+T1566.001,T1588.002,Spearphishing Attachment,Tool,22,24,True,True,True,36,39,36,38,1,2,3,both_same_sign

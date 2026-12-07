@@ -1,0 +1,72 @@
+{
+  "all_count_identities_passed": true,
+  "all_observed_union_pairs_checked": 40234,
+  "command": "python3 scripts/decompose_pairs.py",
+  "common_groups": 148,
+  "common_techniques": 636,
+  "component_categories": {
+    "both_opposing": 17,
+    "both_same_sign": 58,
+    "catalog_only": 32,
+    "common_link_only": 2,
+    "neither": 2
+  },
+  "cutoffs": {
+    "15.1": {
+      "above_cutoff": 97,
+      "count": 25,
+      "tied_at_cutoff": 9,
+      "ties_selected": 3
+    },
+    "18.0": {
+      "above_cutoff": 84,
+      "count": 30,
+      "tied_at_cutoff": 16,
+      "ties_selected": 16
+    }
+  },
+  "formulas": {
+    "catalog": "(F18-M18)-(F15-M15)",
+    "common_links": "M18-M15",
+    "delta": "F18-F15"
+  },
+  "interpretation": "Descriptive documentation counts; no significance test or real-world behavior claim. Zero net change does not establish group-level stability.",
+  "matched_policy": "M counts common active groups only when both technique IDs are common; otherwise M=0 bookkeeping, matched_eligible=false. No support ratios are decomposed.",
+  "names": "v18.0 preferred; v15.1 fallback",
+  "net_changes": {
+    "gains": 105,
+    "losses": 2,
+    "unchanged": 4
+  },
+  "pair_decomposition_csv_sha256": "b2bd07f3e5732dc71e4649efb2f8b31214dd3b801ed5c2194aa4bcbd95b2d187",
+  "rank_columns": "full observed-pair rank, including beyond cutoff; blank if unobserved",
+  "ranking": "descending distinct-group pair count, then ascending canonical technique ID tuple",
+  "selected_matched_eligible": 111,
+  "selected_per_release": {
+    "15.1": 100,
+    "18.0": 100
+  },
+  "selection_intersection": 89,
+  "selection_union": 111,
+  "source_csv_sha256": {
+    "group_techniques.csv": "8f7824adc4781741fb8c3c38632e7021ce8132916ae913cca11fc57aa0adb714",
+    "groups.csv": "e35fb571e7e2e40f8852f8e86f43726b44b8b66cb59ee879640a3caf2d3cdcfa",
+    "techniques.csv": "5c64827d8a94c573001816faa8d638165ff91627bfbfa4aae76fe67e9636c6c3"
+  },
+  "top_k_per_release": 100,
+  "universes": {
+    "15.1": {
+      "groups": 149,
+      "isolated_groups": 6,
+      "observed_pairs": 28587,
+      "techniques": 637
+    },
+    "18.0": {
+      "groups": 172,
+      "isolated_groups": 4,
+      "observed_pairs": 39236,
+      "techniques": 691
+    }
+  },
+  "zero_net_nonzero_components": 2
+}

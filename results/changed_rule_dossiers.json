@@ -1,0 +1,3383 @@
+{
+  "absence": "no qualifying active uses relation; not evidence of non-use",
+  "cases": [
+    {
+      "antecedent": "T1083",
+      "case_id": "R01",
+      "confidence_decimal": {
+        "15.1": 0.5365853658536586,
+        "18.0": 0.627906976744186,
+        "delta": 0.09132161089052751
+      },
+      "confidence_exact": {
+        "15.1": "22/41",
+        "18.0": "27/43",
+        "delta": "161/1763"
+      },
+      "consequent": "T1588.002",
+      "counts": {
+        "15.1": {
+          "nA": 41,
+          "nAB": 22
+        },
+        "18.0": {
+          "nA": 43,
+          "nAB": 27
+        }
+      },
+      "group_state_changes": {
+        "antecedent_gains": 2,
+        "antecedent_losses": 0,
+        "joint_gains": 5,
+        "joint_losses": 0
+      },
+      "names": {
+        "15.1": {
+          "antecedent": "File and Directory Discovery",
+          "consequent": "Tool"
+        },
+        "18.0": {
+          "antecedent": "File and Directory Discovery",
+          "consequent": "Tool"
+        }
+      },
+      "witnesses": [
+        {
+          "group_id": "G0030",
+          "releases": {
+            "15.1": {
+              "antecedent": {
+                "active_uses_records": [],
+                "present": false
+              },
+              "consequent": {
+                "active_uses_records": [],
+                "present": false
+              },
+              "group_name": "Lotus Blossom"
+            },
+            "18.0": {
+              "antecedent": {
+                "active_uses_records": [
+                  {
+                    "citation_labels": [
+                      "Cisco LotusBlossom 2025"
+                    ],
+                    "references": [
+                      {
+                        "source_name": "Cisco LotusBlossom 2025",
+                        "url": "https://blog.talosintelligence.com/lotus-blossom-espionage-group/"
+                      }
+                    ],
+                    "relationship_id": "relationship--941c2dbc-ca93-4206-b023-fabc7476ac16"
+                  }
+                ],
+                "present": true
+              },
+              "consequent": {
+                "active_uses_records": [
+                  {
+                    "citation_labels": [
+                      "Cisco LotusBlossom 2025"
+                    ],
+                    "references": [
+                      {
+                        "source_name": "Cisco LotusBlossom 2025",
+                        "url": "https://blog.talosintelligence.com/lotus-blossom-espionage-group/"
+                      }
+                    ],
+                    "relationship_id": "relationship--8ff5abd9-8bbe-4fab-8001-23b2973c0764"
+                  }
+                ],
+                "present": true
+              },
+              "group_name": "Lotus Blossom"
+            }
+          }
+        },
+        {
+          "group_id": "G0047",
+          "releases": {
+            "15.1": {
+              "antecedent": {
+                "active_uses_records": [
+                  {
+                    "citation_labels": [
+                      "ESET Gamaredon June 2020",
+                      "Unit 42 Gamaredon February 2022"
+                    ],
+                    "references": [
+                      {
+                        "source_name": "ESET Gamaredon June 2020",
+                        "url": "https://www.welivesecurity.com/2020/06/11/gamaredon-group-grows-its-game/"
+                      },
+                      {
+                        "source_name": "Unit 42 Gamaredon February 2022",
+                        "url": "https://unit42.paloaltonetworks.com/gamaredon-primitive-bear-ukraine-update-2021/"
+                      }
+                    ],
+                    "relationship_id": "relationship--16b915ff-7bf5-4032-b39a-9c8073847d77"
+                  }
+                ],
+                "present": true
+              },
+              "consequent": {
+                "active_uses_records": [],
+                "present": false
+              },
+              "group_name": "Gamaredon Group"
+            },
+            "18.0": {
+              "antecedent": {
+                "active_uses_records": [
+                  {
+                    "citation_labels": [
+                      "ESET Gamaredon June 2020",
+                      "ESET Gamaredon Sept2024",
+                      "SymantecCarbonBlack_ShuckwormUSB_Apr2025",
+                      "Unit 42 Gamaredon February 2022"
+                    ],
+                    "references": [
+                      {
+                        "source_name": "ESET Gamaredon June 2020",
+                        "url": "https://www.welivesecurity.com/2020/06/11/gamaredon-group-grows-its-game/"
+                      },
+                      {
+                        "source_name": "ESET Gamaredon Sept2024",
+                        "url": "https://web-assets.esetstatic.com/wls/en/papers/white-papers/cyberespionage-gamaredon-way.pdf"
+                      },
+                      {
+                        "source_name": "SymantecCarbonBlack_ShuckwormUSB_Apr2025",
+                        "url": "https://www.security.com/threat-intelligence/shuckworm-ukraine-gammasteel"
+                      },
+                      {
+                        "source_name": "Unit 42 Gamaredon February 2022",
+                        "url": "https://unit42.paloaltonetworks.com/gamaredon-primitive-bear-ukraine-update-2021/"
+                      }
+                    ],
+                    "relationship_id": "relationship--16b915ff-7bf5-4032-b39a-9c8073847d77"
+                  }
+                ],
+                "present": true
+              },
+              "consequent": {
+                "active_uses_records": [
+                  {
+                    "citation_labels": [
+                      "ESET Gamaredon Sept2024",
+                      "unit42_gamaredon_dec2022"
+                    ],
+                    "references": [
+                      {
+                        "source_name": "ESET Gamaredon Sept2024",
+                        "url": "https://web-assets.esetstatic.com/wls/en/papers/white-papers/cyberespionage-gamaredon-way.pdf"
+                      },
+                      {
+                        "source_name": "unit42_gamaredon_dec2022",
+                        "url": "https://unit42.paloaltonetworks.com/trident-ursa/"
+                      }
+                    ],
+                    "relationship_id": "relationship--c4cced3e-4a44-48e0-a299-63a03c63b598"
+                  }
+                ],
+                "present": true
+              },
+              "group_name": "Gamaredon Group"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "antecedent": "T1082",
+      "case_id": "R02",
+      "confidence_decimal": {
+        "15.1": 0.5,
+        "18.0": 0.5777777777777777,
+        "delta": 0.07777777777777778
+      },
+      "confidence_exact": {
+        "15.1": "1/2",
+        "18.0": "26/45",
+        "delta": "7/90"
+      },
+      "consequent": "T1588.002",
+      "counts": {
+        "15.1": {
+          "nA": 46,
+          "nAB": 23
+        },
+        "18.0": {
+          "nA": 45,
+          "nAB": 26
+        }
+      },
+      "group_state_changes": {
+        "antecedent_gains": 3,
+        "antecedent_losses": 4,
+        "joint_gains": 5,
+        "joint_losses": 2
+      },
+      "names": {
+        "15.1": {
+          "antecedent": "System Information Discovery",
+          "consequent": "Tool"
+        },
+        "18.0": {
+          "antecedent": "System Information Discovery",
+          "consequent": "Tool"
+        }
+      },
+      "witnesses": [
+        {
+          "group_id": "G0046",
+          "releases": {
+            "15.1": {
+              "antecedent": {
+                "active_uses_records": [],
+                "present": false
+              },
+              "consequent": {
+                "active_uses_records": [
+                  {
+                    "citation_labels": [
+                      "Mandiant FIN7 Apr 2022"
+                    ],
+                    "references": [
+                      {
+                        "source_name": "Mandiant FIN7 Apr 2022",
+                        "url": "https://www.mandiant.com/resources/evolution-of-fin7"
+                      }
+                    ],
+                    "relationship_id": "relationship--5f0b2cd5-125e-4473-8623-5f5a7dc09caf"
+                  }
+                ],
+                "present": true
+              },
+              "group_name": "FIN7"
+            },
+            "18.0": {
+              "antecedent": {
+                "active_uses_records": [
+                  {
+                    "citation_labels": [
+                      "BlackBerry_FIN7_April2024"
+                    ],
+                    "references": [
+                      {
+                        "source_name": "BlackBerry_FIN7_April2024",
+                        "url": "https://blogs.blackberry.com/en/2024/04/fin7-targets-the-united-states-automotive-industry"
+                      }
+                    ],
+                    "relationship_id": "relationship--8fa843c8-bd61-48a2-8c65-587f6d96e238"
+                  }
+                ],
+                "present": true
+              },
+              "consequent": {
+                "active_uses_records": [
+                  {
+                    "citation_labels": [
+                      "Mandiant FIN7 Apr 2022"
+                    ],
+                    "references": [
+                      {
+                        "source_name": "Mandiant FIN7 Apr 2022",
+                        "url": "https://www.mandiant.com/resources/evolution-of-fin7"
+                      }
+                    ],
+                    "relationship_id": "relationship--5f0b2cd5-125e-4473-8623-5f5a7dc09caf"
+                  }
+                ],
+                "present": true
+              },
+              "group_name": "FIN7"
+            }
+          }
+        },
+        {
+          "group_id": "G0142",
+          "releases": {
+            "15.1": {
+              "antecedent": {
+                "active_uses_records": [
+                  {
+                    "citation_labels": [
+                      "TrendMicro Confucius APT Aug 2021"
+                    ],
+                    "references": [
+                      {
+                        "source_name": "TrendMicro Confucius APT Aug 2021",
+                        "url": "https://www.trendmicro.com/en_us/research/21/h/confucius-uses-pegasus-spyware-related-lures-to-target-pakistani.html"
+                      }
+                    ],
+                    "relationship_id": "relationship--8135fc16-4dda-4afb-bc35-d24c370b0c53"
+                  }
+                ],
+                "present": true
+              },
+              "consequent": {
+                "active_uses_records": [],
+                "present": false
+              },
+              "group_name": "Confucius"
+            },
+            "18.0": {
+              "antecedent": {
+                "active_uses_records": [],
+                "present": false
+              },
+              "consequent": {
+                "active_uses_records": [],
+                "present": false
+              },
+              "group_name": "Confucius"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "antecedent": "T1071.001",
+      "case_id": "R03",
+      "confidence_decimal": {
+        "15.1": 0.574468085106383,
+        "18.0": 0.6382978723404256,
+        "delta": 0.06382978723404255
+      },
+      "confidence_exact": {
+        "15.1": "27/47",
+        "18.0": "30/47",
+        "delta": "3/47"
+      },
+      "consequent": "T1588.002",
+      "counts": {
+        "15.1": {
+          "nA": 47,
+          "nAB": 27
+        },
+        "18.0": {
+          "nA": 47,
+          "nAB": 30
+        }
+      },
+      "group_state_changes": {
+        "antecedent_gains": 0,
+        "antecedent_losses": 0,
+        "joint_gains": 3,
+        "joint_losses": 0
+      },
+      "names": {
+        "15.1": {
+          "antecedent": "Web Protocols",
+          "consequent": "Tool"
+        },
+        "18.0": {
+          "antecedent": "Web Protocols",
+          "consequent": "Tool"
+        }
+      },
+      "witnesses": [
+        {
+          "group_id": "G0047",
+          "releases": {
+            "15.1": {
+              "antecedent": {
+                "active_uses_records": [
+                  {
+                    "citation_labels": [
+                      "CERT-EE Gamaredon January 2021",
+                      "ESET Gamaredon June 2020",
+                      "Palo Alto Gamaredon Feb 2017",
+                      "Symantec Shuckworm January 2022",
+                      "TrendMicro Gamaredon April 2020",
+                      "Unit 42 Gamaredon February 2022"
+                    ],
+                    "references": [
+                      {
+                        "source_name": "ESET Gamaredon June 2020",
+                        "url": "https://www.welivesecurity.com/2020/06/11/gamaredon-group-grows-its-game/"
+                      },
+                      {
+                        "source_name": "CERT-EE Gamaredon January 2021",
+                        "url": "https://www.ria.ee/sites/default/files/content-editors/kuberturve/tale_of_gamaredon_infection.pdf"
+                      },
+                      {
+                        "source_name": "TrendMicro Gamaredon April 2020",
+                        "url": "https://blog.trendmicro.com/trendlabs-security-intelligence/gamaredon-apt-group-use-covid-19-lure-in-campaigns/"
+                      },
+                      {
+                        "source_name": "Palo Alto Gamaredon Feb 2017",
+                        "url": "https://researchcenter.paloaltonetworks.com/2017/02/unit-42-title-gamaredon-group-toolset-evolution/"
+                      },
+                      {
+                        "source_name": "Symantec Shuckworm January 2022",
+                        "url": "https://symantec-enterprise-blogs.security.com/blogs/threat-intelligence/shuckworm-gamaredon-espionage-ukraine"
+                      },
+                      {
+                        "source_name": "Unit 42 Gamaredon February 2022",
+                        "url": "https://unit42.paloaltonetworks.com/gamaredon-primitive-bear-ukraine-update-2021/"
+                      }
+                    ],
+                    "relationship_id": "relationship--c63c7dc5-e374-4bf0-9839-0f940ac6d46c"
+                  }
+                ],
+                "present": true
+              },
+              "consequent": {
+                "active_uses_records": [],
+                "present": false
+              },
+              "group_name": "Gamaredon Group"
+            },
+            "18.0": {
+              "antecedent": {
+                "active_uses_records": [
+                  {
+                    "citation_labels": [
+                      "CERT-EE Gamaredon January 2021",
+                      "ESET Gamaredon June 2020",
+                      "ESET Gamaredon Sept2024",
+                      "Palo Alto Gamaredon Feb 2017",
+                      "Symantec Shuckworm January 2022",
+                      "TrendMicro Gamaredon April 2020",
+                      "Unit 42 Gamaredon February 2022",
+                      "VenereCiscoTalos_Gamaredon_Mar2025",
+                      "unit42_gamaredon_dec2022"
+                    ],
+                    "references": [
+                      {
+                        "source_name": "ESET Gamaredon June 2020",
+                        "url": "https://www.welivesecurity.com/2020/06/11/gamaredon-group-grows-its-game/"
+                      },
+                      {
+                        "source_name": "CERT-EE Gamaredon January 2021",
+                        "url": "https://www.ria.ee/sites/default/files/content-editors/kuberturve/tale_of_gamaredon_infection.pdf"
+                      },
+                      {
+                        "source_name": "TrendMicro Gamaredon April 2020",
+                        "url": "https://blog.trendmicro.com/trendlabs-security-intelligence/gamaredon-apt-group-use-covid-19-lure-in-campaigns/"
+                      },
+                      {
+                        "source_name": "Palo Alto Gamaredon Feb 2017",
+                        "url": "https://researchcenter.paloaltonetworks.com/2017/02/unit-42-title-gamaredon-group-toolset-evolution/"
+                      },
+                      {
+                        "source_name": "ESET Gamaredon Sept2024",
+                        "url": "https://web-assets.esetstatic.com/wls/en/papers/white-papers/cyberespionage-gamaredon-way.pdf"
+                      },
+                      {
+                        "source_name": "Symantec Shuckworm January 2022",
+                        "url": "https://symantec-enterprise-blogs.security.com/blogs/threat-intelligence/shuckworm-gamaredon-espionage-ukraine"
+                      },
+                      {
+                        "source_name": "unit42_gamaredon_dec2022",
+                        "url": "https://unit42.paloaltonetworks.com/trident-ursa/"
+                      },
+                      {
+                        "source_name": "Unit 42 Gamaredon February 2022",
+                        "url": "https://unit42.paloaltonetworks.com/gamaredon-primitive-bear-ukraine-update-2021/"
+                      },
+                      {
+                        "source_name": "VenereCiscoTalos_Gamaredon_Mar2025",
+                        "url": "https://blog.talosintelligence.com/gamaredon-campaign-distribute-remcos/"
+                      }
+                    ],
+                    "relationship_id": "relationship--c63c7dc5-e374-4bf0-9839-0f940ac6d46c"
+                  }
+                ],
+                "present": true
+              },
+              "consequent": {
+                "active_uses_records": [
+                  {
+                    "citation_labels": [
+                      "ESET Gamaredon Sept2024",
+                      "unit42_gamaredon_dec2022"
+                    ],
+                    "references": [
+                      {
+                        "source_name": "ESET Gamaredon Sept2024",
+                        "url": "https://web-assets.esetstatic.com/wls/en/papers/white-papers/cyberespionage-gamaredon-way.pdf"
+                      },
+                      {
+                        "source_name": "unit42_gamaredon_dec2022",
+                        "url": "https://unit42.paloaltonetworks.com/trident-ursa/"
+                      }
+                    ],
+                    "relationship_id": "relationship--c4cced3e-4a44-48e0-a299-63a03c63b598"
+                  }
+                ],
+                "present": true
+              },
+              "group_name": "Gamaredon Group"
+            }
+          }
+        },
+        {
+          "group_id": "G0049",
+          "releases": {
+            "15.1": {
+              "antecedent": {
+                "active_uses_records": [
+                  {
+                    "citation_labels": [
+                      "FireEye APT34 July 2019",
+                      "FireEye APT34 Webinar Dec 2017",
+                      "Unit42 OilRig Playbook 2023"
+                    ],
+                    "references": [
+                      {
+                        "source_name": "FireEye APT34 July 2019",
+                        "url": "https://www.fireeye.com/blog/threat-research/2019/07/hard-pass-declining-apt34-invite-to-join-their-professional-network.html"
+                      },
+                      {
+                        "source_name": "FireEye APT34 Webinar Dec 2017",
+                        "url": "https://www.brighttalk.com/webcast/10703/296317/apt34-new-targeted-attack-in-the-middle-east"
+                      },
+                      {
+                        "source_name": "Unit42 OilRig Playbook 2023",
+                        "url": "https://pan-unit42.github.io/playbook_viewer/?pb=evasive-serpens"
+                      }
+                    ],
+                    "relationship_id": "relationship--166326b3-6864-4667-aee9-4d7b24cc75d8"
+                  }
+                ],
+                "present": true
+              },
+              "consequent": {
+                "active_uses_records": [],
+                "present": false
+              },
+              "group_name": "OilRig"
+            },
+            "18.0": {
+              "antecedent": {
+                "active_uses_records": [
+                  {
+                    "citation_labels": [
+                      "FireEye APT34 July 2019",
+                      "FireEye APT34 Webinar Dec 2017",
+                      "Unit42 OilRig Playbook 2023"
+                    ],
+                    "references": [
+                      {
+                        "source_name": "FireEye APT34 July 2019",
+                        "url": "https://www.fireeye.com/blog/threat-research/2019/07/hard-pass-declining-apt34-invite-to-join-their-professional-network.html"
+                      },
+                      {
+                        "source_name": "FireEye APT34 Webinar Dec 2017",
+                        "url": "https://www.brighttalk.com/webcast/10703/296317/apt34-new-targeted-attack-in-the-middle-east"
+                      },
+                      {
+                        "source_name": "Unit42 OilRig Playbook 2023",
+                        "url": "https://pan-unit42.github.io/playbook_viewer/?pb=evasive-serpens"
+                      }
+                    ],
+                    "relationship_id": "relationship--166326b3-6864-4667-aee9-4d7b24cc75d8"
+                  }
+                ],
+                "present": true
+              },
+              "consequent": {
+                "active_uses_records": [
+                  {
+                    "citation_labels": [
+                      "Symantec Crambus OCT 2023",
+                      "Trend Micro Earth Simnavaz October 2024"
+                    ],
+                    "references": [
+                      {
+                        "source_name": "Trend Micro Earth Simnavaz October 2024",
+                        "url": "https://www.trendmicro.com/en_us/research/24/j/earth-simnavaz-cyberattacks.html"
+                      },
+                      {
+                        "source_name": "Symantec Crambus OCT 2023",
+                        "url": "https://www.security.com/threat-intelligence/crambus-middle-east-government"
+                      }
+                    ],
+                    "relationship_id": "relationship--526837ff-672d-4afa-899e-3634b19bab14"
+                  }
+                ],
+                "present": true
+              },
+              "group_name": "OilRig"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "antecedent": "T1053.005",
+      "case_id": "R04",
+      "confidence_decimal": {
+        "15.1": 0.6818181818181818,
+        "18.0": 0.7446808510638298,
+        "delta": 0.06286266924564797
+      },
+      "confidence_exact": {
+        "15.1": "15/22",
+        "18.0": "35/47",
+        "delta": "65/1034"
+      },
+      "consequent": "T1588.002",
+      "counts": {
+        "15.1": {
+          "nA": 44,
+          "nAB": 30
+        },
+        "18.0": {
+          "nA": 47,
+          "nAB": 35
+        }
+      },
+      "group_state_changes": {
+        "antecedent_gains": 3,
+        "antecedent_losses": 0,
+        "joint_gains": 5,
+        "joint_losses": 0
+      },
+      "names": {
+        "15.1": {
+          "antecedent": "Scheduled Task",
+          "consequent": "Tool"
+        },
+        "18.0": {
+          "antecedent": "Scheduled Task",
+          "consequent": "Tool"
+        }
+      },
+      "witnesses": [
+        {
+          "group_id": "G0034",
+          "releases": {
+            "15.1": {
+              "antecedent": {
+                "active_uses_records": [],
+                "present": false
+              },
+              "consequent": {
+                "active_uses_records": [
+                  {
+                    "citation_labels": [
+                      "Microsoft Prestige ransomware October 2022",
+                      "US District Court Indictment GRU Unit 74455 October 2020"
+                    ],
+                    "references": [
+                      {
+                        "source_name": "Microsoft Prestige ransomware October 2022",
+                        "url": "https://www.microsoft.com/en-us/security/blog/2022/10/14/new-prestige-ransomware-impacts-organizations-in-ukraine-and-poland/"
+                      },
+                      {
+                        "source_name": "US District Court Indictment GRU Unit 74455 October 2020",
+                        "url": "https://www.justice.gov/opa/press-release/file/1328521/download"
+                      }
+                    ],
+                    "relationship_id": "relationship--59116a0e-f23b-43ec-8b25-fbad5043344a"
+                  }
+                ],
+                "present": true
+              },
+              "group_name": "Sandworm Team"
+            },
+            "18.0": {
+              "antecedent": {
+                "active_uses_records": [
+                  {
+                    "citation_labels": [
+                      "mandiant_apt44_unearthing_sandworm"
+                    ],
+                    "references": [
+                      {
+                        "source_name": "mandiant_apt44_unearthing_sandworm",
+                        "url": "https://services.google.com/fh/files/misc/apt44-unearthing-sandworm.pdf"
+                      }
+                    ],
+                    "relationship_id": "relationship--2cc7c10f-45a7-4573-b75e-ad15b11fb813"
+                  }
+                ],
+                "present": true
+              },
+              "consequent": {
+                "active_uses_records": [
+                  {
+                    "citation_labels": [
+                      "Microsoft Prestige ransomware October 2022",
+                      "US District Court Indictment GRU Unit 74455 October 2020",
+                      "mandiant_apt44_unearthing_sandworm"
+                    ],
+                    "references": [
+                      {
+                        "source_name": "Microsoft Prestige ransomware October 2022",
+                        "url": "https://www.microsoft.com/en-us/security/blog/2022/10/14/new-prestige-ransomware-impacts-organizations-in-ukraine-and-poland/"
+                      },
+                      {
+                        "source_name": "mandiant_apt44_unearthing_sandworm",
+                        "url": "https://services.google.com/fh/files/misc/apt44-unearthing-sandworm.pdf"
+                      },
+                      {
+                        "source_name": "US District Court Indictment GRU Unit 74455 October 2020",
+                        "url": "https://www.justice.gov/opa/press-release/file/1328521/download"
+                      }
+                    ],
+                    "relationship_id": "relationship--59116a0e-f23b-43ec-8b25-fbad5043344a"
+                  }
+                ],
+                "present": true
+              },
+              "group_name": "Sandworm Team"
+            }
+          }
+        },
+        {
+          "group_id": "G1003",
+          "releases": {
+            "15.1": {
+              "antecedent": {
+                "active_uses_records": [],
+                "present": false
+              },
+              "consequent": {
+                "active_uses_records": [
+                  {
+                    "citation_labels": [
+                      "Palo Alto Unit 42 OutSteel SaintBot February 2022 "
+                    ],
+                    "references": [
+                      {
+                        "source_name": "Palo Alto Unit 42 OutSteel SaintBot February 2022 ",
+                        "url": "https://unit42.paloaltonetworks.com/ukraine-targeted-outsteel-saintbot/"
+                      }
+                    ],
+                    "relationship_id": "relationship--2a7bd59d-7905-44ae-9134-1601e636f73f"
+                  }
+                ],
+                "present": true
+              },
+              "group_name": "Ember Bear"
+            },
+            "18.0": {
+              "antecedent": {
+                "active_uses_records": [
+                  {
+                    "citation_labels": [
+                      "Cadet Blizzard emerges as novel threat actor"
+                    ],
+                    "references": [
+                      {
+                        "source_name": "Cadet Blizzard emerges as novel threat actor",
+                        "url": "https://www.microsoft.com/en-us/security/blog/2023/06/14/cadet-blizzard-emerges-as-a-novel-and-distinct-russian-threat-actor/"
+                      }
+                    ],
+                    "relationship_id": "relationship--7a255276-de2b-466b-bb8c-f274e7b4adae"
+                  }
+                ],
+                "present": true
+              },
+              "consequent": {
+                "active_uses_records": [],
+                "present": false
+              },
+              "group_name": "Ember Bear"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "antecedent": "T1070.004",
+      "case_id": "R05",
+      "confidence_decimal": {
+        "15.1": 0.6842105263157895,
+        "18.0": 0.7435897435897436,
+        "delta": 0.059379217273954114
+      },
+      "confidence_exact": {
+        "15.1": "13/19",
+        "18.0": "29/39",
+        "delta": "44/741"
+      },
+      "consequent": "T1588.002",
+      "counts": {
+        "15.1": {
+          "nA": 38,
+          "nAB": 26
+        },
+        "18.0": {
+          "nA": 39,
+          "nAB": 29
+        }
+      },
+      "group_state_changes": {
+        "antecedent_gains": 1,
+        "antecedent_losses": 0,
+        "joint_gains": 3,
+        "joint_losses": 0
+      },
+      "names": {
+        "15.1": {
+          "antecedent": "File Deletion",
+          "consequent": "Tool"
+        },
+        "18.0": {
+          "antecedent": "File Deletion",
+          "consequent": "Tool"
+        }
+      },
+      "witnesses": [
+        {
+          "group_id": "G0047",
+          "releases": {
+            "15.1": {
+              "antecedent": {
+                "active_uses_records": [
+                  {
+                    "citation_labels": [
+                      "CERT-EE Gamaredon January 2021",
+                      "Symantec Shuckworm January 2022",
+                      "TrendMicro Gamaredon April 2020"
+                    ],
+                    "references": [
+                      {
+                        "source_name": "CERT-EE Gamaredon January 2021",
+                        "url": "https://www.ria.ee/sites/default/files/content-editors/kuberturve/tale_of_gamaredon_infection.pdf"
+                      },
+                      {
+                        "source_name": "TrendMicro Gamaredon April 2020",
+                        "url": "https://blog.trendmicro.com/trendlabs-security-intelligence/gamaredon-apt-group-use-covid-19-lure-in-campaigns/"
+                      },
+                      {
+                        "source_name": "Symantec Shuckworm January 2022",
+                        "url": "https://symantec-enterprise-blogs.security.com/blogs/threat-intelligence/shuckworm-gamaredon-espionage-ukraine"
+                      }
+                    ],
+                    "relationship_id": "relationship--bda5489b-7735-4793-8816-fc2238f6957f"
+                  }
+                ],
+                "present": true
+              },
+              "consequent": {
+                "active_uses_records": [],
+                "present": false
+              },
+              "group_name": "Gamaredon Group"
+            },
+            "18.0": {
+              "antecedent": {
+                "active_uses_records": [
+                  {
+                    "citation_labels": [
+                      "CERT-EE Gamaredon January 2021",
+                      "ESET Gamaredon Sept2024",
+                      "Symantec Shuckworm January 2022",
+                      "TrendMicro Gamaredon April 2020"
+                    ],
+                    "references": [
+                      {
+                        "source_name": "CERT-EE Gamaredon January 2021",
+                        "url": "https://www.ria.ee/sites/default/files/content-editors/kuberturve/tale_of_gamaredon_infection.pdf"
+                      },
+                      {
+                        "source_name": "TrendMicro Gamaredon April 2020",
+                        "url": "https://blog.trendmicro.com/trendlabs-security-intelligence/gamaredon-apt-group-use-covid-19-lure-in-campaigns/"
+                      },
+                      {
+                        "source_name": "ESET Gamaredon Sept2024",
+                        "url": "https://web-assets.esetstatic.com/wls/en/papers/white-papers/cyberespionage-gamaredon-way.pdf"
+                      },
+                      {
+                        "source_name": "Symantec Shuckworm January 2022",
+                        "url": "https://symantec-enterprise-blogs.security.com/blogs/threat-intelligence/shuckworm-gamaredon-espionage-ukraine"
+                      }
+                    ],
+                    "relationship_id": "relationship--bda5489b-7735-4793-8816-fc2238f6957f"
+                  }
+                ],
+                "present": true
+              },
+              "consequent": {
+                "active_uses_records": [
+                  {
+                    "citation_labels": [
+                      "ESET Gamaredon Sept2024",
+                      "unit42_gamaredon_dec2022"
+                    ],
+                    "references": [
+                      {
+                        "source_name": "ESET Gamaredon Sept2024",
+                        "url": "https://web-assets.esetstatic.com/wls/en/papers/white-papers/cyberespionage-gamaredon-way.pdf"
+                      },
+                      {
+                        "source_name": "unit42_gamaredon_dec2022",
+                        "url": "https://unit42.paloaltonetworks.com/trident-ursa/"
+                      }
+                    ],
+                    "relationship_id": "relationship--c4cced3e-4a44-48e0-a299-63a03c63b598"
+                  }
+                ],
+                "present": true
+              },
+              "group_name": "Gamaredon Group"
+            }
+          }
+        },
+        {
+          "group_id": "G1003",
+          "releases": {
+            "15.1": {
+              "antecedent": {
+                "active_uses_records": [],
+                "present": false
+              },
+              "consequent": {
+                "active_uses_records": [
+                  {
+                    "citation_labels": [
+                      "Palo Alto Unit 42 OutSteel SaintBot February 2022 "
+                    ],
+                    "references": [
+                      {
+                        "source_name": "Palo Alto Unit 42 OutSteel SaintBot February 2022 ",
+                        "url": "https://unit42.paloaltonetworks.com/ukraine-targeted-outsteel-saintbot/"
+                      }
+                    ],
+                    "relationship_id": "relationship--2a7bd59d-7905-44ae-9134-1601e636f73f"
+                  }
+                ],
+                "present": true
+              },
+              "group_name": "Ember Bear"
+            },
+            "18.0": {
+              "antecedent": {
+                "active_uses_records": [
+                  {
+                    "citation_labels": [
+                      "Cadet Blizzard emerges as novel threat actor"
+                    ],
+                    "references": [
+                      {
+                        "source_name": "Cadet Blizzard emerges as novel threat actor",
+                        "url": "https://www.microsoft.com/en-us/security/blog/2023/06/14/cadet-blizzard-emerges-as-a-novel-and-distinct-russian-threat-actor/"
+                      }
+                    ],
+                    "relationship_id": "relationship--3dfd09c1-dde9-4bbf-9cfc-57b263b91284"
+                  }
+                ],
+                "present": true
+              },
+              "consequent": {
+                "active_uses_records": [],
+                "present": false
+              },
+              "group_name": "Ember Bear"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "antecedent": "T1059.003",
+      "case_id": "R06",
+      "confidence_decimal": {
+        "15.1": 0.5,
+        "18.0": 0.559322033898305,
+        "delta": 0.059322033898305086
+      },
+      "confidence_exact": {
+        "15.1": "1/2",
+        "18.0": "33/59",
+        "delta": "7/118"
+      },
+      "consequent": "T1036.005",
+      "counts": {
+        "15.1": {
+          "nA": 60,
+          "nAB": 30
+        },
+        "18.0": {
+          "nA": 59,
+          "nAB": 33
+        }
+      },
+      "group_state_changes": {
+        "antecedent_gains": 0,
+        "antecedent_losses": 1,
+        "joint_gains": 3,
+        "joint_losses": 0
+      },
+      "names": {
+        "15.1": {
+          "antecedent": "Windows Command Shell",
+          "consequent": "Match Legitimate Name or Location"
+        },
+        "18.0": {
+          "antecedent": "Windows Command Shell",
+          "consequent": "Match Legitimate Resource Name or Location"
+        }
+      },
+      "witnesses": [
+        {
+          "group_id": "G0010",
+          "releases": {
+            "15.1": {
+              "antecedent": {
+                "active_uses_records": [
+                  {
+                    "citation_labels": [
+                      "ESET Turla PowerShell May 2019",
+                      "Symantec Waterbug Jun 2019"
+                    ],
+                    "references": [
+                      {
+                        "source_name": "ESET Turla PowerShell May 2019",
+                        "url": "https://www.welivesecurity.com/2019/05/29/turla-powershell-usage/"
+                      },
+                      {
+                        "source_name": "Symantec Waterbug Jun 2019",
+                        "url": "https://www.symantec.com/blogs/threat-intelligence/waterbug-espionage-governments"
+                      }
+                    ],
+                    "relationship_id": "relationship--9850f990-17ed-40f5-8065-a455f1198404"
+                  }
+                ],
+                "present": true
+              },
+              "consequent": {
+                "active_uses_records": [],
+                "present": false
+              },
+              "group_name": "Turla"
+            },
+            "18.0": {
+              "antecedent": {
+                "active_uses_records": [
+                  {
+                    "citation_labels": [
+                      "ESET Turla PowerShell May 2019",
+                      "Symantec Waterbug Jun 2019"
+                    ],
+                    "references": [
+                      {
+                        "source_name": "ESET Turla PowerShell May 2019",
+                        "url": "https://www.welivesecurity.com/2019/05/29/turla-powershell-usage/"
+                      },
+                      {
+                        "source_name": "Symantec Waterbug Jun 2019",
+                        "url": "https://www.symantec.com/blogs/threat-intelligence/waterbug-espionage-governments"
+                      }
+                    ],
+                    "relationship_id": "relationship--9850f990-17ed-40f5-8065-a455f1198404"
+                  }
+                ],
+                "present": true
+              },
+              "consequent": {
+                "active_uses_records": [
+                  {
+                    "citation_labels": [
+                      "ESET Turla Lunar toolset May 2024"
+                    ],
+                    "references": [
+                      {
+                        "source_name": "ESET Turla Lunar toolset May 2024",
+                        "url": "https://www.welivesecurity.com/en/eset-research/moon-backdoors-lunar-landing-diplomatic-missions/"
+                      }
+                    ],
+                    "relationship_id": "relationship--ef175c83-cc75-462a-93b1-bf9bb1f99290"
+                  }
+                ],
+                "present": true
+              },
+              "group_name": "Turla"
+            }
+          }
+        },
+        {
+          "group_id": "G1003",
+          "releases": {
+            "15.1": {
+              "antecedent": {
+                "active_uses_records": [
+                  {
+                    "citation_labels": [
+                      "Palo Alto Unit 42 OutSteel SaintBot February 2022 "
+                    ],
+                    "references": [
+                      {
+                        "source_name": "Palo Alto Unit 42 OutSteel SaintBot February 2022 ",
+                        "url": "https://unit42.paloaltonetworks.com/ukraine-targeted-outsteel-saintbot/"
+                      }
+                    ],
+                    "relationship_id": "relationship--d75dcb5a-4997-4d2f-b1ba-815ebae54478"
+                  }
+                ],
+                "present": true
+              },
+              "consequent": {
+                "active_uses_records": [],
+                "present": false
+              },
+              "group_name": "Ember Bear"
+            },
+            "18.0": {
+              "antecedent": {
+                "active_uses_records": [],
+                "present": false
+              },
+              "consequent": {
+                "active_uses_records": [
+                  {
+                    "citation_labels": [
+                      "CISA GRU29155 2024"
+                    ],
+                    "references": [
+                      {
+                        "source_name": "CISA GRU29155 2024",
+                        "url": "https://www.cisa.gov/sites/default/files/2024-09/aa24-249a-russian-military-cyber-actors-target-us-and-global-critical-infrastructure.pdf"
+                      }
+                    ],
+                    "relationship_id": "relationship--d76a4696-ace5-4951-9733-a63a49479240"
+                  }
+                ],
+                "present": true
+              },
+              "group_name": "Ember Bear"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "antecedent": "T1078",
+      "case_id": "R07",
+      "confidence_decimal": {
+        "15.1": 0.6470588235294118,
+        "18.0": 0.7027027027027027,
+        "delta": 0.05564387917329094
+      },
+      "confidence_exact": {
+        "15.1": "11/17",
+        "18.0": "26/37",
+        "delta": "35/629"
+      },
+      "consequent": "T1059.001",
+      "counts": {
+        "15.1": {
+          "nA": 34,
+          "nAB": 22
+        },
+        "18.0": {
+          "nA": 37,
+          "nAB": 26
+        }
+      },
+      "group_state_changes": {
+        "antecedent_gains": 3,
+        "antecedent_losses": 0,
+        "joint_gains": 4,
+        "joint_losses": 0
+      },
+      "names": {
+        "15.1": {
+          "antecedent": "Valid Accounts",
+          "consequent": "PowerShell"
+        },
+        "18.0": {
+          "antecedent": "Valid Accounts",
+          "consequent": "PowerShell"
+        }
+      },
+      "witnesses": [
+        {
+          "group_id": "G0119",
+          "releases": {
+            "15.1": {
+              "antecedent": {
+                "active_uses_records": [],
+                "present": false
+              },
+              "consequent": {
+                "active_uses_records": [
+                  {
+                    "citation_labels": [
+                      "Crowdstrike Indrik November 2018",
+                      "Symantec WastedLocker June 2020"
+                    ],
+                    "references": [
+                      {
+                        "source_name": "Crowdstrike Indrik November 2018",
+                        "url": "https://www.crowdstrike.com/blog/big-game-hunting-the-evolution-of-indrik-spider-from-dridex-wire-fraud-to-bitpaymer-targeted-ransomware/"
+                      },
+                      {
+                        "source_name": "Symantec WastedLocker June 2020",
+                        "url": "https://symantec-enterprise-blogs.security.com/blogs/threat-intelligence/wastedlocker-ransomware-us"
+                      }
+                    ],
+                    "relationship_id": "relationship--7005793f-b8da-49c5-8985-9d4476c3faaf"
+                  }
+                ],
+                "present": true
+              },
+              "group_name": "Indrik Spider"
+            },
+            "18.0": {
+              "antecedent": {
+                "active_uses_records": [
+                  {
+                    "citation_labels": [
+                      "Mandiant_UNC2165"
+                    ],
+                    "references": [
+                      {
+                        "source_name": "Mandiant_UNC2165",
+                        "url": "https://cloud.google.com/blog/topics/threat-intelligence/unc2165-shifts-to-evade-sanctions/"
+                      }
+                    ],
+                    "relationship_id": "relationship--8f0596f7-159c-43c0-a848-cffb02fc3c9e"
+                  }
+                ],
+                "present": true
+              },
+              "consequent": {
+                "active_uses_records": [
+                  {
+                    "citation_labels": [
+                      "Crowdstrike Indrik November 2018",
+                      "Symantec WastedLocker June 2020"
+                    ],
+                    "references": [
+                      {
+                        "source_name": "Crowdstrike Indrik November 2018",
+                        "url": "https://www.crowdstrike.com/blog/big-game-hunting-the-evolution-of-indrik-spider-from-dridex-wire-fraud-to-bitpaymer-targeted-ransomware/"
+                      },
+                      {
+                        "source_name": "Symantec WastedLocker June 2020",
+                        "url": "https://symantec-enterprise-blogs.security.com/blogs/threat-intelligence/wastedlocker-ransomware-us"
+                      }
+                    ],
+                    "relationship_id": "relationship--7005793f-b8da-49c5-8985-9d4476c3faaf"
+                  }
+                ],
+                "present": true
+              },
+              "group_name": "Indrik Spider"
+            }
+          }
+        },
+        {
+          "group_id": "G1015",
+          "releases": {
+            "15.1": {
+              "antecedent": {
+                "active_uses_records": [],
+                "present": false
+              },
+              "consequent": {
+                "active_uses_records": [],
+                "present": false
+              },
+              "group_name": "Scattered Spider"
+            },
+            "18.0": {
+              "antecedent": {
+                "active_uses_records": [
+                  {
+                    "citation_labels": [
+                      "Mandiant UNC3944 May 2025",
+                      "Mandiant VMware vSphere JUL 2025"
+                    ],
+                    "references": [
+                      {
+                        "source_name": "Mandiant VMware vSphere JUL 2025",
+                        "url": "https://cloud.google.com/blog/topics/threat-intelligence/defending-vsphere-from-unc3944"
+                      },
+                      {
+                        "source_name": "Mandiant UNC3944 May 2025",
+                        "url": "https://cloud.google.com/blog/topics/threat-intelligence/unc3944-proactive-hardening-recommendations"
+                      }
+                    ],
+                    "relationship_id": "relationship--18723832-1945-437e-a750-08b2557e88f8"
+                  }
+                ],
+                "present": true
+              },
+              "consequent": {
+                "active_uses_records": [
+                  {
+                    "citation_labels": [
+                      "CrowdStrike Scattered Spider JUL 2025"
+                    ],
+                    "references": [
+                      {
+                        "source_name": "CrowdStrike Scattered Spider JUL 2025",
+                        "url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-services-observes-scattered-spider-escalate-attacks/"
+                      }
+                    ],
+                    "relationship_id": "relationship--cfdbe994-9056-421f-b400-c423be11a890"
+                  }
+                ],
+                "present": true
+              },
+              "group_name": "Scattered Spider"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "antecedent": "T1059.001",
+      "case_id": "R08",
+      "confidence_decimal": {
+        "15.1": 0.34782608695652173,
+        "18.0": 0.4027777777777778,
+        "delta": 0.05495169082125604
+      },
+      "confidence_exact": {
+        "15.1": "8/23",
+        "18.0": "29/72",
+        "delta": "91/1656"
+      },
+      "consequent": "T1018",
+      "counts": {
+        "15.1": {
+          "nA": 69,
+          "nAB": 24
+        },
+        "18.0": {
+          "nA": 72,
+          "nAB": 29
+        }
+      },
+      "group_state_changes": {
+        "antecedent_gains": 3,
+        "antecedent_losses": 0,
+        "joint_gains": 5,
+        "joint_losses": 0
+      },
+      "names": {
+        "15.1": {
+          "antecedent": "PowerShell",
+          "consequent": "Remote System Discovery"
+        },
+        "18.0": {
+          "antecedent": "PowerShell",
+          "consequent": "Remote System Discovery"
+        }
+      },
+      "witnesses": [
+        {
+          "group_id": "G0096",
+          "releases": {
+            "15.1": {
+              "antecedent": {
+                "active_uses_records": [
+                  {
+                    "citation_labels": [
+                      "FireEye APT41 Aug 2019",
+                      "FireEye APT41 March 2020"
+                    ],
+                    "references": [
+                      {
+                        "source_name": "FireEye APT41 Aug 2019",
+                        "url": "https://www.mandiant.com/sites/default/files/2022-02/rt-apt41-dual-operation.pdf"
+                      },
+                      {
+                        "source_name": "FireEye APT41 March 2020",
+                        "url": "https://www.fireeye.com/blog/threat-research/2020/03/apt41-initiates-global-intrusion-campaign-using-multiple-exploits.html"
+                      }
+                    ],
+                    "relationship_id": "relationship--1aaecef9-d21a-420c-a6c0-53cca7a5e5d8"
+                  }
+                ],
+                "present": true
+              },
+              "consequent": {
+                "active_uses_records": [],
+                "present": false
+              },
+              "group_name": "APT41"
+            },
+            "18.0": {
+              "antecedent": {
+                "active_uses_records": [
+                  {
+                    "citation_labels": [
+                      "FireEye APT41 Aug 2019",
+                      "FireEye APT41 March 2020"
+                    ],
+                    "references": [
+                      {
+                        "source_name": "FireEye APT41 Aug 2019",
+                        "url": "https://www.mandiant.com/sites/default/files/2022-02/rt-apt41-dual-operation.pdf"
+                      },
+                      {
+                        "source_name": "FireEye APT41 March 2020",
+                        "url": "https://www.fireeye.com/blog/threat-research/2020/03/apt41-initiates-global-intrusion-campaign-using-multiple-exploits.html"
+                      }
+                    ],
+                    "relationship_id": "relationship--1aaecef9-d21a-420c-a6c0-53cca7a5e5d8"
+                  }
+                ],
+                "present": true
+              },
+              "consequent": {
+                "active_uses_records": [
+                  {
+                    "citation_labels": [
+                      "apt41_dcsocytec_dec2022"
+                    ],
+                    "references": [
+                      {
+                        "source_name": "apt41_dcsocytec_dec2022",
+                        "url": "https://medium.com/@DCSO_CyTec/apt41-the-spy-who-failed-to-encrypt-me-24fc0f49cad1"
+                      }
+                    ],
+                    "relationship_id": "relationship--2ea4f604-c23b-4d67-8648-f2c170378e78"
+                  }
+                ],
+                "present": true
+              },
+              "group_name": "APT41"
+            }
+          }
+        },
+        {
+          "group_id": "G1012",
+          "releases": {
+            "15.1": {
+              "antecedent": {
+                "active_uses_records": [],
+                "present": false
+              },
+              "consequent": {
+                "active_uses_records": [],
+                "present": false
+              },
+              "group_name": "CURIUM"
+            },
+            "18.0": {
+              "antecedent": {
+                "active_uses_records": [
+                  {
+                    "citation_labels": [
+                      "Symantec Tortoiseshell 2019"
+                    ],
+                    "references": [
+                      {
+                        "source_name": "Symantec Tortoiseshell 2019",
+                        "url": "https://symantec-enterprise-blogs.security.com/blogs/threat-intelligence/tortoiseshell-apt-supply-chain"
+                      }
+                    ],
+                    "relationship_id": "relationship--dd909ab4-9160-4194-9213-7478189936e0"
+                  }
+                ],
+                "present": true
+              },
+              "consequent": {
+                "active_uses_records": [],
+                "present": false
+              },
+              "group_name": "CURIUM"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "antecedent": "T1059.001",
+      "case_id": "R09",
+      "confidence_decimal": {
+        "15.1": 0.34782608695652173,
+        "18.0": 0.4027777777777778,
+        "delta": 0.05495169082125604
+      },
+      "confidence_exact": {
+        "15.1": "8/23",
+        "18.0": "29/72",
+        "delta": "91/1656"
+      },
+      "consequent": "T1021.001",
+      "counts": {
+        "15.1": {
+          "nA": 69,
+          "nAB": 24
+        },
+        "18.0": {
+          "nA": 72,
+          "nAB": 29
+        }
+      },
+      "group_state_changes": {
+        "antecedent_gains": 3,
+        "antecedent_losses": 0,
+        "joint_gains": 5,
+        "joint_losses": 0
+      },
+      "names": {
+        "15.1": {
+          "antecedent": "PowerShell",
+          "consequent": "Remote Desktop Protocol"
+        },
+        "18.0": {
+          "antecedent": "PowerShell",
+          "consequent": "Remote Desktop Protocol"
+        }
+      },
+      "witnesses": [
+        {
+          "group_id": "G0119",
+          "releases": {
+            "15.1": {
+              "antecedent": {
+                "active_uses_records": [
+                  {
+                    "citation_labels": [
+                      "Crowdstrike Indrik November 2018",
+                      "Symantec WastedLocker June 2020"
+                    ],
+                    "references": [
+                      {
+                        "source_name": "Crowdstrike Indrik November 2018",
+                        "url": "https://www.crowdstrike.com/blog/big-game-hunting-the-evolution-of-indrik-spider-from-dridex-wire-fraud-to-bitpaymer-targeted-ransomware/"
+                      },
+                      {
+                        "source_name": "Symantec WastedLocker June 2020",
+                        "url": "https://symantec-enterprise-blogs.security.com/blogs/threat-intelligence/wastedlocker-ransomware-us"
+                      }
+                    ],
+                    "relationship_id": "relationship--7005793f-b8da-49c5-8985-9d4476c3faaf"
+                  }
+                ],
+                "present": true
+              },
+              "consequent": {
+                "active_uses_records": [],
+                "present": false
+              },
+              "group_name": "Indrik Spider"
+            },
+            "18.0": {
+              "antecedent": {
+                "active_uses_records": [
+                  {
+                    "citation_labels": [
+                      "Crowdstrike Indrik November 2018",
+                      "Symantec WastedLocker June 2020"
+                    ],
+                    "references": [
+                      {
+                        "source_name": "Crowdstrike Indrik November 2018",
+                        "url": "https://www.crowdstrike.com/blog/big-game-hunting-the-evolution-of-indrik-spider-from-dridex-wire-fraud-to-bitpaymer-targeted-ransomware/"
+                      },
+                      {
+                        "source_name": "Symantec WastedLocker June 2020",
+                        "url": "https://symantec-enterprise-blogs.security.com/blogs/threat-intelligence/wastedlocker-ransomware-us"
+                      }
+                    ],
+                    "relationship_id": "relationship--7005793f-b8da-49c5-8985-9d4476c3faaf"
+                  }
+                ],
+                "present": true
+              },
+              "consequent": {
+                "active_uses_records": [
+                  {
+                    "citation_labels": [
+                      "Mandiant_UNC2165"
+                    ],
+                    "references": [
+                      {
+                        "source_name": "Mandiant_UNC2165",
+                        "url": "https://cloud.google.com/blog/topics/threat-intelligence/unc2165-shifts-to-evade-sanctions/"
+                      }
+                    ],
+                    "relationship_id": "relationship--59a330b5-9ca3-4888-b81d-ce9e6ce564e5"
+                  }
+                ],
+                "present": true
+              },
+              "group_name": "Indrik Spider"
+            }
+          }
+        },
+        {
+          "group_id": "G1012",
+          "releases": {
+            "15.1": {
+              "antecedent": {
+                "active_uses_records": [],
+                "present": false
+              },
+              "consequent": {
+                "active_uses_records": [],
+                "present": false
+              },
+              "group_name": "CURIUM"
+            },
+            "18.0": {
+              "antecedent": {
+                "active_uses_records": [
+                  {
+                    "citation_labels": [
+                      "Symantec Tortoiseshell 2019"
+                    ],
+                    "references": [
+                      {
+                        "source_name": "Symantec Tortoiseshell 2019",
+                        "url": "https://symantec-enterprise-blogs.security.com/blogs/threat-intelligence/tortoiseshell-apt-supply-chain"
+                      }
+                    ],
+                    "relationship_id": "relationship--dd909ab4-9160-4194-9213-7478189936e0"
+                  }
+                ],
+                "present": true
+              },
+              "consequent": {
+                "active_uses_records": [],
+                "present": false
+              },
+              "group_name": "CURIUM"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "antecedent": "T1059.001",
+      "case_id": "R10",
+      "confidence_decimal": {
+        "15.1": 0.4492753623188406,
+        "18.0": 0.5,
+        "delta": 0.050724637681159424
+      },
+      "confidence_exact": {
+        "15.1": "31/69",
+        "18.0": "1/2",
+        "delta": "7/138"
+      },
+      "consequent": "T1036.005",
+      "counts": {
+        "15.1": {
+          "nA": 69,
+          "nAB": 31
+        },
+        "18.0": {
+          "nA": 72,
+          "nAB": 36
+        }
+      },
+      "group_state_changes": {
+        "antecedent_gains": 3,
+        "antecedent_losses": 0,
+        "joint_gains": 5,
+        "joint_losses": 0
+      },
+      "names": {
+        "15.1": {
+          "antecedent": "PowerShell",
+          "consequent": "Match Legitimate Name or Location"
+        },
+        "18.0": {
+          "antecedent": "PowerShell",
+          "consequent": "Match Legitimate Resource Name or Location"
+        }
+      },
+      "witnesses": [
+        {
+          "group_id": "G0010",
+          "releases": {
+            "15.1": {
+              "antecedent": {
+                "active_uses_records": [
+                  {
+                    "citation_labels": [
+                      "ESET Turla Mosquito May 2018",
+                      "ESET Turla PowerShell May 2019",
+                      "Symantec Waterbug Jun 2019"
+                    ],
+                    "references": [
+                      {
+                        "source_name": "ESET Turla Mosquito May 2018",
+                        "url": "https://www.welivesecurity.com/2018/05/22/turla-mosquito-shift-towards-generic-tools/"
+                      },
+                      {
+                        "source_name": "ESET Turla PowerShell May 2019",
+                        "url": "https://www.welivesecurity.com/2019/05/29/turla-powershell-usage/"
+                      },
+                      {
+                        "source_name": "Symantec Waterbug Jun 2019",
+                        "url": "https://www.symantec.com/blogs/threat-intelligence/waterbug-espionage-governments"
+                      }
+                    ],
+                    "relationship_id": "relationship--ada9885f-276a-4f97-859d-1bb9f73b58c1"
+                  }
+                ],
+                "present": true
+              },
+              "consequent": {
+                "active_uses_records": [],
+                "present": false
+              },
+              "group_name": "Turla"
+            },
+            "18.0": {
+              "antecedent": {
+                "active_uses_records": [
+                  {
+                    "citation_labels": [
+                      "ESET Turla Mosquito May 2018",
+                      "ESET Turla PowerShell May 2019",
+                      "Symantec Waterbug Jun 2019"
+                    ],
+                    "references": [
+                      {
+                        "source_name": "ESET Turla Mosquito May 2018",
+                        "url": "https://www.welivesecurity.com/2018/05/22/turla-mosquito-shift-towards-generic-tools/"
+                      },
+                      {
+                        "source_name": "ESET Turla PowerShell May 2019",
+                        "url": "https://www.welivesecurity.com/2019/05/29/turla-powershell-usage/"
+                      },
+                      {
+                        "source_name": "Symantec Waterbug Jun 2019",
+                        "url": "https://www.symantec.com/blogs/threat-intelligence/waterbug-espionage-governments"
+                      }
+                    ],
+                    "relationship_id": "relationship--ada9885f-276a-4f97-859d-1bb9f73b58c1"
+                  }
+                ],
+                "present": true
+              },
+              "consequent": {
+                "active_uses_records": [
+                  {
+                    "citation_labels": [
+                      "ESET Turla Lunar toolset May 2024"
+                    ],
+                    "references": [
+                      {
+                        "source_name": "ESET Turla Lunar toolset May 2024",
+                        "url": "https://www.welivesecurity.com/en/eset-research/moon-backdoors-lunar-landing-diplomatic-missions/"
+                      }
+                    ],
+                    "relationship_id": "relationship--ef175c83-cc75-462a-93b1-bf9bb1f99290"
+                  }
+                ],
+                "present": true
+              },
+              "group_name": "Turla"
+            }
+          }
+        },
+        {
+          "group_id": "G1012",
+          "releases": {
+            "15.1": {
+              "antecedent": {
+                "active_uses_records": [],
+                "present": false
+              },
+              "consequent": {
+                "active_uses_records": [],
+                "present": false
+              },
+              "group_name": "CURIUM"
+            },
+            "18.0": {
+              "antecedent": {
+                "active_uses_records": [
+                  {
+                    "citation_labels": [
+                      "Symantec Tortoiseshell 2019"
+                    ],
+                    "references": [
+                      {
+                        "source_name": "Symantec Tortoiseshell 2019",
+                        "url": "https://symantec-enterprise-blogs.security.com/blogs/threat-intelligence/tortoiseshell-apt-supply-chain"
+                      }
+                    ],
+                    "relationship_id": "relationship--dd909ab4-9160-4194-9213-7478189936e0"
+                  }
+                ],
+                "present": true
+              },
+              "consequent": {
+                "active_uses_records": [],
+                "present": false
+              },
+              "group_name": "CURIUM"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "antecedent": "T1083",
+      "case_id": "R11",
+      "confidence_decimal": {
+        "15.1": 0.6585365853658537,
+        "18.0": 0.5813953488372093,
+        "delta": -0.07714123652864435
+      },
+      "confidence_exact": {
+        "15.1": "27/41",
+        "18.0": "25/43",
+        "delta": "-136/1763"
+      },
+      "consequent": "T1082",
+      "counts": {
+        "15.1": {
+          "nA": 41,
+          "nAB": 27
+        },
+        "18.0": {
+          "nA": 43,
+          "nAB": 25
+        }
+      },
+      "group_state_changes": {
+        "antecedent_gains": 2,
+        "antecedent_losses": 0,
+        "joint_gains": 1,
+        "joint_losses": 3
+      },
+      "names": {
+        "15.1": {
+          "antecedent": "File and Directory Discovery",
+          "consequent": "System Information Discovery"
+        },
+        "18.0": {
+          "antecedent": "File and Directory Discovery",
+          "consequent": "System Information Discovery"
+        }
+      },
+      "witnesses": [
+        {
+          "group_id": "G0114",
+          "releases": {
+            "15.1": {
+              "antecedent": {
+                "active_uses_records": [
+                  {
+                    "citation_labels": [
+                      "NCC Group Chimera January 2021"
+                    ],
+                    "references": [
+                      {
+                        "source_name": "NCC Group Chimera January 2021",
+                        "url": "https://research.nccgroup.com/2021/01/12/abusing-cloud-services-to-fly-under-the-radar/"
+                      }
+                    ],
+                    "relationship_id": "relationship--577a7635-c4e3-42ab-8f16-d59330fdd535"
+                  }
+                ],
+                "present": true
+              },
+              "consequent": {
+                "active_uses_records": [
+                  {
+                    "citation_labels": [
+                      "NCC Group Chimera January 2021"
+                    ],
+                    "references": [
+                      {
+                        "source_name": "NCC Group Chimera January 2021",
+                        "url": "https://research.nccgroup.com/2021/01/12/abusing-cloud-services-to-fly-under-the-radar/"
+                      }
+                    ],
+                    "relationship_id": "relationship--c3556085-d0ed-41dc-9ed4-a0a0c65ee104"
+                  }
+                ],
+                "present": true
+              },
+              "group_name": "Chimera"
+            },
+            "18.0": {
+              "antecedent": {
+                "active_uses_records": [
+                  {
+                    "citation_labels": [
+                      "NCC Group Chimera January 2021"
+                    ],
+                    "references": [
+                      {
+                        "source_name": "NCC Group Chimera January 2021",
+                        "url": "https://web.archive.org/web/20230218064220/https://research.nccgroup.com/2021/01/12/abusing-cloud-services-to-fly-under-the-radar/"
+                      }
+                    ],
+                    "relationship_id": "relationship--577a7635-c4e3-42ab-8f16-d59330fdd535"
+                  }
+                ],
+                "present": true
+              },
+              "consequent": {
+                "active_uses_records": [],
+                "present": false
+              },
+              "group_name": "Chimera"
+            }
+          }
+        },
+        {
+          "group_id": "G0030",
+          "releases": {
+            "15.1": {
+              "antecedent": {
+                "active_uses_records": [],
+                "present": false
+              },
+              "consequent": {
+                "active_uses_records": [],
+                "present": false
+              },
+              "group_name": "Lotus Blossom"
+            },
+            "18.0": {
+              "antecedent": {
+                "active_uses_records": [
+                  {
+                    "citation_labels": [
+                      "Cisco LotusBlossom 2025"
+                    ],
+                    "references": [
+                      {
+                        "source_name": "Cisco LotusBlossom 2025",
+                        "url": "https://blog.talosintelligence.com/lotus-blossom-espionage-group/"
+                      }
+                    ],
+                    "relationship_id": "relationship--941c2dbc-ca93-4206-b023-fabc7476ac16"
+                  }
+                ],
+                "present": true
+              },
+              "consequent": {
+                "active_uses_records": [],
+                "present": false
+              },
+              "group_name": "Lotus Blossom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "antecedent": "T1204.001",
+      "case_id": "R12",
+      "confidence_decimal": {
+        "15.1": 1.0,
+        "18.0": 0.925,
+        "delta": -0.075
+      },
+      "confidence_exact": {
+        "15.1": "1",
+        "18.0": "37/40",
+        "delta": "-3/40"
+      },
+      "consequent": "T1566.002",
+      "counts": {
+        "15.1": {
+          "nA": 39,
+          "nAB": 39
+        },
+        "18.0": {
+          "nA": 40,
+          "nAB": 37
+        }
+      },
+      "group_state_changes": {
+        "antecedent_gains": 2,
+        "antecedent_losses": 1,
+        "joint_gains": 0,
+        "joint_losses": 2
+      },
+      "names": {
+        "15.1": {
+          "antecedent": "Malicious Link",
+          "consequent": "Spearphishing Link"
+        },
+        "18.0": {
+          "antecedent": "Malicious Link",
+          "consequent": "Spearphishing Link"
+        }
+      },
+      "witnesses": [
+        {
+          "group_id": "G0007",
+          "releases": {
+            "15.1": {
+              "antecedent": {
+                "active_uses_records": [
+                  {
+                    "citation_labels": [
+                      "Secureworks IRON TWILIGHT Active Measures March 2017",
+                      "US District Court Indictment GRU Oct 2018"
+                    ],
+                    "references": [
+                      {
+                        "source_name": "US District Court Indictment GRU Oct 2018",
+                        "url": "https://www.justice.gov/opa/page/file/1098481/download"
+                      },
+                      {
+                        "source_name": "Secureworks IRON TWILIGHT Active Measures March 2017",
+                        "url": "https://www.secureworks.com/research/iron-twilight-supports-active-measures"
+                      }
+                    ],
+                    "relationship_id": "relationship--d7af8f20-9581-4b41-a591-118842f8ba6e"
+                  }
+                ],
+                "present": true
+              },
+              "consequent": {
+                "active_uses_records": [
+                  {
+                    "citation_labels": [
+                      "DOJ GRU Indictment Jul 2018",
+                      "ESET Zebrocy May 2019",
+                      "Secureworks IRON TWILIGHT Active Measures March 2017",
+                      "US District Court Indictment GRU Oct 2018"
+                    ],
+                    "references": [
+                      {
+                        "source_name": "DOJ GRU Indictment Jul 2018",
+                        "url": "https://www.justice.gov/file/1080281/download"
+                      },
+                      {
+                        "source_name": "ESET Zebrocy May 2019",
+                        "url": "https://www.welivesecurity.com/2019/05/22/journey-zebrocy-land/"
+                      },
+                      {
+                        "source_name": "US District Court Indictment GRU Oct 2018",
+                        "url": "https://www.justice.gov/opa/page/file/1098481/download"
+                      },
+                      {
+                        "source_name": "Secureworks IRON TWILIGHT Active Measures March 2017",
+                        "url": "https://www.secureworks.com/research/iron-twilight-supports-active-measures"
+                      }
+                    ],
+                    "relationship_id": "relationship--c263ca38-f85d-42ab-b56d-8f6121c3aed6"
+                  }
+                ],
+                "present": true
+              },
+              "group_name": "APT28"
+            },
+            "18.0": {
+              "antecedent": {
+                "active_uses_records": [
+                  {
+                    "citation_labels": [
+                      "Secureworks IRON TWILIGHT Active Measures March 2017",
+                      "US District Court Indictment GRU Oct 2018"
+                    ],
+                    "references": [
+                      {
+                        "source_name": "US District Court Indictment GRU Oct 2018",
+                        "url": "https://www.justice.gov/opa/page/file/1098481/download"
+                      },
+                      {
+                        "source_name": "Secureworks IRON TWILIGHT Active Measures March 2017",
+                        "url": "https://www.secureworks.com/research/iron-twilight-supports-active-measures"
+                      }
+                    ],
+                    "relationship_id": "relationship--d7af8f20-9581-4b41-a591-118842f8ba6e"
+                  }
+                ],
+                "present": true
+              },
+              "consequent": {
+                "active_uses_records": [],
+                "present": false
+              },
+              "group_name": "APT28"
+            }
+          }
+        },
+        {
+          "group_id": "G0047",
+          "releases": {
+            "15.1": {
+              "antecedent": {
+                "active_uses_records": [],
+                "present": false
+              },
+              "consequent": {
+                "active_uses_records": [],
+                "present": false
+              },
+              "group_name": "Gamaredon Group"
+            },
+            "18.0": {
+              "antecedent": {
+                "active_uses_records": [
+                  {
+                    "citation_labels": [
+                      "ESET Gamaredon Sept2024",
+                      "unit42_gamaredon_dec2022"
+                    ],
+                    "references": [
+                      {
+                        "source_name": "ESET Gamaredon Sept2024",
+                        "url": "https://web-assets.esetstatic.com/wls/en/papers/white-papers/cyberespionage-gamaredon-way.pdf"
+                      },
+                      {
+                        "source_name": "unit42_gamaredon_dec2022",
+                        "url": "https://unit42.paloaltonetworks.com/trident-ursa/"
+                      }
+                    ],
+                    "relationship_id": "relationship--9730ebe6-78b7-4dbf-93f4-add720033985"
+                  }
+                ],
+                "present": true
+              },
+              "consequent": {
+                "active_uses_records": [],
+                "present": false
+              },
+              "group_name": "Gamaredon Group"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "antecedent": "T1016",
+      "case_id": "R13",
+      "confidence_decimal": {
+        "15.1": 0.7714285714285715,
+        "18.0": 0.7027027027027027,
+        "delta": -0.06872586872586872
+      },
+      "confidence_exact": {
+        "15.1": "27/35",
+        "18.0": "26/37",
+        "delta": "-89/1295"
+      },
+      "consequent": "T1082",
+      "counts": {
+        "15.1": {
+          "nA": 35,
+          "nAB": 27
+        },
+        "18.0": {
+          "nA": 37,
+          "nAB": 26
+        }
+      },
+      "group_state_changes": {
+        "antecedent_gains": 2,
+        "antecedent_losses": 0,
+        "joint_gains": 1,
+        "joint_losses": 2
+      },
+      "names": {
+        "15.1": {
+          "antecedent": "System Network Configuration Discovery",
+          "consequent": "System Information Discovery"
+        },
+        "18.0": {
+          "antecedent": "System Network Configuration Discovery",
+          "consequent": "System Information Discovery"
+        }
+      },
+      "witnesses": [
+        {
+          "group_id": "G0114",
+          "releases": {
+            "15.1": {
+              "antecedent": {
+                "active_uses_records": [
+                  {
+                    "citation_labels": [
+                      "NCC Group Chimera January 2021"
+                    ],
+                    "references": [
+                      {
+                        "source_name": "NCC Group Chimera January 2021",
+                        "url": "https://research.nccgroup.com/2021/01/12/abusing-cloud-services-to-fly-under-the-radar/"
+                      }
+                    ],
+                    "relationship_id": "relationship--817b9a3f-dec4-4269-ab36-4788c6e11c7b"
+                  }
+                ],
+                "present": true
+              },
+              "consequent": {
+                "active_uses_records": [
+                  {
+                    "citation_labels": [
+                      "NCC Group Chimera January 2021"
+                    ],
+                    "references": [
+                      {
+                        "source_name": "NCC Group Chimera January 2021",
+                        "url": "https://research.nccgroup.com/2021/01/12/abusing-cloud-services-to-fly-under-the-radar/"
+                      }
+                    ],
+                    "relationship_id": "relationship--c3556085-d0ed-41dc-9ed4-a0a0c65ee104"
+                  }
+                ],
+                "present": true
+              },
+              "group_name": "Chimera"
+            },
+            "18.0": {
+              "antecedent": {
+                "active_uses_records": [
+                  {
+                    "citation_labels": [
+                      "NCC Group Chimera January 2021"
+                    ],
+                    "references": [
+                      {
+                        "source_name": "NCC Group Chimera January 2021",
+                        "url": "https://web.archive.org/web/20230218064220/https://research.nccgroup.com/2021/01/12/abusing-cloud-services-to-fly-under-the-radar/"
+                      }
+                    ],
+                    "relationship_id": "relationship--817b9a3f-dec4-4269-ab36-4788c6e11c7b"
+                  }
+                ],
+                "present": true
+              },
+              "consequent": {
+                "active_uses_records": [],
+                "present": false
+              },
+              "group_name": "Chimera"
+            }
+          }
+        },
+        {
+          "group_id": "G0030",
+          "releases": {
+            "15.1": {
+              "antecedent": {
+                "active_uses_records": [],
+                "present": false
+              },
+              "consequent": {
+                "active_uses_records": [],
+                "present": false
+              },
+              "group_name": "Lotus Blossom"
+            },
+            "18.0": {
+              "antecedent": {
+                "active_uses_records": [
+                  {
+                    "citation_labels": [
+                      "Cisco LotusBlossom 2025"
+                    ],
+                    "references": [
+                      {
+                        "source_name": "Cisco LotusBlossom 2025",
+                        "url": "https://blog.talosintelligence.com/lotus-blossom-espionage-group/"
+                      }
+                    ],
+                    "relationship_id": "relationship--207dbd97-1a2d-4bf2-aa90-62748a83979e"
+                  }
+                ],
+                "present": true
+              },
+              "consequent": {
+                "active_uses_records": [],
+                "present": false
+              },
+              "group_name": "Lotus Blossom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "antecedent": "T1053.005",
+      "case_id": "R14",
+      "confidence_decimal": {
+        "15.1": 0.5454545454545454,
+        "18.0": 0.48936170212765956,
+        "delta": -0.05609284332688588
+      },
+      "confidence_exact": {
+        "15.1": "6/11",
+        "18.0": "23/47",
+        "delta": "-29/517"
+      },
+      "consequent": "T1082",
+      "counts": {
+        "15.1": {
+          "nA": 44,
+          "nAB": 24
+        },
+        "18.0": {
+          "nA": 47,
+          "nAB": 23
+        }
+      },
+      "group_state_changes": {
+        "antecedent_gains": 3,
+        "antecedent_losses": 0,
+        "joint_gains": 2,
+        "joint_losses": 3
+      },
+      "names": {
+        "15.1": {
+          "antecedent": "Scheduled Task",
+          "consequent": "System Information Discovery"
+        },
+        "18.0": {
+          "antecedent": "Scheduled Task",
+          "consequent": "System Information Discovery"
+        }
+      },
+      "witnesses": [
+        {
+          "group_id": "G0034",
+          "releases": {
+            "15.1": {
+              "antecedent": {
+                "active_uses_records": [],
+                "present": false
+              },
+              "consequent": {
+                "active_uses_records": [
+                  {
+                    "citation_labels": [
+                      "ESET Telebots July 2017",
+                      "US District Court Indictment GRU Unit 74455 October 2020"
+                    ],
+                    "references": [
+                      {
+                        "source_name": "ESET Telebots July 2017",
+                        "url": "https://www.welivesecurity.com/2017/07/04/analysis-of-telebots-cunning-backdoor/"
+                      },
+                      {
+                        "source_name": "US District Court Indictment GRU Unit 74455 October 2020",
+                        "url": "https://www.justice.gov/opa/press-release/file/1328521/download"
+                      }
+                    ],
+                    "relationship_id": "relationship--f7f1c7c3-192b-4675-815d-0a61b3e3a206"
+                  }
+                ],
+                "present": true
+              },
+              "group_name": "Sandworm Team"
+            },
+            "18.0": {
+              "antecedent": {
+                "active_uses_records": [
+                  {
+                    "citation_labels": [
+                      "mandiant_apt44_unearthing_sandworm"
+                    ],
+                    "references": [
+                      {
+                        "source_name": "mandiant_apt44_unearthing_sandworm",
+                        "url": "https://services.google.com/fh/files/misc/apt44-unearthing-sandworm.pdf"
+                      }
+                    ],
+                    "relationship_id": "relationship--2cc7c10f-45a7-4573-b75e-ad15b11fb813"
+                  }
+                ],
+                "present": true
+              },
+              "consequent": {
+                "active_uses_records": [
+                  {
+                    "citation_labels": [
+                      "ESET Telebots July 2017",
+                      "US District Court Indictment GRU Unit 74455 October 2020"
+                    ],
+                    "references": [
+                      {
+                        "source_name": "ESET Telebots July 2017",
+                        "url": "https://www.welivesecurity.com/2017/07/04/analysis-of-telebots-cunning-backdoor/"
+                      },
+                      {
+                        "source_name": "US District Court Indictment GRU Unit 74455 October 2020",
+                        "url": "https://www.justice.gov/opa/press-release/file/1328521/download"
+                      }
+                    ],
+                    "relationship_id": "relationship--f7f1c7c3-192b-4675-815d-0a61b3e3a206"
+                  }
+                ],
+                "present": true
+              },
+              "group_name": "Sandworm Team"
+            }
+          }
+        },
+        {
+          "group_id": "G1003",
+          "releases": {
+            "15.1": {
+              "antecedent": {
+                "active_uses_records": [],
+                "present": false
+              },
+              "consequent": {
+                "active_uses_records": [],
+                "present": false
+              },
+              "group_name": "Ember Bear"
+            },
+            "18.0": {
+              "antecedent": {
+                "active_uses_records": [
+                  {
+                    "citation_labels": [
+                      "Cadet Blizzard emerges as novel threat actor"
+                    ],
+                    "references": [
+                      {
+                        "source_name": "Cadet Blizzard emerges as novel threat actor",
+                        "url": "https://www.microsoft.com/en-us/security/blog/2023/06/14/cadet-blizzard-emerges-as-a-novel-and-distinct-russian-threat-actor/"
+                      }
+                    ],
+                    "relationship_id": "relationship--7a255276-de2b-466b-bb8c-f274e7b4adae"
+                  }
+                ],
+                "present": true
+              },
+              "consequent": {
+                "active_uses_records": [],
+                "present": false
+              },
+              "group_name": "Ember Bear"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "antecedent": "T1036.005",
+      "case_id": "R15",
+      "confidence_decimal": {
+        "15.1": 0.64,
+        "18.0": 0.5925925925925926,
+        "delta": -0.047407407407407405
+      },
+      "confidence_exact": {
+        "15.1": "16/25",
+        "18.0": "16/27",
+        "delta": "-32/675"
+      },
+      "consequent": "T1204.002",
+      "counts": {
+        "15.1": {
+          "nA": 50,
+          "nAB": 32
+        },
+        "18.0": {
+          "nA": 54,
+          "nAB": 32
+        }
+      },
+      "group_state_changes": {
+        "antecedent_gains": 5,
+        "antecedent_losses": 1,
+        "joint_gains": 1,
+        "joint_losses": 1
+      },
+      "names": {
+        "15.1": {
+          "antecedent": "Match Legitimate Name or Location",
+          "consequent": "Malicious File"
+        },
+        "18.0": {
+          "antecedent": "Match Legitimate Resource Name or Location",
+          "consequent": "Malicious File"
+        }
+      },
+      "witnesses": [
+        {
+          "group_id": "G0049",
+          "releases": {
+            "15.1": {
+              "antecedent": {
+                "active_uses_records": [],
+                "present": false
+              },
+              "consequent": {
+                "active_uses_records": [
+                  {
+                    "citation_labels": [
+                      "Check Point APT34 April 2021",
+                      "Crowdstrike Helix Kitten Nov 2018",
+                      "Unit 42 OopsIE! Feb 2018",
+                      "Unit 42 QUADAGENT July 2018"
+                    ],
+                    "references": [
+                      {
+                        "source_name": "Unit 42 OopsIE! Feb 2018",
+                        "url": "https://researchcenter.paloaltonetworks.com/2018/02/unit42-oopsie-oilrig-uses-threedollars-deliver-new-trojan/"
+                      },
+                      {
+                        "source_name": "Unit 42 QUADAGENT July 2018",
+                        "url": "https://researchcenter.paloaltonetworks.com/2018/07/unit42-oilrig-targets-technology-service-provider-government-agency-quadagent/"
+                      },
+                      {
+                        "source_name": "Crowdstrike Helix Kitten Nov 2018",
+                        "url": "https://www.crowdstrike.com/blog/meet-crowdstrikes-adversary-of-the-month-for-november-helix-kitten/"
+                      },
+                      {
+                        "source_name": "Check Point APT34 April 2021",
+                        "url": "https://research.checkpoint.com/2021/irans-apt34-returns-with-an-updated-arsenal/"
+                      }
+                    ],
+                    "relationship_id": "relationship--557d3feb-0699-429e-bc83-ff114cf138ef"
+                  }
+                ],
+                "present": true
+              },
+              "group_name": "OilRig"
+            },
+            "18.0": {
+              "antecedent": {
+                "active_uses_records": [
+                  {
+                    "citation_labels": [
+                      "Symantec Crambus OCT 2023"
+                    ],
+                    "references": [
+                      {
+                        "source_name": "Symantec Crambus OCT 2023",
+                        "url": "https://www.security.com/threat-intelligence/crambus-middle-east-government"
+                      }
+                    ],
+                    "relationship_id": "relationship--add011d8-6cd3-4ae5-af51-e52ce81e277a"
+                  }
+                ],
+                "present": true
+              },
+              "consequent": {
+                "active_uses_records": [
+                  {
+                    "citation_labels": [
+                      "Check Point APT34 April 2021",
+                      "ClearSky OilRig Jan 2017",
+                      "Crowdstrike Helix Kitten Nov 2018",
+                      "Unit 42 OopsIE! Feb 2018",
+                      "Unit 42 QUADAGENT July 2018"
+                    ],
+                    "references": [
+                      {
+                        "source_name": "Check Point APT34 April 2021",
+                        "url": "https://research.checkpoint.com/2021/irans-apt34-returns-with-an-updated-arsenal/"
+                      },
+                      {
+                        "source_name": "ClearSky OilRig Jan 2017",
+                        "url": "http://www.clearskysec.com/oilrig/"
+                      },
+                      {
+                        "source_name": "Unit 42 OopsIE! Feb 2018",
+                        "url": "https://researchcenter.paloaltonetworks.com/2018/02/unit42-oopsie-oilrig-uses-threedollars-deliver-new-trojan/"
+                      },
+                      {
+                        "source_name": "Unit 42 QUADAGENT July 2018",
+                        "url": "https://researchcenter.paloaltonetworks.com/2018/07/unit42-oilrig-targets-technology-service-provider-government-agency-quadagent/"
+                      },
+                      {
+                        "source_name": "Crowdstrike Helix Kitten Nov 2018",
+                        "url": "https://www.crowdstrike.com/blog/meet-crowdstrikes-adversary-of-the-month-for-november-helix-kitten/"
+                      }
+                    ],
+                    "relationship_id": "relationship--557d3feb-0699-429e-bc83-ff114cf138ef"
+                  }
+                ],
+                "present": true
+              },
+              "group_name": "OilRig"
+            }
+          }
+        },
+        {
+          "group_id": "G0010",
+          "releases": {
+            "15.1": {
+              "antecedent": {
+                "active_uses_records": [],
+                "present": false
+              },
+              "consequent": {
+                "active_uses_records": [],
+                "present": false
+              },
+              "group_name": "Turla"
+            },
+            "18.0": {
+              "antecedent": {
+                "active_uses_records": [
+                  {
+                    "citation_labels": [
+                      "ESET Turla Lunar toolset May 2024"
+                    ],
+                    "references": [
+                      {
+                        "source_name": "ESET Turla Lunar toolset May 2024",
+                        "url": "https://www.welivesecurity.com/en/eset-research/moon-backdoors-lunar-landing-diplomatic-missions/"
+                      }
+                    ],
+                    "relationship_id": "relationship--ef175c83-cc75-462a-93b1-bf9bb1f99290"
+                  }
+                ],
+                "present": true
+              },
+              "consequent": {
+                "active_uses_records": [],
+                "present": false
+              },
+              "group_name": "Turla"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "antecedent": "T1053.005",
+      "case_id": "R16",
+      "confidence_decimal": {
+        "15.1": 0.7272727272727273,
+        "18.0": 0.6808510638297872,
+        "delta": -0.04642166344294004
+      },
+      "confidence_exact": {
+        "15.1": "8/11",
+        "18.0": "32/47",
+        "delta": "-24/517"
+      },
+      "consequent": "T1059.003",
+      "counts": {
+        "15.1": {
+          "nA": 44,
+          "nAB": 32
+        },
+        "18.0": {
+          "nA": 47,
+          "nAB": 32
+        }
+      },
+      "group_state_changes": {
+        "antecedent_gains": 3,
+        "antecedent_losses": 0,
+        "joint_gains": 0,
+        "joint_losses": 0
+      },
+      "names": {
+        "15.1": {
+          "antecedent": "Scheduled Task",
+          "consequent": "Windows Command Shell"
+        },
+        "18.0": {
+          "antecedent": "Scheduled Task",
+          "consequent": "Windows Command Shell"
+        }
+      },
+      "witnesses": [
+        {
+          "group_id": "G0034",
+          "releases": {
+            "15.1": {
+              "antecedent": {
+                "active_uses_records": [],
+                "present": false
+              },
+              "consequent": {
+                "active_uses_records": [],
+                "present": false
+              },
+              "group_name": "Sandworm Team"
+            },
+            "18.0": {
+              "antecedent": {
+                "active_uses_records": [
+                  {
+                    "citation_labels": [
+                      "mandiant_apt44_unearthing_sandworm"
+                    ],
+                    "references": [
+                      {
+                        "source_name": "mandiant_apt44_unearthing_sandworm",
+                        "url": "https://services.google.com/fh/files/misc/apt44-unearthing-sandworm.pdf"
+                      }
+                    ],
+                    "relationship_id": "relationship--2cc7c10f-45a7-4573-b75e-ad15b11fb813"
+                  }
+                ],
+                "present": true
+              },
+              "consequent": {
+                "active_uses_records": [],
+                "present": false
+              },
+              "group_name": "Sandworm Team"
+            }
+          }
+        },
+        {
+          "group_id": "G1003",
+          "releases": {
+            "15.1": {
+              "antecedent": {
+                "active_uses_records": [],
+                "present": false
+              },
+              "consequent": {
+                "active_uses_records": [
+                  {
+                    "citation_labels": [
+                      "Palo Alto Unit 42 OutSteel SaintBot February 2022 "
+                    ],
+                    "references": [
+                      {
+                        "source_name": "Palo Alto Unit 42 OutSteel SaintBot February 2022 ",
+                        "url": "https://unit42.paloaltonetworks.com/ukraine-targeted-outsteel-saintbot/"
+                      }
+                    ],
+                    "relationship_id": "relationship--d75dcb5a-4997-4d2f-b1ba-815ebae54478"
+                  }
+                ],
+                "present": true
+              },
+              "group_name": "Ember Bear"
+            },
+            "18.0": {
+              "antecedent": {
+                "active_uses_records": [
+                  {
+                    "citation_labels": [
+                      "Cadet Blizzard emerges as novel threat actor"
+                    ],
+                    "references": [
+                      {
+                        "source_name": "Cadet Blizzard emerges as novel threat actor",
+                        "url": "https://www.microsoft.com/en-us/security/blog/2023/06/14/cadet-blizzard-emerges-as-a-novel-and-distinct-russian-threat-actor/"
+                      }
+                    ],
+                    "relationship_id": "relationship--7a255276-de2b-466b-bb8c-f274e7b4adae"
+                  }
+                ],
+                "present": true
+              },
+              "consequent": {
+                "active_uses_records": [],
+                "present": false
+              },
+              "group_name": "Ember Bear"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "antecedent": "T1059.001",
+      "case_id": "R17",
+      "confidence_decimal": {
+        "15.1": 0.4057971014492754,
+        "18.0": 0.3611111111111111,
+        "delta": -0.04468599033816425
+      },
+      "confidence_exact": {
+        "15.1": "28/69",
+        "18.0": "13/36",
+        "delta": "-37/828"
+      },
+      "consequent": "T1566.002",
+      "counts": {
+        "15.1": {
+          "nA": 69,
+          "nAB": 28
+        },
+        "18.0": {
+          "nA": 72,
+          "nAB": 26
+        }
+      },
+      "group_state_changes": {
+        "antecedent_gains": 3,
+        "antecedent_losses": 0,
+        "joint_gains": 0,
+        "joint_losses": 2
+      },
+      "names": {
+        "15.1": {
+          "antecedent": "PowerShell",
+          "consequent": "Spearphishing Link"
+        },
+        "18.0": {
+          "antecedent": "PowerShell",
+          "consequent": "Spearphishing Link"
+        }
+      },
+      "witnesses": [
+        {
+          "group_id": "G0007",
+          "releases": {
+            "15.1": {
+              "antecedent": {
+                "active_uses_records": [
+                  {
+                    "citation_labels": [
+                      "Cybersecurity Advisory GRU Brute Force Campaign July 2021",
+                      "Palo Alto Sofacy 06-2018",
+                      "TrendMicro Pawn Storm Dec 2020"
+                    ],
+                    "references": [
+                      {
+                        "source_name": "Palo Alto Sofacy 06-2018",
+                        "url": "https://researchcenter.paloaltonetworks.com/2018/06/unit42-sofacy-groups-parallel-attacks/"
+                      },
+                      {
+                        "source_name": "TrendMicro Pawn Storm Dec 2020",
+                        "url": "https://www.trendmicro.com/en_us/research/20/l/pawn-storm-lack-of-sophistication-as-a-strategy.html"
+                      },
+                      {
+                        "source_name": "Cybersecurity Advisory GRU Brute Force Campaign July 2021",
+                        "url": "https://media.defense.gov/2021/Jul/01/2002753896/-1/-1/1/CSA_GRU_GLOBAL_BRUTE_FORCE_CAMPAIGN_UOO158036-21.PDF"
+                      }
+                    ],
+                    "relationship_id": "relationship--16e90509-5ea2-48ff-8e09-686dcfddbb3b"
+                  }
+                ],
+                "present": true
+              },
+              "consequent": {
+                "active_uses_records": [
+                  {
+                    "citation_labels": [
+                      "DOJ GRU Indictment Jul 2018",
+                      "ESET Zebrocy May 2019",
+                      "Secureworks IRON TWILIGHT Active Measures March 2017",
+                      "US District Court Indictment GRU Oct 2018"
+                    ],
+                    "references": [
+                      {
+                        "source_name": "DOJ GRU Indictment Jul 2018",
+                        "url": "https://www.justice.gov/file/1080281/download"
+                      },
+                      {
+                        "source_name": "ESET Zebrocy May 2019",
+                        "url": "https://www.welivesecurity.com/2019/05/22/journey-zebrocy-land/"
+                      },
+                      {
+                        "source_name": "US District Court Indictment GRU Oct 2018",
+                        "url": "https://www.justice.gov/opa/page/file/1098481/download"
+                      },
+                      {
+                        "source_name": "Secureworks IRON TWILIGHT Active Measures March 2017",
+                        "url": "https://www.secureworks.com/research/iron-twilight-supports-active-measures"
+                      }
+                    ],
+                    "relationship_id": "relationship--c263ca38-f85d-42ab-b56d-8f6121c3aed6"
+                  }
+                ],
+                "present": true
+              },
+              "group_name": "APT28"
+            },
+            "18.0": {
+              "antecedent": {
+                "active_uses_records": [
+                  {
+                    "citation_labels": [
+                      "Cybersecurity Advisory GRU Brute Force Campaign July 2021",
+                      "Palo Alto Sofacy 06-2018",
+                      "TrendMicro Pawn Storm Dec 2020"
+                    ],
+                    "references": [
+                      {
+                        "source_name": "Palo Alto Sofacy 06-2018",
+                        "url": "https://researchcenter.paloaltonetworks.com/2018/06/unit42-sofacy-groups-parallel-attacks/"
+                      },
+                      {
+                        "source_name": "TrendMicro Pawn Storm Dec 2020",
+                        "url": "https://www.trendmicro.com/en_us/research/20/l/pawn-storm-lack-of-sophistication-as-a-strategy.html"
+                      },
+                      {
+                        "source_name": "Cybersecurity Advisory GRU Brute Force Campaign July 2021",
+                        "url": "https://media.defense.gov/2021/Jul/01/2002753896/-1/-1/1/CSA_GRU_GLOBAL_BRUTE_FORCE_CAMPAIGN_UOO158036-21.PDF"
+                      }
+                    ],
+                    "relationship_id": "relationship--16e90509-5ea2-48ff-8e09-686dcfddbb3b"
+                  }
+                ],
+                "present": true
+              },
+              "consequent": {
+                "active_uses_records": [],
+                "present": false
+              },
+              "group_name": "APT28"
+            }
+          }
+        },
+        {
+          "group_id": "G1012",
+          "releases": {
+            "15.1": {
+              "antecedent": {
+                "active_uses_records": [],
+                "present": false
+              },
+              "consequent": {
+                "active_uses_records": [],
+                "present": false
+              },
+              "group_name": "CURIUM"
+            },
+            "18.0": {
+              "antecedent": {
+                "active_uses_records": [
+                  {
+                    "citation_labels": [
+                      "Symantec Tortoiseshell 2019"
+                    ],
+                    "references": [
+                      {
+                        "source_name": "Symantec Tortoiseshell 2019",
+                        "url": "https://symantec-enterprise-blogs.security.com/blogs/threat-intelligence/tortoiseshell-apt-supply-chain"
+                      }
+                    ],
+                    "relationship_id": "relationship--dd909ab4-9160-4194-9213-7478189936e0"
+                  }
+                ],
+                "present": true
+              },
+              "consequent": {
+                "active_uses_records": [],
+                "present": false
+              },
+              "group_name": "CURIUM"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "antecedent": "T1071.001",
+      "case_id": "R18",
+      "confidence_decimal": {
+        "15.1": 0.6170212765957447,
+        "18.0": 0.574468085106383,
+        "delta": -0.0425531914893617
+      },
+      "confidence_exact": {
+        "15.1": "29/47",
+        "18.0": "27/47",
+        "delta": "-2/47"
+      },
+      "consequent": "T1082",
+      "counts": {
+        "15.1": {
+          "nA": 47,
+          "nAB": 29
+        },
+        "18.0": {
+          "nA": 47,
+          "nAB": 27
+        }
+      },
+      "group_state_changes": {
+        "antecedent_gains": 0,
+        "antecedent_losses": 0,
+        "joint_gains": 0,
+        "joint_losses": 2
+      },
+      "names": {
+        "15.1": {
+          "antecedent": "Web Protocols",
+          "consequent": "System Information Discovery"
+        },
+        "18.0": {
+          "antecedent": "Web Protocols",
+          "consequent": "System Information Discovery"
+        }
+      },
+      "witnesses": [
+        {
+          "group_id": "G0114",
+          "releases": {
+            "15.1": {
+              "antecedent": {
+                "active_uses_records": [
+                  {
+                    "citation_labels": [
+                      "NCC Group Chimera January 2021"
+                    ],
+                    "references": [
+                      {
+                        "source_name": "NCC Group Chimera January 2021",
+                        "url": "https://research.nccgroup.com/2021/01/12/abusing-cloud-services-to-fly-under-the-radar/"
+                      }
+                    ],
+                    "relationship_id": "relationship--39da4f4e-e382-4db0-8184-cff27532173f"
+                  }
+                ],
+                "present": true
+              },
+              "consequent": {
+                "active_uses_records": [
+                  {
+                    "citation_labels": [
+                      "NCC Group Chimera January 2021"
+                    ],
+                    "references": [
+                      {
+                        "source_name": "NCC Group Chimera January 2021",
+                        "url": "https://research.nccgroup.com/2021/01/12/abusing-cloud-services-to-fly-under-the-radar/"
+                      }
+                    ],
+                    "relationship_id": "relationship--c3556085-d0ed-41dc-9ed4-a0a0c65ee104"
+                  }
+                ],
+                "present": true
+              },
+              "group_name": "Chimera"
+            },
+            "18.0": {
+              "antecedent": {
+                "active_uses_records": [
+                  {
+                    "citation_labels": [
+                      "NCC Group Chimera January 2021"
+                    ],
+                    "references": [
+                      {
+                        "source_name": "NCC Group Chimera January 2021",
+                        "url": "https://web.archive.org/web/20230218064220/https://research.nccgroup.com/2021/01/12/abusing-cloud-services-to-fly-under-the-radar/"
+                      }
+                    ],
+                    "relationship_id": "relationship--39da4f4e-e382-4db0-8184-cff27532173f"
+                  }
+                ],
+                "present": true
+              },
+              "consequent": {
+                "active_uses_records": [],
+                "present": false
+              },
+              "group_name": "Chimera"
+            }
+          }
+        },
+        {
+          "group_id": "G0142",
+          "releases": {
+            "15.1": {
+              "antecedent": {
+                "active_uses_records": [
+                  {
+                    "citation_labels": [
+                      "Uptycs Confucius APT Jan 2021"
+                    ],
+                    "references": [
+                      {
+                        "source_name": "Uptycs Confucius APT Jan 2021",
+                        "url": "https://www.uptycs.com/blog/confucius-apt-deploys-warzone-rat"
+                      }
+                    ],
+                    "relationship_id": "relationship--a68cb676-409e-483d-8af1-500d57ad1f81"
+                  }
+                ],
+                "present": true
+              },
+              "consequent": {
+                "active_uses_records": [
+                  {
+                    "citation_labels": [
+                      "TrendMicro Confucius APT Aug 2021"
+                    ],
+                    "references": [
+                      {
+                        "source_name": "TrendMicro Confucius APT Aug 2021",
+                        "url": "https://www.trendmicro.com/en_us/research/21/h/confucius-uses-pegasus-spyware-related-lures-to-target-pakistani.html"
+                      }
+                    ],
+                    "relationship_id": "relationship--8135fc16-4dda-4afb-bc35-d24c370b0c53"
+                  }
+                ],
+                "present": true
+              },
+              "group_name": "Confucius"
+            },
+            "18.0": {
+              "antecedent": {
+                "active_uses_records": [
+                  {
+                    "citation_labels": [
+                      "Uptycs Confucius APT Jan 2021"
+                    ],
+                    "references": [
+                      {
+                        "source_name": "Uptycs Confucius APT Jan 2021",
+                        "url": "https://www.uptycs.com/blog/confucius-apt-deploys-warzone-rat"
+                      }
+                    ],
+                    "relationship_id": "relationship--a68cb676-409e-483d-8af1-500d57ad1f81"
+                  }
+                ],
+                "present": true
+              },
+              "consequent": {
+                "active_uses_records": [],
+                "present": false
+              },
+              "group_name": "Confucius"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "antecedent": "T1053.005",
+      "case_id": "R19",
+      "confidence_decimal": {
+        "15.1": 0.6590909090909091,
+        "18.0": 0.6170212765957447,
+        "delta": -0.04206963249516441
+      },
+      "confidence_exact": {
+        "15.1": "29/44",
+        "18.0": "29/47",
+        "delta": "-87/2068"
+      },
+      "consequent": "T1547.001",
+      "counts": {
+        "15.1": {
+          "nA": 44,
+          "nAB": 29
+        },
+        "18.0": {
+          "nA": 47,
+          "nAB": 29
+        }
+      },
+      "group_state_changes": {
+        "antecedent_gains": 3,
+        "antecedent_losses": 0,
+        "joint_gains": 0,
+        "joint_losses": 0
+      },
+      "names": {
+        "15.1": {
+          "antecedent": "Scheduled Task",
+          "consequent": "Registry Run Keys / Startup Folder"
+        },
+        "18.0": {
+          "antecedent": "Scheduled Task",
+          "consequent": "Registry Run Keys / Startup Folder"
+        }
+      },
+      "witnesses": [
+        {
+          "group_id": "G0034",
+          "releases": {
+            "15.1": {
+              "antecedent": {
+                "active_uses_records": [],
+                "present": false
+              },
+              "consequent": {
+                "active_uses_records": [],
+                "present": false
+              },
+              "group_name": "Sandworm Team"
+            },
+            "18.0": {
+              "antecedent": {
+                "active_uses_records": [
+                  {
+                    "citation_labels": [
+                      "mandiant_apt44_unearthing_sandworm"
+                    ],
+                    "references": [
+                      {
+                        "source_name": "mandiant_apt44_unearthing_sandworm",
+                        "url": "https://services.google.com/fh/files/misc/apt44-unearthing-sandworm.pdf"
+                      }
+                    ],
+                    "relationship_id": "relationship--2cc7c10f-45a7-4573-b75e-ad15b11fb813"
+                  }
+                ],
+                "present": true
+              },
+              "consequent": {
+                "active_uses_records": [],
+                "present": false
+              },
+              "group_name": "Sandworm Team"
+            }
+          }
+        },
+        {
+          "group_id": "G1003",
+          "releases": {
+            "15.1": {
+              "antecedent": {
+                "active_uses_records": [],
+                "present": false
+              },
+              "consequent": {
+                "active_uses_records": [],
+                "present": false
+              },
+              "group_name": "Ember Bear"
+            },
+            "18.0": {
+              "antecedent": {
+                "active_uses_records": [
+                  {
+                    "citation_labels": [
+                      "Cadet Blizzard emerges as novel threat actor"
+                    ],
+                    "references": [
+                      {
+                        "source_name": "Cadet Blizzard emerges as novel threat actor",
+                        "url": "https://www.microsoft.com/en-us/security/blog/2023/06/14/cadet-blizzard-emerges-as-a-novel-and-distinct-russian-threat-actor/"
+                      }
+                    ],
+                    "relationship_id": "relationship--7a255276-de2b-466b-bb8c-f274e7b4adae"
+                  }
+                ],
+                "present": true
+              },
+              "consequent": {
+                "active_uses_records": [],
+                "present": false
+              },
+              "group_name": "Ember Bear"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "antecedent": "T1016",
+      "case_id": "R20",
+      "confidence_decimal": {
+        "15.1": 0.7714285714285715,
+        "18.0": 0.7297297297297297,
+        "delta": -0.0416988416988417
+      },
+      "confidence_exact": {
+        "15.1": "27/35",
+        "18.0": "27/37",
+        "delta": "-54/1295"
+      },
+      "consequent": "T1059.003",
+      "counts": {
+        "15.1": {
+          "nA": 35,
+          "nAB": 27
+        },
+        "18.0": {
+          "nA": 37,
+          "nAB": 27
+        }
+      },
+      "group_state_changes": {
+        "antecedent_gains": 2,
+        "antecedent_losses": 0,
+        "joint_gains": 0,
+        "joint_losses": 0
+      },
+      "names": {
+        "15.1": {
+          "antecedent": "System Network Configuration Discovery",
+          "consequent": "Windows Command Shell"
+        },
+        "18.0": {
+          "antecedent": "System Network Configuration Discovery",
+          "consequent": "Windows Command Shell"
+        }
+      },
+      "witnesses": [
+        {
+          "group_id": "G0030",
+          "releases": {
+            "15.1": {
+              "antecedent": {
+                "active_uses_records": [],
+                "present": false
+              },
+              "consequent": {
+                "active_uses_records": [],
+                "present": false
+              },
+              "group_name": "Lotus Blossom"
+            },
+            "18.0": {
+              "antecedent": {
+                "active_uses_records": [
+                  {
+                    "citation_labels": [
+                      "Cisco LotusBlossom 2025"
+                    ],
+                    "references": [
+                      {
+                        "source_name": "Cisco LotusBlossom 2025",
+                        "url": "https://blog.talosintelligence.com/lotus-blossom-espionage-group/"
+                      }
+                    ],
+                    "relationship_id": "relationship--207dbd97-1a2d-4bf2-aa90-62748a83979e"
+                  }
+                ],
+                "present": true
+              },
+              "consequent": {
+                "active_uses_records": [],
+                "present": false
+              },
+              "group_name": "Lotus Blossom"
+            }
+          }
+        },
+        {
+          "group_id": "G1015",
+          "releases": {
+            "15.1": {
+              "antecedent": {
+                "active_uses_records": [],
+                "present": false
+              },
+              "consequent": {
+                "active_uses_records": [],
+                "present": false
+              },
+              "group_name": "Scattered Spider"
+            },
+            "18.0": {
+              "antecedent": {
+                "active_uses_records": [
+                  {
+                    "citation_labels": [
+                      "Mandiant UNC3944 May 2025"
+                    ],
+                    "references": [
+                      {
+                        "source_name": "Mandiant UNC3944 May 2025",
+                        "url": "https://cloud.google.com/blog/topics/threat-intelligence/unc3944-proactive-hardening-recommendations"
+                      }
+                    ],
+                    "relationship_id": "relationship--71061ed6-3edc-4ec9-a57d-0a8c66c9af82"
+                  }
+                ],
+                "present": true
+              },
+              "consequent": {
+                "active_uses_records": [],
+                "present": false
+              },
+              "group_name": "Scattered Spider"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "raw_source_sha256": {
+    "15.1": "a57988bffe402bb3e19d92dbe80a12143e1970b814e013e080f9df2fa5a3f6bc",
+    "18.0": "ff94838b09edfe7d59eec1cd7af0a1e229c4bc0ae0bdfa98ad170aeec9c3e272"
+  },
+  "reference_access": "local STIX labels/URLs only; linked public sources not retrieved",
+  "selection": "purposeful confidence-change extremes, 10 positive and 10 negative when available; one exact-rational-max orientation per original pair"
+}

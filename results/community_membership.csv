@@ -1,0 +1,1329 @@
+release,technique_id,name,community_id,community_size,projected_degree,isolate
+15.1,T1001,Data Obfuscation,C009,1,0,True
+15.1,T1001.001,Junk Data,C003,54,87,False
+15.1,T1001.002,Steganography,C005,34,15,False
+15.1,T1001.003,Protocol Impersonation,C002,55,95,False
+15.1,T1003,OS Credential Dumping,C001,160,167,False
+15.1,T1003.001,LSASS Memory,C001,160,310,False
+15.1,T1003.002,Security Account Manager,C001,160,214,False
+15.1,T1003.003,NTDS,C001,160,283,False
+15.1,T1003.004,LSA Secrets,C001,160,187,False
+15.1,T1003.005,Cached Domain Credentials,C001,160,100,False
+15.1,T1003.006,DCSync,C004,42,82,False
+15.1,T1003.007,Proc Filesystem,C010,1,0,True
+15.1,T1003.008,/etc/passwd and /etc/shadow,C011,1,0,True
+15.1,T1005,Data from Local System,C001,160,357,False
+15.1,T1006,Direct Volume Access,C004,42,33,False
+15.1,T1007,System Service Discovery,C001,160,211,False
+15.1,T1008,Fallback Channels,C002,55,173,False
+15.1,T1010,Application Window Discovery,C002,55,106,False
+15.1,T1011,Exfiltration Over Other Network Medium,C012,1,0,True
+15.1,T1011.001,Exfiltration Over Bluetooth,C013,1,0,True
+15.1,T1012,Query Registry,C001,160,252,False
+15.1,T1014,Rootkit,C006,31,171,False
+15.1,T1016,System Network Configuration Discovery,C001,160,315,False
+15.1,T1016.001,Internet Connection Discovery,C003,54,208,False
+15.1,T1016.002,Wi-Fi Discovery,C008,21,77,False
+15.1,T1018,Remote System Discovery,C001,160,299,False
+15.1,T1020,Automated Exfiltration,C001,160,103,False
+15.1,T1020.001,Traffic Duplication,C014,1,0,True
+15.1,T1021,Remote Services,C007,24,63,False
+15.1,T1021.001,Remote Desktop Protocol,C001,160,287,False
+15.1,T1021.002,SMB/Windows Admin Shares,C001,160,278,False
+15.1,T1021.003,Distributed Component Object Model,C015,1,0,True
+15.1,T1021.004,SSH,C001,160,226,False
+15.1,T1021.005,VNC,C001,160,102,False
+15.1,T1021.006,Windows Remote Management,C007,24,136,False
+15.1,T1021.007,Cloud Services,C003,54,95,False
+15.1,T1021.008,Direct Cloud VM Connections,C016,1,0,True
+15.1,T1025,Data from Removable Media,C003,54,148,False
+15.1,T1027,Obfuscated Files or Information,C001,160,224,False
+15.1,T1027.001,Binary Padding,C001,160,197,False
+15.1,T1027.002,Software Packing,C001,160,249,False
+15.1,T1027.003,Steganography,C001,160,137,False
+15.1,T1027.004,Compile After Delivery,C006,31,102,False
+15.1,T1027.005,Indicator Removal from Tools,C001,160,135,False
+15.1,T1027.006,HTML Smuggling,C003,54,65,False
+15.1,T1027.007,Dynamic API Resolution,C002,55,90,False
+15.1,T1027.008,Stripped Payloads,C017,1,0,True
+15.1,T1027.009,Embedded Payloads,C018,1,0,True
+15.1,T1027.010,Command Obfuscation,C001,160,257,False
+15.1,T1027.011,Fileless Storage,C007,24,114,False
+15.1,T1027.012,LNK Icon Smuggling,C019,1,0,True
+15.1,T1027.013,Encrypted/Encoded File,C001,160,278,False
+15.1,T1029,Scheduled Transfer,C001,160,25,False
+15.1,T1030,Data Transfer Size Limits,C003,54,160,False
+15.1,T1033,System Owner/User Discovery,C001,160,305,False
+15.1,T1036,Masquerading,C001,160,243,False
+15.1,T1036.001,Invalid Code Signature,C002,55,35,False
+15.1,T1036.002,Right-to-Left Override,C001,160,77,False
+15.1,T1036.003,Rename System Utilities,C002,55,147,False
+15.1,T1036.004,Masquerade Task or Service,C001,160,255,False
+15.1,T1036.005,Match Legitimate Name or Location,C001,160,357,False
+15.1,T1036.006,Space after Filename,C020,1,0,True
+15.1,T1036.007,Double File Extension,C001,160,43,False
+15.1,T1036.008,Masquerade File Type,C002,55,36,False
+15.1,T1036.009,Break Process Trees,C021,1,0,True
+15.1,T1037,Boot or Logon Initialization Scripts,C003,54,92,False
+15.1,T1037.001,Logon Script (Windows),C003,54,106,False
+15.1,T1037.002,Login Hook,C022,1,0,True
+15.1,T1037.003,Network Logon Script,C023,1,0,True
+15.1,T1037.004,RC Scripts,C003,54,65,False
+15.1,T1037.005,Startup Items,C024,1,0,True
+15.1,T1039,Data from Network Shared Drive,C001,160,169,False
+15.1,T1040,Network Sniffing,C005,34,178,False
+15.1,T1041,Exfiltration Over C2 Channel,C001,160,256,False
+15.1,T1046,Network Service Discovery,C001,160,276,False
+15.1,T1047,Windows Management Instrumentation,C001,160,315,False
+15.1,T1048,Exfiltration Over Alternative Protocol,C006,31,53,False
+15.1,T1048.001,Exfiltration Over Symmetric Encrypted Non-C2 Protocol,C025,1,0,True
+15.1,T1048.002,Exfiltration Over Asymmetric Encrypted Non-C2 Protocol,C003,54,87,False
+15.1,T1048.003,Exfiltration Over Unencrypted Non-C2 Protocol,C001,160,183,False
+15.1,T1049,System Network Connections Discovery,C001,160,303,False
+15.1,T1052,Exfiltration Over Physical Medium,C026,1,0,True
+15.1,T1052.001,Exfiltration over USB,C001,160,62,False
+15.1,T1053,Scheduled Task/Job,C007,24,43,False
+15.1,T1053.002,At,C001,160,80,False
+15.1,T1053.003,Cron,C006,31,83,False
+15.1,T1053.005,Scheduled Task,C001,160,329,False
+15.1,T1053.006,Systemd Timers,C027,1,0,True
+15.1,T1053.007,Container Orchestration Job,C028,1,0,True
+15.1,T1055,Process Injection,C001,160,219,False
+15.1,T1055.001,Dynamic-link Library Injection,C002,55,188,False
+15.1,T1055.002,Portable Executable Injection,C006,31,46,False
+15.1,T1055.003,Thread Execution Hijacking,C029,1,0,True
+15.1,T1055.004,Asynchronous Procedure Call,C003,54,35,False
+15.1,T1055.005,Thread Local Storage,C030,1,0,True
+15.1,T1055.008,Ptrace System Calls,C031,1,0,True
+15.1,T1055.009,Proc Memory,C032,1,0,True
+15.1,T1055.011,Extra Window Memory Injection,C033,1,0,True
+15.1,T1055.012,Process Hollowing,C001,160,144,False
+15.1,T1055.013,Process Doppelgänging,C001,160,16,False
+15.1,T1055.014,VDSO Hijacking,C034,1,0,True
+15.1,T1055.015,ListPlanting,C035,1,0,True
+15.1,T1056,Input Capture,C002,55,52,False
+15.1,T1056.001,Keylogging,C001,160,299,False
+15.1,T1056.002,GUI Input Capture,C004,42,11,False
+15.1,T1056.003,Web Portal Capture,C036,1,0,True
+15.1,T1056.004,Credential API Hooking,C001,160,10,False
+15.1,T1057,Process Discovery,C001,160,306,False
+15.1,T1059,Command and Scripting Interpreter,C001,160,184,False
+15.1,T1059.001,PowerShell,C001,160,377,False
+15.1,T1059.002,AppleScript,C037,1,0,True
+15.1,T1059.003,Windows Command Shell,C001,160,346,False
+15.1,T1059.004,Unix Shell,C006,31,120,False
+15.1,T1059.005,Visual Basic,C001,160,296,False
+15.1,T1059.006,Python,C001,160,238,False
+15.1,T1059.007,JavaScript,C001,160,219,False
+15.1,T1059.008,Network Device CLI,C038,1,0,True
+15.1,T1059.009,Cloud API,C003,54,109,False
+15.1,T1059.010,AutoHotKey & AutoIT,C002,55,52,False
+15.1,T1068,Exploitation for Privilege Escalation,C001,160,255,False
+15.1,T1069,Permission Groups Discovery,C008,21,124,False
+15.1,T1069.001,Local Groups,C001,160,146,False
+15.1,T1069.002,Domain Groups,C001,160,191,False
+15.1,T1069.003,Cloud Groups,C039,1,0,True
+15.1,T1070,Indicator Removal,C002,55,103,False
+15.1,T1070.001,Clear Windows Event Logs,C001,160,210,False
+15.1,T1070.002,Clear Linux or Mac System Logs,C006,31,66,False
+15.1,T1070.003,Clear Command History,C002,55,200,False
+15.1,T1070.004,File Deletion,C001,160,346,False
+15.1,T1070.005,Network Share Connection Removal,C008,21,56,False
+15.1,T1070.006,Timestomp,C002,55,256,False
+15.1,T1070.007,Clear Network Connection History and Configurations,C002,55,36,False
+15.1,T1070.008,Clear Mailbox Data,C040,1,0,True
+15.1,T1070.009,Clear Persistence,C041,1,0,True
+15.1,T1071,Application Layer Protocol,C006,31,120,False
+15.1,T1071.001,Web Protocols,C001,160,346,False
+15.1,T1071.002,File Transfer Protocols,C005,34,149,False
+15.1,T1071.003,Mail Protocols,C003,54,190,False
+15.1,T1071.004,DNS,C001,160,186,False
+15.1,T1072,Software Deployment Tools,C005,34,124,False
+15.1,T1074,Data Staged,C004,42,108,False
+15.1,T1074.001,Local Data Staging,C001,160,293,False
+15.1,T1074.002,Remote Data Staging,C001,160,180,False
+15.1,T1078,Valid Accounts,C001,160,325,False
+15.1,T1078.001,Default Accounts,C008,21,101,False
+15.1,T1078.002,Domain Accounts,C001,160,199,False
+15.1,T1078.003,Local Accounts,C003,54,216,False
+15.1,T1078.004,Cloud Accounts,C003,54,188,False
+15.1,T1080,Taint Shared Content,C001,160,88,False
+15.1,T1082,System Information Discovery,C001,160,332,False
+15.1,T1083,File and Directory Discovery,C001,160,349,False
+15.1,T1087,Account Discovery,C008,21,52,False
+15.1,T1087.001,Local Account,C001,160,205,False
+15.1,T1087.002,Domain Account,C001,160,279,False
+15.1,T1087.003,Email Account,C008,21,126,False
+15.1,T1087.004,Cloud Account,C003,54,65,False
+15.1,T1090,Proxy,C001,160,237,False
+15.1,T1090.001,Internal Proxy,C002,55,176,False
+15.1,T1090.002,External Proxy,C001,160,223,False
+15.1,T1090.003,Multi-hop Proxy,C003,54,147,False
+15.1,T1090.004,Domain Fronting,C003,54,65,False
+15.1,T1091,Replication Through Removable Media,C003,54,156,False
+15.1,T1092,Communication Through Removable Media,C003,54,87,False
+15.1,T1095,Non-Application Layer Protocol,C001,160,106,False
+15.1,T1098,Account Manipulation,C002,55,218,False
+15.1,T1098.001,Additional Cloud Credentials,C042,1,0,True
+15.1,T1098.002,Additional Email Delegate Permissions,C003,54,162,False
+15.1,T1098.003,Additional Cloud Roles,C004,42,65,False
+15.1,T1098.004,SSH Authorized Keys,C006,31,85,False
+15.1,T1098.005,Device Registration,C003,54,65,False
+15.1,T1098.006,Additional Container Cluster Roles,C043,1,0,True
+15.1,T1102,Web Service,C001,160,201,False
+15.1,T1102.001,Dead Drop Resolver,C006,31,129,False
+15.1,T1102.002,Bidirectional Communication,C001,160,261,False
+15.1,T1102.003,One-Way Communication,C005,34,43,False
+15.1,T1104,Multi-Stage Channels,C002,55,160,False
+15.1,T1105,Ingress Tool Transfer,C001,160,376,False
+15.1,T1106,Native API,C001,160,213,False
+15.1,T1110,Brute Force,C001,160,203,False
+15.1,T1110.001,Password Guessing,C003,54,123,False
+15.1,T1110.002,Password Cracking,C001,160,129,False
+15.1,T1110.003,Password Spraying,C003,54,216,False
+15.1,T1110.004,Credential Stuffing,C007,24,58,False
+15.1,T1111,Multi-Factor Authentication Interception,C004,42,152,False
+15.1,T1112,Modify Registry,C001,160,271,False
+15.1,T1113,Screen Capture,C001,160,222,False
+15.1,T1114,Email Collection,C008,21,84,False
+15.1,T1114.001,Local Email Collection,C008,21,111,False
+15.1,T1114.002,Remote Email Collection,C003,54,233,False
+15.1,T1114.003,Email Forwarding Rule,C004,42,126,False
+15.1,T1115,Clipboard Data,C002,55,76,False
+15.1,T1119,Automated Collection,C001,160,207,False
+15.1,T1120,Peripheral Device Discovery,C003,54,202,False
+15.1,T1123,Audio Capture,C002,55,28,False
+15.1,T1124,System Time Discovery,C001,160,177,False
+15.1,T1125,Video Capture,C001,160,61,False
+15.1,T1127,Trusted Developer Utilities Proxy Execution,C044,1,0,True
+15.1,T1127.001,MSBuild,C045,1,0,True
+15.1,T1129,Shared Modules,C046,1,0,True
+15.1,T1132,Data Encoding,C047,1,0,True
+15.1,T1132.001,Standard Encoding,C001,160,189,False
+15.1,T1132.002,Non-Standard Encoding,C048,1,0,True
+15.1,T1133,External Remote Services,C001,160,324,False
+15.1,T1134,Access Token Manipulation,C001,160,52,False
+15.1,T1134.001,Token Impersonation/Theft,C003,54,105,False
+15.1,T1134.002,Create Process with Token,C002,55,128,False
+15.1,T1134.003,Make and Impersonate Token,C008,21,52,False
+15.1,T1134.004,Parent PID Spoofing,C049,1,0,True
+15.1,T1134.005,SID-History Injection,C050,1,0,True
+15.1,T1135,Network Share Discovery,C001,160,218,False
+15.1,T1136,Create Account,C004,42,51,False
+15.1,T1136.001,Local Account,C001,160,239,False
+15.1,T1136.002,Domain Account,C007,24,88,False
+15.1,T1136.003,Cloud Account,C003,54,98,False
+15.1,T1137,Office Application Startup,C007,24,99,False
+15.1,T1137.001,Office Template Macros,C001,160,57,False
+15.1,T1137.002,Office Test,C003,54,87,False
+15.1,T1137.003,Outlook Forms,C051,1,0,True
+15.1,T1137.004,Outlook Home Page,C001,160,55,False
+15.1,T1137.005,Outlook Rules,C052,1,0,True
+15.1,T1137.006,Add-ins,C001,160,13,False
+15.1,T1140,Deobfuscate/Decode Files or Information,C001,160,308,False
+15.1,T1176,Browser Extensions,C005,34,87,False
+15.1,T1185,Browser Session Hijacking,C053,1,0,True
+15.1,T1187,Forced Authentication,C001,160,56,False
+15.1,T1189,Drive-by Compromise,C001,160,277,False
+15.1,T1190,Exploit Public-Facing Application,C001,160,321,False
+15.1,T1195,Supply Chain Compromise,C054,1,0,True
+15.1,T1195.001,Compromise Software Dependencies and Development Tools,C055,1,0,True
+15.1,T1195.002,Compromise Software Supply Chain,C001,160,176,False
+15.1,T1195.003,Compromise Hardware Supply Chain,C056,1,0,True
+15.1,T1197,BITS Jobs,C001,160,150,False
+15.1,T1199,Trusted Relationship,C003,54,213,False
+15.1,T1200,Hardware Additions,C005,34,9,False
+15.1,T1201,Password Policy Discovery,C007,24,122,False
+15.1,T1202,Indirect Command Execution,C002,55,90,False
+15.1,T1203,Exploitation for Client Execution,C001,160,300,False
+15.1,T1204,User Execution,C004,42,65,False
+15.1,T1204.001,Malicious Link,C001,160,314,False
+15.1,T1204.002,Malicious File,C001,160,348,False
+15.1,T1204.003,Malicious Image,C006,31,53,False
+15.1,T1205,Traffic Signaling,C057,1,0,True
+15.1,T1205.001,Port Knocking,C003,54,10,False
+15.1,T1205.002,Socket Filters,C058,1,0,True
+15.1,T1207,Rogue Domain Controller,C059,1,0,True
+15.1,T1210,Exploitation of Remote Services,C001,160,211,False
+15.1,T1211,Exploitation for Defense Evasion,C003,54,87,False
+15.1,T1212,Exploitation for Credential Access,C060,1,0,True
+15.1,T1213,Data from Information Repositories,C004,42,208,False
+15.1,T1213.001,Confluence,C004,42,42,False
+15.1,T1213.002,Sharepoint,C004,42,162,False
+15.1,T1213.003,Code Repositories,C004,42,131,False
+15.1,T1216,System Script Proxy Execution,C061,1,0,True
+15.1,T1216.001,PubPrn,C007,24,77,False
+15.1,T1216.002,SyncAppvPublishingServer,C062,1,0,True
+15.1,T1217,Browser Information Discovery,C004,42,125,False
+15.1,T1218,System Binary Proxy Execution,C002,55,90,False
+15.1,T1218.001,Compiled HTML File,C001,160,131,False
+15.1,T1218.002,Control Panel,C001,160,19,False
+15.1,T1218.003,CMSTP,C001,160,71,False
+15.1,T1218.004,InstallUtil,C001,160,71,False
+15.1,T1218.005,Mshta,C001,160,238,False
+15.1,T1218.007,Msiexec,C001,160,55,False
+15.1,T1218.008,Odbcconf,C001,160,33,False
+15.1,T1218.009,Regsvcs/Regasm,C063,1,0,True
+15.1,T1218.010,Regsvr32,C001,160,158,False
+15.1,T1218.011,Rundll32,C001,160,292,False
+15.1,T1218.012,Verclsid,C064,1,0,True
+15.1,T1218.013,Mavinject,C065,1,0,True
+15.1,T1218.014,MMC,C066,1,0,True
+15.1,T1218.015,Electron Applications,C067,1,0,True
+15.1,T1219,Remote Access Software,C001,160,224,False
+15.1,T1220,XSL Script Processing,C001,160,49,False
+15.1,T1221,Template Injection,C003,54,154,False
+15.1,T1222,File and Directory Permissions Modification,C068,1,0,True
+15.1,T1222.001,Windows File and Directory Permissions Modification,C007,24,63,False
+15.1,T1222.002,Linux and Mac File and Directory Permissions Modification,C006,31,121,False
+15.1,T1480,Execution Guardrails,C069,1,0,True
+15.1,T1480.001,Environmental Keying,C006,31,81,False
+15.1,T1482,Domain Trust Discovery,C008,21,140,False
+15.1,T1484,Domain or Tenant Policy Modification,C070,1,0,True
+15.1,T1484.001,Group Policy Modification,C004,42,34,False
+15.1,T1484.002,Trust Modification,C004,42,33,False
+15.1,T1485,Data Destruction,C002,55,192,False
+15.1,T1486,Data Encrypted for Impact,C004,42,219,False
+15.1,T1489,Service Stop,C002,55,163,False
+15.1,T1490,Inhibit System Recovery,C007,24,63,False
+15.1,T1491,Defacement,C071,1,0,True
+15.1,T1491.001,Internal Defacement,C002,55,112,False
+15.1,T1491.002,External Defacement,C005,34,72,False
+15.1,T1495,Firmware Corruption,C072,1,0,True
+15.1,T1496,Resource Hijacking,C006,31,124,False
+15.1,T1497,Virtualization/Sandbox Evasion,C001,160,23,False
+15.1,T1497.001,System Checks,C001,160,91,False
+15.1,T1497.002,User Activity Based Checks,C001,160,66,False
+15.1,T1497.003,Time Based Evasion,C073,1,0,True
+15.1,T1498,Network Denial of Service,C003,54,87,False
+15.1,T1498.001,Direct Network Flood,C074,1,0,True
+15.1,T1498.002,Reflection Amplification,C075,1,0,True
+15.1,T1499,Endpoint Denial of Service,C005,34,72,False
+15.1,T1499.001,OS Exhaustion Flood,C076,1,0,True
+15.1,T1499.002,Service Exhaustion Flood,C077,1,0,True
+15.1,T1499.003,Application Exhaustion Flood,C078,1,0,True
+15.1,T1499.004,Application or System Exploitation,C079,1,0,True
+15.1,T1505,Server Software Component,C080,1,0,True
+15.1,T1505.001,SQL Stored Procedures,C081,1,0,True
+15.1,T1505.002,Transport Agent,C082,1,0,True
+15.1,T1505.003,Web Shell,C001,160,298,False
+15.1,T1505.004,IIS Components,C083,1,0,True
+15.1,T1505.005,Terminal Services DLL,C084,1,0,True
+15.1,T1518,Software Discovery,C001,160,161,False
+15.1,T1518.001,Security Software Discovery,C001,160,241,False
+15.1,T1525,Implant Internal Image,C085,1,0,True
+15.1,T1526,Cloud Service Discovery,C086,1,0,True
+15.1,T1528,Steal Application Access Token,C003,54,123,False
+15.1,T1529,System Shutdown/Reboot,C002,55,118,False
+15.1,T1530,Data from Cloud Storage,C004,42,67,False
+15.1,T1531,Account Access Removal,C004,42,49,False
+15.1,T1534,Internal Spearphishing,C005,34,139,False
+15.1,T1535,Unused/Unsupported Cloud Regions,C087,1,0,True
+15.1,T1537,Transfer Data to Cloud Account,C088,1,0,True
+15.1,T1538,Cloud Service Dashboard,C004,42,33,False
+15.1,T1539,Steal Web Session Cookie,C004,42,117,False
+15.1,T1542,Pre-OS Boot,C089,1,0,True
+15.1,T1542.001,System Firmware,C090,1,0,True
+15.1,T1542.002,Component Firmware,C006,31,3,False
+15.1,T1542.003,Bootkit,C002,55,179,False
+15.1,T1542.004,ROMMONkit,C091,1,0,True
+15.1,T1542.005,TFTP Boot,C092,1,0,True
+15.1,T1543,Create or Modify System Process,C093,1,0,True
+15.1,T1543.001,Launch Agent,C094,1,0,True
+15.1,T1543.002,Systemd Service,C006,31,66,False
+15.1,T1543.003,Windows Service,C001,160,276,False
+15.1,T1543.004,Launch Daemon,C095,1,0,True
+15.1,T1543.005,Container Service,C096,1,0,True
+15.1,T1546,Event Triggered Execution,C097,1,0,True
+15.1,T1546.001,Change Default File Association,C005,34,87,False
+15.1,T1546.002,Screensaver,C098,1,0,True
+15.1,T1546.003,Windows Management Instrumentation Event Subscription,C003,54,187,False
+15.1,T1546.004,Unix Shell Configuration Modification,C099,1,0,True
+15.1,T1546.005,Trap,C100,1,0,True
+15.1,T1546.006,LC_LOAD_DYLIB Addition,C101,1,0,True
+15.1,T1546.007,Netsh Helper DLL,C102,1,0,True
+15.1,T1546.008,Accessibility Features,C003,54,162,False
+15.1,T1546.009,AppCert DLLs,C103,1,0,True
+15.1,T1546.010,AppInit DLLs,C002,55,52,False
+15.1,T1546.011,Application Shimming,C001,160,51,False
+15.1,T1546.012,Image File Execution Options Injection,C104,1,0,True
+15.1,T1546.013,PowerShell Profile,C007,24,65,False
+15.1,T1546.014,Emond,C105,1,0,True
+15.1,T1546.015,Component Object Model Hijacking,C003,54,87,False
+15.1,T1546.016,Installer Packages,C106,1,0,True
+15.1,T1547,Boot or Logon Autostart Execution,C107,1,0,True
+15.1,T1547.001,Registry Run Keys / Startup Folder,C001,160,350,False
+15.1,T1547.002,Authentication Package,C108,1,0,True
+15.1,T1547.003,Time Providers,C109,1,0,True
+15.1,T1547.004,Winlogon Helper DLL,C007,24,121,False
+15.1,T1547.005,Security Support Provider,C110,1,0,True
+15.1,T1547.006,Kernel Modules and Extensions,C111,1,0,True
+15.1,T1547.007,Re-opened Applications,C112,1,0,True
+15.1,T1547.008,LSASS Driver,C113,1,0,True
+15.1,T1547.009,Shortcut Modification,C002,55,132,False
+15.1,T1547.010,Port Monitors,C114,1,0,True
+15.1,T1547.012,Print Processors,C007,24,43,False
+15.1,T1547.013,XDG Autostart Entries,C115,1,0,True
+15.1,T1547.014,Active Setup,C116,1,0,True
+15.1,T1547.015,Login Items,C117,1,0,True
+15.1,T1548,Abuse Elevation Control Mechanism,C118,1,0,True
+15.1,T1548.001,Setuid and Setgid,C119,1,0,True
+15.1,T1548.002,Bypass User Account Control,C001,160,173,False
+15.1,T1548.003,Sudo and Sudo Caching,C120,1,0,True
+15.1,T1548.004,Elevated Execution with Prompt,C121,1,0,True
+15.1,T1548.005,Temporary Elevated Cloud Access,C122,1,0,True
+15.1,T1548.006,TCC Manipulation,C123,1,0,True
+15.1,T1550,Use Alternate Authentication Material,C124,1,0,True
+15.1,T1550.001,Application Access Token,C003,54,87,False
+15.1,T1550.002,Pass the Hash,C001,160,230,False
+15.1,T1550.003,Pass the Ticket,C003,54,138,False
+15.1,T1550.004,Web Session Cookie,C125,1,0,True
+15.1,T1552,Unsecured Credentials,C126,1,0,True
+15.1,T1552.001,Credentials In Files,C001,160,222,False
+15.1,T1552.002,Credentials in Registry,C007,24,77,False
+15.1,T1552.003,Bash History,C127,1,0,True
+15.1,T1552.004,Private Keys,C006,31,94,False
+15.1,T1552.005,Cloud Instance Metadata API,C006,31,53,False
+15.1,T1552.006,Group Policy Preferences,C007,24,79,False
+15.1,T1552.007,Container API,C128,1,0,True
+15.1,T1552.008,Chat Messages,C004,42,42,False
+15.1,T1553,Subvert Trust Controls,C005,34,15,False
+15.1,T1553.001,Gatekeeper Bypass,C129,1,0,True
+15.1,T1553.002,Code Signing,C001,160,254,False
+15.1,T1553.003,SIP and Trust Provider Hijacking,C130,1,0,True
+15.1,T1553.004,Install Root Certificate,C131,1,0,True
+15.1,T1553.005,Mark-of-the-Web Bypass,C003,54,90,False
+15.1,T1553.006,Code Signing Policy Modification,C007,24,98,False
+15.1,T1554,Compromise Host Software Binary,C002,55,27,False
+15.1,T1555,Credentials from Password Stores,C001,160,152,False
+15.1,T1555.001,Keychain,C132,1,0,True
+15.1,T1555.002,Securityd Memory,C133,1,0,True
+15.1,T1555.003,Credentials from Web Browsers,C001,160,240,False
+15.1,T1555.004,Windows Credential Manager,C007,24,127,False
+15.1,T1555.005,Password Managers,C004,42,114,False
+15.1,T1555.006,Cloud Secrets Management Stores,C134,1,0,True
+15.1,T1556,Modify Authentication Process,C008,21,52,False
+15.1,T1556.001,Domain Controller Authentication,C007,24,58,False
+15.1,T1556.002,Password Filter DLL,C006,31,2,False
+15.1,T1556.003,Pluggable Authentication Modules,C135,1,0,True
+15.1,T1556.004,Network Device Authentication,C136,1,0,True
+15.1,T1556.005,Reversible Encryption,C137,1,0,True
+15.1,T1556.006,Multi-Factor Authentication,C004,42,33,False
+15.1,T1556.007,Hybrid Identity,C003,54,65,False
+15.1,T1556.008,Network Provider DLL,C138,1,0,True
+15.1,T1556.009,Conditional Access Policies,C004,42,33,False
+15.1,T1557,Adversary-in-the-Middle,C005,34,87,False
+15.1,T1557.001,LLMNR/NBT-NS Poisoning and SMB Relay,C002,55,123,False
+15.1,T1557.002,ARP Cache Poisoning,C002,55,29,False
+15.1,T1557.003,DHCP Spoofing,C139,1,0,True
+15.1,T1558,Steal or Forge Kerberos Tickets,C140,1,0,True
+15.1,T1558.001,Golden Ticket,C001,160,44,False
+15.1,T1558.002,Silver Ticket,C141,1,0,True
+15.1,T1558.003,Kerberoasting,C007,24,92,False
+15.1,T1558.004,AS-REP Roasting,C142,1,0,True
+15.1,T1559,Inter-Process Communication,C143,1,0,True
+15.1,T1559.001,Component Object Model,C001,160,81,False
+15.1,T1559.002,Dynamic Data Exchange,C001,160,182,False
+15.1,T1559.003,XPC Services,C144,1,0,True
+15.1,T1560,Archive Collected Data,C001,160,224,False
+15.1,T1560.001,Archive via Utility,C001,160,290,False
+15.1,T1560.002,Archive via Library,C002,55,120,False
+15.1,T1560.003,Archive via Custom Method,C002,55,162,False
+15.1,T1561,Disk Wipe,C145,1,0,True
+15.1,T1561.001,Disk Content Wipe,C002,55,90,False
+15.1,T1561.002,Disk Structure Wipe,C002,55,153,False
+15.1,T1562,Impair Defenses,C008,21,77,False
+15.1,T1562.001,Disable or Modify Tools,C001,160,262,False
+15.1,T1562.002,Disable Windows Event Logging,C008,21,110,False
+15.1,T1562.003,Impair Command History Logging,C002,55,42,False
+15.1,T1562.004,Disable or Modify System Firewall,C002,55,219,False
+15.1,T1562.006,Indicator Blocking,C006,31,89,False
+15.1,T1562.007,Disable or Modify Cloud Firewall,C146,1,0,True
+15.1,T1562.008,Disable or Modify Cloud Logs,C003,54,65,False
+15.1,T1562.009,Safe Mode Boot,C147,1,0,True
+15.1,T1562.010,Downgrade Attack,C148,1,0,True
+15.1,T1562.011,Spoof Security Alerting,C149,1,0,True
+15.1,T1562.012,Disable or Modify Linux Audit System,C150,1,0,True
+15.1,T1563,Remote Service Session Hijacking,C151,1,0,True
+15.1,T1563.001,SSH Hijacking,C152,1,0,True
+15.1,T1563.002,RDP Hijacking,C005,34,15,False
+15.1,T1564,Hide Artifacts,C153,1,0,True
+15.1,T1564.001,Hidden Files and Directories,C002,55,226,False
+15.1,T1564.002,Hidden Users,C005,34,115,False
+15.1,T1564.003,Hidden Window,C001,160,213,False
+15.1,T1564.004,NTFS File Attributes,C007,24,77,False
+15.1,T1564.005,Hidden File System,C006,31,5,False
+15.1,T1564.006,Run Virtual Instance,C154,1,0,True
+15.1,T1564.007,VBA Stomping,C155,1,0,True
+15.1,T1564.008,Email Hiding Rules,C004,42,44,False
+15.1,T1564.009,Resource Forking,C156,1,0,True
+15.1,T1564.010,Process Argument Spoofing,C157,1,0,True
+15.1,T1564.011,Ignore Process Interrupts,C158,1,0,True
+15.1,T1564.012,File/Path Exclusions,C159,1,0,True
+15.1,T1565,Data Manipulation,C008,21,52,False
+15.1,T1565.001,Stored Data Manipulation,C002,55,42,False
+15.1,T1565.002,Transmitted Data Manipulation,C002,55,42,False
+15.1,T1565.003,Runtime Data Manipulation,C002,55,42,False
+15.1,T1566,Phishing,C005,34,22,False
+15.1,T1566.001,Spearphishing Attachment,C001,160,340,False
+15.1,T1566.002,Spearphishing Link,C001,160,326,False
+15.1,T1566.003,Spearphishing via Service,C002,55,205,False
+15.1,T1566.004,Spearphishing Voice,C160,1,0,True
+15.1,T1567,Exfiltration Over Web Service,C003,54,131,False
+15.1,T1567.001,Exfiltration to Code Repository,C161,1,0,True
+15.1,T1567.002,Exfiltration to Cloud Storage,C001,160,246,False
+15.1,T1567.003,Exfiltration to Text Storage Sites,C162,1,0,True
+15.1,T1567.004,Exfiltration Over Webhook,C163,1,0,True
+15.1,T1568,Dynamic Resolution,C003,54,112,False
+15.1,T1568.001,Fast Flux DNS,C001,160,68,False
+15.1,T1568.002,Domain Generation Algorithms,C006,31,86,False
+15.1,T1568.003,DNS Calculation,C001,160,4,False
+15.1,T1569,System Services,C006,31,53,False
+15.1,T1569.001,Launchctl,C164,1,0,True
+15.1,T1569.002,Service Execution,C001,160,204,False
+15.1,T1570,Lateral Tool Transfer,C001,160,229,False
+15.1,T1571,Non-Standard Port,C002,55,214,False
+15.1,T1572,Protocol Tunneling,C001,160,185,False
+15.1,T1573,Encrypted Channel,C003,54,143,False
+15.1,T1573.001,Symmetric Cryptography,C001,160,200,False
+15.1,T1573.002,Asymmetric Cryptography,C001,160,124,False
+15.1,T1574,Hijack Execution Flow,C165,1,0,True
+15.1,T1574.001,DLL Search Order Hijacking,C001,160,138,False
+15.1,T1574.002,DLL Side-Loading,C001,160,248,False
+15.1,T1574.004,Dylib Hijacking,C166,1,0,True
+15.1,T1574.005,Executable Installer File Permissions Weakness,C167,1,0,True
+15.1,T1574.006,Dynamic Linker Hijacking,C006,31,99,False
+15.1,T1574.007,Path Interception by PATH Environment Variable,C168,1,0,True
+15.1,T1574.008,Path Interception by Search Order Hijacking,C169,1,0,True
+15.1,T1574.009,Path Interception by Unquoted Path,C170,1,0,True
+15.1,T1574.010,Services File Permissions Weakness,C171,1,0,True
+15.1,T1574.011,Services Registry Permissions Weakness,C172,1,0,True
+15.1,T1574.012,COR_PROFILER,C001,160,21,False
+15.1,T1574.013,KernelCallbackTable,C002,55,90,False
+15.1,T1574.014,AppDomainManager,C173,1,0,True
+15.1,T1578,Modify Cloud Compute Infrastructure,C174,1,0,True
+15.1,T1578.001,Create Snapshot,C175,1,0,True
+15.1,T1578.002,Create Cloud Instance,C004,42,65,False
+15.1,T1578.003,Delete Cloud Instance,C004,42,42,False
+15.1,T1578.004,Revert Cloud Instance,C176,1,0,True
+15.1,T1578.005,Modify Cloud Compute Configurations,C177,1,0,True
+15.1,T1580,Cloud Infrastructure Discovery,C004,42,33,False
+15.1,T1583,Acquire Infrastructure,C005,34,72,False
+15.1,T1583.001,Domains,C001,160,295,False
+15.1,T1583.002,DNS Server,C005,34,49,False
+15.1,T1583.003,Virtual Private Server,C004,42,156,False
+15.1,T1583.004,Server,C005,34,144,False
+15.1,T1583.005,Botnet,C178,1,0,True
+15.1,T1583.006,Web Services,C001,160,278,False
+15.1,T1583.007,Serverless,C179,1,0,True
+15.1,T1583.008,Malvertising,C005,34,11,False
+15.1,T1584,Compromise Infrastructure,C180,1,0,True
+15.1,T1584.001,Domains,C005,34,138,False
+15.1,T1584.002,DNS Server,C004,42,42,False
+15.1,T1584.003,Virtual Private Server,C007,24,65,False
+15.1,T1584.004,Server,C002,55,195,False
+15.1,T1584.005,Botnet,C005,34,83,False
+15.1,T1584.006,Web Services,C007,24,87,False
+15.1,T1584.007,Serverless,C181,1,0,True
+15.1,T1584.008,Network Devices,C003,54,109,False
+15.1,T1585,Establish Accounts,C001,160,41,False
+15.1,T1585.001,Social Media Accounts,C002,55,220,False
+15.1,T1585.002,Email Accounts,C002,55,224,False
+15.1,T1585.003,Cloud Accounts,C182,1,0,True
+15.1,T1586,Compromise Accounts,C183,1,0,True
+15.1,T1586.001,Social Media Accounts,C005,34,97,False
+15.1,T1586.002,Email Accounts,C003,54,229,False
+15.1,T1586.003,Cloud Accounts,C003,54,65,False
+15.1,T1587,Develop Capabilities,C005,34,87,False
+15.1,T1587.001,Malware,C002,55,269,False
+15.1,T1587.002,Code Signing Certificates,C001,160,44,False
+15.1,T1587.003,Digital Certificates,C003,54,71,False
+15.1,T1587.004,Exploits,C184,1,0,True
+15.1,T1588,Obtain Capabilities,C185,1,0,True
+15.1,T1588.001,Malware,C001,160,169,False
+15.1,T1588.002,Tool,C001,160,369,False
+15.1,T1588.003,Code Signing Certificates,C001,160,112,False
+15.1,T1588.004,Digital Certificates,C002,55,109,False
+15.1,T1588.005,Exploits,C005,34,87,False
+15.1,T1588.006,Vulnerabilities,C005,34,72,False
+15.1,T1588.007,Artificial Intelligence,C186,1,0,True
+15.1,T1589,Gather Victim Identity Information,C004,42,176,False
+15.1,T1589.001,Credentials,C004,42,211,False
+15.1,T1589.002,Email Addresses,C002,55,234,False
+15.1,T1589.003,Employee Names,C005,34,159,False
+15.1,T1590,Gather Victim Network Information,C008,21,30,False
+15.1,T1590.001,Domain Properties,C005,34,72,False
+15.1,T1590.002,DNS,C187,1,0,True
+15.1,T1590.003,Network Trust Dependencies,C188,1,0,True
+15.1,T1590.004,Network Topology,C008,21,52,False
+15.1,T1590.005,IP Addresses,C008,21,91,False
+15.1,T1590.006,Network Security Appliances,C189,1,0,True
+15.1,T1591,Gather Victim Org Information,C002,55,136,False
+15.1,T1591.001,Determine Physical Locations,C008,21,77,False
+15.1,T1591.002,Business Relationships,C004,42,132,False
+15.1,T1591.003,Identify Business Tempo,C190,1,0,True
+15.1,T1591.004,Identify Roles,C004,42,72,False
+15.1,T1592,Gather Victim Host Information,C191,1,0,True
+15.1,T1592.001,Hardware,C192,1,0,True
+15.1,T1592.002,Software,C008,21,115,False
+15.1,T1592.003,Firmware,C193,1,0,True
+15.1,T1592.004,Client Configurations,C008,21,30,False
+15.1,T1593,Search Open Websites/Domains,C005,34,72,False
+15.1,T1593.001,Social Media,C005,34,91,False
+15.1,T1593.002,Search Engines,C005,34,87,False
+15.1,T1593.003,Code Repositories,C004,42,42,False
+15.1,T1594,Search Victim-Owned Websites,C005,34,131,False
+15.1,T1595,Active Scanning,C194,1,0,True
+15.1,T1595.001,Scanning IP Blocks,C006,31,53,False
+15.1,T1595.002,Vulnerability Scanning,C003,54,247,False
+15.1,T1595.003,Wordlist Scanning,C006,31,79,False
+15.1,T1596,Search Open Technical Databases,C195,1,0,True
+15.1,T1596.001,DNS/Passive DNS,C196,1,0,True
+15.1,T1596.002,WHOIS,C197,1,0,True
+15.1,T1596.003,Digital Certificates,C198,1,0,True
+15.1,T1596.004,CDNs,C199,1,0,True
+15.1,T1596.005,Scan Databases,C006,31,78,False
+15.1,T1597,Search Closed Sources,C005,34,14,False
+15.1,T1597.001,Threat Intel Vendors,C200,1,0,True
+15.1,T1597.002,Purchase Technical Data,C004,42,42,False
+15.1,T1598,Phishing for Information,C004,42,127,False
+15.1,T1598.001,Spearphishing Service,C201,1,0,True
+15.1,T1598.002,Spearphishing Attachment,C001,160,77,False
+15.1,T1598.003,Spearphishing Link,C001,160,225,False
+15.1,T1598.004,Spearphishing Voice,C004,42,65,False
+15.1,T1599,Network Boundary Bridging,C202,1,0,True
+15.1,T1599.001,Network Address Translation Traversal,C203,1,0,True
+15.1,T1600,Weaken Encryption,C204,1,0,True
+15.1,T1600.001,Reduce Key Space,C205,1,0,True
+15.1,T1600.002,Disable Crypto Hardware,C206,1,0,True
+15.1,T1601,Modify System Image,C207,1,0,True
+15.1,T1601.001,Patch System Image,C208,1,0,True
+15.1,T1601.002,Downgrade System Image,C209,1,0,True
+15.1,T1602,Data from Configuration Repository,C210,1,0,True
+15.1,T1602.001,SNMP (MIB Dump),C211,1,0,True
+15.1,T1602.002,Network Device Configuration Dump,C212,1,0,True
+15.1,T1606,Forge Web Credentials,C213,1,0,True
+15.1,T1606.001,Web Cookies,C214,1,0,True
+15.1,T1606.002,SAML Tokens,C215,1,0,True
+15.1,T1608,Stage Capabilities,C001,160,43,False
+15.1,T1608.001,Upload Malware,C001,160,233,False
+15.1,T1608.002,Upload Tool,C008,21,56,False
+15.1,T1608.003,Install Digital Certificate,C216,1,0,True
+15.1,T1608.004,Drive-by Target,C001,160,150,False
+15.1,T1608.005,Link Target,C002,55,37,False
+15.1,T1608.006,SEO Poisoning,C005,34,11,False
+15.1,T1609,Container Administration Command,C006,31,53,False
+15.1,T1610,Deploy Container,C006,31,53,False
+15.1,T1611,Escape to Host,C006,31,53,False
+15.1,T1612,Build Image on Host,C217,1,0,True
+15.1,T1613,Container and Resource Discovery,C006,31,53,False
+15.1,T1614,System Location Discovery,C001,160,15,False
+15.1,T1614.001,System Language Discovery,C001,160,53,False
+15.1,T1615,Group Policy Discovery,C007,24,65,False
+15.1,T1619,Cloud Storage Object Discovery,C218,1,0,True
+15.1,T1620,Reflective Code Loading,C002,55,90,False
+15.1,T1621,Multi-Factor Authentication Request Generation,C004,42,120,False
+15.1,T1622,Debugger Evasion,C219,1,0,True
+15.1,T1647,Plist File Modification,C220,1,0,True
+15.1,T1648,Serverless Execution,C221,1,0,True
+15.1,T1649,Steal or Forge Authentication Certificates,C003,54,65,False
+15.1,T1650,Acquire Access,C222,1,0,True
+15.1,T1651,Cloud Administration Command,C003,54,65,False
+15.1,T1652,Device Driver Discovery,C223,1,0,True
+15.1,T1653,Power Settings,C224,1,0,True
+15.1,T1654,Log Enumeration,C002,55,51,False
+15.1,T1656,Impersonation,C004,42,65,False
+15.1,T1657,Financial Theft,C004,42,101,False
+15.1,T1659,Content Injection,C001,160,7,False
+15.1,T1665,Hide Infrastructure,C003,54,65,False
+18.0,T1001,Data Obfuscation,C005,47,69,False
+18.0,T1001.001,Junk Data,C004,50,90,False
+18.0,T1001.002,Steganography,C006,47,15,False
+18.0,T1001.003,Protocol or Service Impersonation,C005,47,141,False
+18.0,T1003,OS Credential Dumping,C001,158,255,False
+18.0,T1003.001,LSASS Memory,C001,158,378,False
+18.0,T1003.002,Security Account Manager,C001,158,232,False
+18.0,T1003.003,NTDS,C001,158,331,False
+18.0,T1003.004,LSA Secrets,C001,158,210,False
+18.0,T1003.005,Cached Domain Credentials,C001,158,115,False
+18.0,T1003.006,DCSync,C003,55,164,False
+18.0,T1003.007,Proc Filesystem,C010,1,0,True
+18.0,T1003.008,/etc/passwd and /etc/shadow,C011,1,0,True
+18.0,T1005,Data from Local System,C001,158,401,False
+18.0,T1006,Direct Volume Access,C006,47,123,False
+18.0,T1007,System Service Discovery,C001,158,260,False
+18.0,T1008,Fallback Channels,C005,47,210,False
+18.0,T1010,Application Window Discovery,C006,47,152,False
+18.0,T1011,Exfiltration Over Other Network Medium,C012,1,0,True
+18.0,T1011.001,Exfiltration Over Bluetooth,C013,1,0,True
+18.0,T1012,Query Registry,C001,158,312,False
+18.0,T1014,Rootkit,C007,29,200,False
+18.0,T1016,System Network Configuration Discovery,C001,158,382,False
+18.0,T1016.001,Internet Connection Discovery,C006,47,254,False
+18.0,T1016.002,Wi-Fi Discovery,C009,14,78,False
+18.0,T1018,Remote System Discovery,C001,158,361,False
+18.0,T1020,Automated Exfiltration,C001,158,140,False
+18.0,T1020.001,Traffic Duplication,C014,1,0,True
+18.0,T1021,Remote Services,C001,158,103,False
+18.0,T1021.001,Remote Desktop Protocol,C001,158,353,False
+18.0,T1021.002,SMB/Windows Admin Shares,C001,158,305,False
+18.0,T1021.003,Distributed Component Object Model,C015,1,0,True
+18.0,T1021.004,SSH,C001,158,299,False
+18.0,T1021.005,VNC,C005,47,124,False
+18.0,T1021.006,Windows Remote Management,C003,55,163,False
+18.0,T1021.007,Cloud Services,C003,55,139,False
+18.0,T1021.008,Direct Cloud VM Connections,C016,1,0,True
+18.0,T1025,Data from Removable Media,C004,50,191,False
+18.0,T1027,Obfuscated Files or Information,C001,158,276,False
+18.0,T1027.001,Binary Padding,C002,66,195,False
+18.0,T1027.002,Software Packing,C001,158,316,False
+18.0,T1027.003,Steganography,C001,158,140,False
+18.0,T1027.004,Compile After Delivery,C005,47,135,False
+18.0,T1027.005,Indicator Removal from Tools,C001,158,172,False
+18.0,T1027.006,HTML Smuggling,C004,50,65,False
+18.0,T1027.007,Dynamic API Resolution,C005,47,136,False
+18.0,T1027.008,Stripped Payloads,C017,1,0,True
+18.0,T1027.009,Embedded Payloads,C005,47,106,False
+18.0,T1027.010,Command Obfuscation,C001,158,316,False
+18.0,T1027.011,Fileless Storage,C006,47,115,False
+18.0,T1027.012,LNK Icon Smuggling,C002,66,173,False
+18.0,T1027.013,Encrypted/Encoded File,C001,158,312,False
+18.0,T1027.014,Polymorphic Code,C018,1,0,True
+18.0,T1027.015,Compression,C001,158,144,False
+18.0,T1027.016,Junk Code Insertion,C002,66,210,False
+18.0,T1027.017,SVG Smuggling,C019,1,0,True
+18.0,T1029,Scheduled Transfer,C001,158,27,False
+18.0,T1030,Data Transfer Size Limits,C004,50,174,False
+18.0,T1033,System Owner/User Discovery,C001,158,355,False
+18.0,T1036,Masquerading,C001,158,284,False
+18.0,T1036.001,Invalid Code Signature,C001,158,35,False
+18.0,T1036.002,Right-to-Left Override,C001,158,78,False
+18.0,T1036.003,Rename Legitimate Utilities,C005,47,168,False
+18.0,T1036.004,Masquerade Task or Service,C001,158,317,False
+18.0,T1036.005,Match Legitimate Resource Name or Location,C001,158,413,False
+18.0,T1036.006,Space after Filename,C005,47,55,False
+18.0,T1036.007,Double File Extension,C002,66,147,False
+18.0,T1036.008,Masquerade File Type,C006,47,161,False
+18.0,T1036.009,Break Process Trees,C020,1,0,True
+18.0,T1036.010,Masquerade Account Name,C009,14,133,False
+18.0,T1036.011,Overwrite Process Arguments,C021,1,0,True
+18.0,T1036.012,Browser Fingerprint,C022,1,0,True
+18.0,T1037,Boot or Logon Initialization Scripts,C004,50,169,False
+18.0,T1037.001,Logon Script (Windows),C004,50,110,False
+18.0,T1037.002,Login Hook,C023,1,0,True
+18.0,T1037.003,Network Logon Script,C024,1,0,True
+18.0,T1037.004,RC Scripts,C004,50,114,False
+18.0,T1037.005,Startup Items,C025,1,0,True
+18.0,T1039,Data from Network Shared Drive,C004,50,195,False
+18.0,T1040,Network Sniffing,C002,66,239,False
+18.0,T1041,Exfiltration Over C2 Channel,C001,158,337,False
+18.0,T1046,Network Service Discovery,C001,158,340,False
+18.0,T1047,Windows Management Instrumentation,C001,158,366,False
+18.0,T1048,Exfiltration Over Alternative Protocol,C007,29,68,False
+18.0,T1048.001,Exfiltration Over Symmetric Encrypted Non-C2 Protocol,C026,1,0,True
+18.0,T1048.002,Exfiltration Over Asymmetric Encrypted Non-C2 Protocol,C004,50,115,False
+18.0,T1048.003,Exfiltration Over Unencrypted Non-C2 Protocol,C001,158,239,False
+18.0,T1049,System Network Connections Discovery,C001,158,345,False
+18.0,T1052,Exfiltration Over Physical Medium,C027,1,0,True
+18.0,T1052.001,Exfiltration over USB,C002,66,100,False
+18.0,T1053,Scheduled Task/Job,C028,1,0,True
+18.0,T1053.002,At,C001,158,80,False
+18.0,T1053.003,Cron,C005,47,94,False
+18.0,T1053.005,Scheduled Task,C001,158,391,False
+18.0,T1053.006,Systemd Timers,C029,1,0,True
+18.0,T1053.007,Container Orchestration Job,C030,1,0,True
+18.0,T1055,Process Injection,C001,158,281,False
+18.0,T1055.001,Dynamic-link Library Injection,C001,158,195,False
+18.0,T1055.002,Portable Executable Injection,C007,29,46,False
+18.0,T1055.003,Thread Execution Hijacking,C031,1,0,True
+18.0,T1055.004,Asynchronous Procedure Call,C004,50,35,False
+18.0,T1055.005,Thread Local Storage,C032,1,0,True
+18.0,T1055.008,Ptrace System Calls,C033,1,0,True
+18.0,T1055.009,Proc Memory,C034,1,0,True
+18.0,T1055.011,Extra Window Memory Injection,C035,1,0,True
+18.0,T1055.012,Process Hollowing,C002,66,180,False
+18.0,T1055.013,Process Doppelgänging,C001,158,16,False
+18.0,T1055.014,VDSO Hijacking,C036,1,0,True
+18.0,T1055.015,ListPlanting,C037,1,0,True
+18.0,T1056,Input Capture,C009,14,88,False
+18.0,T1056.001,Keylogging,C001,158,343,False
+18.0,T1056.002,GUI Input Capture,C005,47,45,False
+18.0,T1056.003,Web Portal Capture,C001,158,26,False
+18.0,T1056.004,Credential API Hooking,C001,158,10,False
+18.0,T1057,Process Discovery,C001,158,395,False
+18.0,T1059,Command and Scripting Interpreter,C001,158,227,False
+18.0,T1059.001,PowerShell,C001,158,455,False
+18.0,T1059.002,AppleScript,C038,1,0,True
+18.0,T1059.003,Windows Command Shell,C001,158,427,False
+18.0,T1059.004,Unix Shell,C007,29,254,False
+18.0,T1059.005,Visual Basic,C001,158,350,False
+18.0,T1059.006,Python,C001,158,295,False
+18.0,T1059.007,JavaScript,C001,158,272,False
+18.0,T1059.008,Network Device CLI,C039,1,0,True
+18.0,T1059.009,Cloud API,C004,50,140,False
+18.0,T1059.010,AutoHotKey & AutoIT,C005,47,52,False
+18.0,T1059.011,Lua,C040,1,0,True
+18.0,T1059.012,Hypervisor CLI,C008,22,48,False
+18.0,T1059.013,Container CLI/API,C007,29,55,False
+18.0,T1068,Exploitation for Privilege Escalation,C001,158,325,False
+18.0,T1069,Permission Groups Discovery,C006,47,194,False
+18.0,T1069.001,Local Groups,C006,47,175,False
+18.0,T1069.002,Domain Groups,C001,158,281,False
+18.0,T1069.003,Cloud Groups,C041,1,0,True
+18.0,T1070,Indicator Removal,C005,47,161,False
+18.0,T1070.001,Clear Windows Event Logs,C001,158,268,False
+18.0,T1070.002,Clear Linux or Mac System Logs,C007,29,95,False
+18.0,T1070.003,Clear Command History,C007,29,227,False
+18.0,T1070.004,File Deletion,C001,158,420,False
+18.0,T1070.005,Network Share Connection Removal,C005,47,56,False
+18.0,T1070.006,Timestomp,C002,66,309,False
+18.0,T1070.007,Clear Network Connection History and Configurations,C006,47,113,False
+18.0,T1070.008,Clear Mailbox Data,C003,55,85,False
+18.0,T1070.009,Clear Persistence,C042,1,0,True
+18.0,T1070.010,Relocate Malware,C043,1,0,True
+18.0,T1071,Application Layer Protocol,C007,29,142,False
+18.0,T1071.001,Web Protocols,C001,158,400,False
+18.0,T1071.002,File Transfer Protocols,C002,66,169,False
+18.0,T1071.003,Mail Protocols,C002,66,223,False
+18.0,T1071.004,DNS,C001,158,215,False
+18.0,T1071.005,Publish/Subscribe Protocols,C044,1,0,True
+18.0,T1072,Software Deployment Tools,C002,66,180,False
+18.0,T1074,Data Staged,C006,47,163,False
+18.0,T1074.001,Local Data Staging,C001,158,350,False
+18.0,T1074.002,Remote Data Staging,C001,158,201,False
+18.0,T1078,Valid Accounts,C001,158,393,False
+18.0,T1078.001,Default Accounts,C008,22,155,False
+18.0,T1078.002,Domain Accounts,C001,158,247,False
+18.0,T1078.003,Local Accounts,C002,66,265,False
+18.0,T1078.004,Cloud Accounts,C003,55,240,False
+18.0,T1080,Taint Shared Content,C005,47,120,False
+18.0,T1082,System Information Discovery,C001,158,414,False
+18.0,T1083,File and Directory Discovery,C001,158,426,False
+18.0,T1087,Account Discovery,C003,55,114,False
+18.0,T1087.001,Local Account,C001,158,267,False
+18.0,T1087.002,Domain Account,C001,158,352,False
+18.0,T1087.003,Email Account,C009,14,144,False
+18.0,T1087.004,Cloud Account,C004,50,98,False
+18.0,T1090,Proxy,C003,55,302,False
+18.0,T1090.001,Internal Proxy,C006,47,209,False
+18.0,T1090.002,External Proxy,C001,158,229,False
+18.0,T1090.003,Multi-hop Proxy,C006,47,261,False
+18.0,T1090.004,Domain Fronting,C004,50,65,False
+18.0,T1091,Replication Through Removable Media,C004,50,208,False
+18.0,T1092,Communication Through Removable Media,C004,50,90,False
+18.0,T1095,Non-Application Layer Protocol,C001,158,226,False
+18.0,T1098,Account Manipulation,C003,55,163,False
+18.0,T1098.001,Additional Cloud Credentials,C003,55,41,False
+18.0,T1098.002,Additional Email Delegate Permissions,C004,50,167,False
+18.0,T1098.003,Additional Cloud Roles,C003,55,107,False
+18.0,T1098.004,SSH Authorized Keys,C007,29,94,False
+18.0,T1098.005,Device Registration,C004,50,65,False
+18.0,T1098.006,Additional Container Cluster Roles,C045,1,0,True
+18.0,T1098.007,Additional Local or Domain Groups,C002,66,211,False
+18.0,T1102,Web Service,C001,158,245,False
+18.0,T1102.001,Dead Drop Resolver,C002,66,184,False
+18.0,T1102.002,Bidirectional Communication,C001,158,299,False
+18.0,T1102.003,One-Way Communication,C005,47,104,False
+18.0,T1104,Multi-Stage Channels,C005,47,166,False
+18.0,T1105,Ingress Tool Transfer,C001,158,440,False
+18.0,T1106,Native API,C001,158,271,False
+18.0,T1110,Brute Force,C001,158,276,False
+18.0,T1110.001,Password Guessing,C004,50,127,False
+18.0,T1110.002,Password Cracking,C001,158,109,False
+18.0,T1110.003,Password Spraying,C004,50,243,False
+18.0,T1110.004,Credential Stuffing,C006,47,58,False
+18.0,T1111,Multi-Factor Authentication Interception,C002,66,179,False
+18.0,T1112,Modify Registry,C001,158,343,False
+18.0,T1113,Screen Capture,C001,158,297,False
+18.0,T1114,Email Collection,C003,55,154,False
+18.0,T1114.001,Local Email Collection,C009,14,151,False
+18.0,T1114.002,Remote Email Collection,C002,66,260,False
+18.0,T1114.003,Email Forwarding Rule,C003,55,172,False
+18.0,T1115,Clipboard Data,C005,47,124,False
+18.0,T1119,Automated Collection,C001,158,274,False
+18.0,T1120,Peripheral Device Discovery,C006,47,250,False
+18.0,T1123,Audio Capture,C001,158,28,False
+18.0,T1124,System Time Discovery,C001,158,245,False
+18.0,T1125,Video Capture,C001,158,107,False
+18.0,T1127,Trusted Developer Utilities Proxy Execution,C046,1,0,True
+18.0,T1127.001,MSBuild,C047,1,0,True
+18.0,T1127.002,ClickOnce,C048,1,0,True
+18.0,T1127.003,JamPlus,C049,1,0,True
+18.0,T1129,Shared Modules,C002,66,84,False
+18.0,T1132,Data Encoding,C004,50,21,False
+18.0,T1132.001,Standard Encoding,C001,158,208,False
+18.0,T1132.002,Non-Standard Encoding,C050,1,0,True
+18.0,T1133,External Remote Services,C001,158,372,False
+18.0,T1134,Access Token Manipulation,C001,158,64,False
+18.0,T1134.001,Token Impersonation/Theft,C004,50,109,False
+18.0,T1134.002,Create Process with Token,C005,47,131,False
+18.0,T1134.003,Make and Impersonate Token,C006,47,83,False
+18.0,T1134.004,Parent PID Spoofing,C051,1,0,True
+18.0,T1134.005,SID-History Injection,C052,1,0,True
+18.0,T1135,Network Share Discovery,C001,158,245,False
+18.0,T1136,Create Account,C003,55,93,False
+18.0,T1136.001,Local Account,C001,158,264,False
+18.0,T1136.002,Domain Account,C001,158,137,False
+18.0,T1136.003,Cloud Account,C004,50,98,False
+18.0,T1137,Office Application Startup,C005,47,115,False
+18.0,T1137.001,Office Template Macros,C001,158,57,False
+18.0,T1137.002,Office Test,C004,50,90,False
+18.0,T1137.003,Outlook Forms,C053,1,0,True
+18.0,T1137.004,Outlook Home Page,C001,158,75,False
+18.0,T1137.005,Outlook Rules,C054,1,0,True
+18.0,T1137.006,Add-ins,C001,158,13,False
+18.0,T1140,Deobfuscate/Decode Files or Information,C001,158,376,False
+18.0,T1176,Software Extensions,C055,1,0,True
+18.0,T1176.001,Browser Extensions,C002,66,108,False
+18.0,T1176.002,IDE Extensions,C002,66,84,False
+18.0,T1185,Browser Session Hijacking,C002,66,108,False
+18.0,T1187,Forced Authentication,C001,158,56,False
+18.0,T1189,Drive-by Compromise,C001,158,293,False
+18.0,T1190,Exploit Public-Facing Application,C001,158,391,False
+18.0,T1195,Supply Chain Compromise,C002,66,141,False
+18.0,T1195.001,Compromise Software Dependencies and Development Tools,C056,1,0,True
+18.0,T1195.002,Compromise Software Supply Chain,C001,158,201,False
+18.0,T1195.003,Compromise Hardware Supply Chain,C057,1,0,True
+18.0,T1197,BITS Jobs,C001,158,156,False
+18.0,T1199,Trusted Relationship,C004,50,249,False
+18.0,T1200,Hardware Additions,C001,158,9,False
+18.0,T1201,Password Policy Discovery,C006,47,136,False
+18.0,T1202,Indirect Command Execution,C005,47,113,False
+18.0,T1203,Exploitation for Client Execution,C001,158,355,False
+18.0,T1204,User Execution,C003,55,85,False
+18.0,T1204.001,Malicious Link,C001,158,376,False
+18.0,T1204.002,Malicious File,C001,158,397,False
+18.0,T1204.003,Malicious Image,C007,29,55,False
+18.0,T1204.004,Malicious Copy and Paste,C008,22,51,False
+18.0,T1204.005,Malicious Library,C008,22,51,False
+18.0,T1205,Traffic Signaling,C002,66,174,False
+18.0,T1205.001,Port Knocking,C008,22,57,False
+18.0,T1205.002,Socket Filters,C058,1,0,True
+18.0,T1207,Rogue Domain Controller,C059,1,0,True
+18.0,T1210,Exploitation of Remote Services,C001,158,232,False
+18.0,T1211,Exploitation for Defense Evasion,C004,50,106,False
+18.0,T1212,Exploitation for Credential Access,C008,22,48,False
+18.0,T1213,Data from Information Repositories,C004,50,90,False
+18.0,T1213.001,Confluence,C003,55,42,False
+18.0,T1213.002,Sharepoint,C003,55,183,False
+18.0,T1213.003,Code Repositories,C003,55,146,False
+18.0,T1213.004,Customer Relationship Management Software,C060,1,0,True
+18.0,T1213.005,Messaging Applications,C003,55,108,False
+18.0,T1213.006,Databases,C006,47,153,False
+18.0,T1216,System Script Proxy Execution,C061,1,0,True
+18.0,T1216.001,PubPrn,C005,47,77,False
+18.0,T1216.002,SyncAppvPublishingServer,C062,1,0,True
+18.0,T1217,Browser Information Discovery,C006,47,196,False
+18.0,T1218,System Binary Proxy Execution,C006,47,144,False
+18.0,T1218.001,Compiled HTML File,C005,47,151,False
+18.0,T1218.002,Control Panel,C063,1,0,True
+18.0,T1218.003,CMSTP,C001,158,71,False
+18.0,T1218.004,InstallUtil,C002,66,104,False
+18.0,T1218.005,Mshta,C001,158,289,False
+18.0,T1218.007,Msiexec,C005,47,91,False
+18.0,T1218.008,Odbcconf,C001,158,33,False
+18.0,T1218.009,Regsvcs/Regasm,C064,1,0,True
+18.0,T1218.010,Regsvr32,C002,66,211,False
+18.0,T1218.011,Rundll32,C001,158,363,False
+18.0,T1218.012,Verclsid,C065,1,0,True
+18.0,T1218.013,Mavinject,C066,1,0,True
+18.0,T1218.014,MMC,C005,47,56,False
+18.0,T1218.015,Electron Applications,C067,1,0,True
+18.0,T1219,Remote Access Tools,C001,158,223,False
+18.0,T1219.001,IDE Tunneling,C002,66,84,False
+18.0,T1219.002,Remote Desktop Software,C003,55,230,False
+18.0,T1219.003,Remote Access Hardware,C068,1,0,True
+18.0,T1220,XSL Script Processing,C001,158,51,False
+18.0,T1221,Template Injection,C004,50,173,False
+18.0,T1222,File and Directory Permissions Modification,C069,1,0,True
+18.0,T1222.001,Windows File and Directory Permissions Modification,C009,14,81,False
+18.0,T1222.002,Linux and Mac File and Directory Permissions Modification,C007,29,123,False
+18.0,T1480,Execution Guardrails,C008,22,130,False
+18.0,T1480.001,Environmental Keying,C007,29,84,False
+18.0,T1480.002,Mutual Exclusion,C005,47,55,False
+18.0,T1482,Domain Trust Discovery,C003,55,193,False
+18.0,T1484,Domain or Tenant Policy Modification,C070,1,0,True
+18.0,T1484.001,Group Policy Modification,C003,55,132,False
+18.0,T1484.002,Trust Modification,C003,55,88,False
+18.0,T1485,Data Destruction,C003,55,208,False
+18.0,T1485.001,Lifecycle-Triggered Deletion,C071,1,0,True
+18.0,T1486,Data Encrypted for Impact,C001,158,283,False
+18.0,T1489,Service Stop,C003,55,207,False
+18.0,T1490,Inhibit System Recovery,C003,55,196,False
+18.0,T1491,Defacement,C072,1,0,True
+18.0,T1491.001,Internal Defacement,C005,47,151,False
+18.0,T1491.002,External Defacement,C002,66,106,False
+18.0,T1495,Firmware Corruption,C073,1,0,True
+18.0,T1496,Resource Hijacking,C074,1,0,True
+18.0,T1496.001,Compute Hijacking,C007,29,127,False
+18.0,T1496.002,Bandwidth Hijacking,C075,1,0,True
+18.0,T1496.003,SMS Pumping,C076,1,0,True
+18.0,T1496.004,Cloud Service Hijacking,C077,1,0,True
+18.0,T1497,Virtualization/Sandbox Evasion,C008,22,72,False
+18.0,T1497.001,System Checks,C006,47,169,False
+18.0,T1497.002,User Activity Based Checks,C001,158,77,False
+18.0,T1497.003,Time Based Checks,C078,1,0,True
+18.0,T1498,Network Denial of Service,C004,50,90,False
+18.0,T1498.001,Direct Network Flood,C079,1,0,True
+18.0,T1498.002,Reflection Amplification,C080,1,0,True
+18.0,T1499,Endpoint Denial of Service,C002,66,78,False
+18.0,T1499.001,OS Exhaustion Flood,C081,1,0,True
+18.0,T1499.002,Service Exhaustion Flood,C082,1,0,True
+18.0,T1499.003,Application Exhaustion Flood,C083,1,0,True
+18.0,T1499.004,Application or System Exploitation,C084,1,0,True
+18.0,T1505,Server Software Component,C085,1,0,True
+18.0,T1505.001,SQL Stored Procedures,C086,1,0,True
+18.0,T1505.002,Transport Agent,C087,1,0,True
+18.0,T1505.003,Web Shell,C001,158,370,False
+18.0,T1505.004,IIS Components,C088,1,0,True
+18.0,T1505.005,Terminal Services DLL,C089,1,0,True
+18.0,T1505.006,vSphere Installation Bundles,C008,22,48,False
+18.0,T1518,Software Discovery,C001,158,190,False
+18.0,T1518.001,Security Software Discovery,C001,158,312,False
+18.0,T1518.002,Backup Software Discovery,C001,158,63,False
+18.0,T1525,Implant Internal Image,C090,1,0,True
+18.0,T1526,Cloud Service Discovery,C003,55,41,False
+18.0,T1528,Steal Application Access Token,C004,50,127,False
+18.0,T1529,System Shutdown/Reboot,C005,47,148,False
+18.0,T1530,Data from Cloud Storage,C003,55,146,False
+18.0,T1531,Account Access Removal,C003,55,55,False
+18.0,T1534,Internal Spearphishing,C002,66,172,False
+18.0,T1535,Unused/Unsupported Cloud Regions,C091,1,0,True
+18.0,T1537,Transfer Data to Cloud Account,C003,55,91,False
+18.0,T1538,Cloud Service Dashboard,C003,55,63,False
+18.0,T1539,Steal Web Session Cookie,C002,66,208,False
+18.0,T1542,Pre-OS Boot,C092,1,0,True
+18.0,T1542.001,System Firmware,C093,1,0,True
+18.0,T1542.002,Component Firmware,C007,29,3,False
+18.0,T1542.003,Bootkit,C004,50,188,False
+18.0,T1542.004,ROMMONkit,C094,1,0,True
+18.0,T1542.005,TFTP Boot,C095,1,0,True
+18.0,T1543,Create or Modify System Process,C096,1,0,True
+18.0,T1543.001,Launch Agent,C008,22,51,False
+18.0,T1543.002,Systemd Service,C007,29,118,False
+18.0,T1543.003,Windows Service,C001,158,328,False
+18.0,T1543.004,Launch Daemon,C097,1,0,True
+18.0,T1543.005,Container Service,C098,1,0,True
+18.0,T1546,Event Triggered Execution,C099,1,0,True
+18.0,T1546.001,Change Default File Association,C002,66,108,False
+18.0,T1546.002,Screensaver,C100,1,0,True
+18.0,T1546.003,Windows Management Instrumentation Event Subscription,C004,50,212,False
+18.0,T1546.004,Unix Shell Configuration Modification,C008,22,51,False
+18.0,T1546.005,Trap,C101,1,0,True
+18.0,T1546.006,LC_LOAD_DYLIB Addition,C102,1,0,True
+18.0,T1546.007,Netsh Helper DLL,C103,1,0,True
+18.0,T1546.008,Accessibility Features,C004,50,164,False
+18.0,T1546.009,AppCert DLLs,C104,1,0,True
+18.0,T1546.010,AppInit DLLs,C005,47,52,False
+18.0,T1546.011,Application Shimming,C001,158,66,False
+18.0,T1546.012,Image File Execution Options Injection,C105,1,0,True
+18.0,T1546.013,PowerShell Profile,C006,47,67,False
+18.0,T1546.014,Emond,C106,1,0,True
+18.0,T1546.015,Component Object Model Hijacking,C004,50,90,False
+18.0,T1546.016,Installer Packages,C107,1,0,True
+18.0,T1546.017,Udev Rules,C108,1,0,True
+18.0,T1546.018,Python Startup Hooks,C109,1,0,True
+18.0,T1547,Boot or Logon Autostart Execution,C003,55,30,False
+18.0,T1547.001,Registry Run Keys / Startup Folder,C001,158,404,False
+18.0,T1547.002,Authentication Package,C110,1,0,True
+18.0,T1547.003,Time Providers,C111,1,0,True
+18.0,T1547.004,Winlogon Helper DLL,C006,47,124,False
+18.0,T1547.005,Security Support Provider,C112,1,0,True
+18.0,T1547.006,Kernel Modules and Extensions,C113,1,0,True
+18.0,T1547.007,Re-opened Applications,C114,1,0,True
+18.0,T1547.008,LSASS Driver,C115,1,0,True
+18.0,T1547.009,Shortcut Modification,C005,47,138,False
+18.0,T1547.010,Port Monitors,C116,1,0,True
+18.0,T1547.012,Print Processors,C001,158,43,False
+18.0,T1547.013,XDG Autostart Entries,C008,22,51,False
+18.0,T1547.014,Active Setup,C117,1,0,True
+18.0,T1547.015,Login Items,C118,1,0,True
+18.0,T1548,Abuse Elevation Control Mechanism,C008,22,48,False
+18.0,T1548.001,Setuid and Setgid,C119,1,0,True
+18.0,T1548.002,Bypass User Account Control,C001,158,209,False
+18.0,T1548.003,Sudo and Sudo Caching,C120,1,0,True
+18.0,T1548.004,Elevated Execution with Prompt,C121,1,0,True
+18.0,T1548.005,Temporary Elevated Cloud Access,C122,1,0,True
+18.0,T1548.006,TCC Manipulation,C123,1,0,True
+18.0,T1550,Use Alternate Authentication Material,C124,1,0,True
+18.0,T1550.001,Application Access Token,C004,50,109,False
+18.0,T1550.002,Pass the Hash,C001,158,257,False
+18.0,T1550.003,Pass the Ticket,C004,50,139,False
+18.0,T1550.004,Web Session Cookie,C002,66,18,False
+18.0,T1552,Unsecured Credentials,C006,47,80,False
+18.0,T1552.001,Credentials In Files,C001,158,271,False
+18.0,T1552.002,Credentials in Registry,C005,47,97,False
+18.0,T1552.003,Shell History,C125,1,0,True
+18.0,T1552.004,Private Keys,C003,55,184,False
+18.0,T1552.005,Cloud Instance Metadata API,C007,29,55,False
+18.0,T1552.006,Group Policy Preferences,C001,158,79,False
+18.0,T1552.007,Container API,C126,1,0,True
+18.0,T1552.008,Chat Messages,C003,55,42,False
+18.0,T1553,Subvert Trust Controls,C006,47,15,False
+18.0,T1553.001,Gatekeeper Bypass,C127,1,0,True
+18.0,T1553.002,Code Signing,C001,158,310,False
+18.0,T1553.003,SIP and Trust Provider Hijacking,C128,1,0,True
+18.0,T1553.004,Install Root Certificate,C129,1,0,True
+18.0,T1553.005,Mark-of-the-Web Bypass,C004,50,120,False
+18.0,T1553.006,Code Signing Policy Modification,C006,47,99,False
+18.0,T1554,Compromise Host Software Binary,C008,22,65,False
+18.0,T1555,Credentials from Password Stores,C001,158,210,False
+18.0,T1555.001,Keychain,C008,22,51,False
+18.0,T1555.002,Securityd Memory,C130,1,0,True
+18.0,T1555.003,Credentials from Web Browsers,C001,158,295,False
+18.0,T1555.004,Windows Credential Manager,C001,158,138,False
+18.0,T1555.005,Password Managers,C003,55,198,False
+18.0,T1555.006,Cloud Secrets Management Stores,C003,55,77,False
+18.0,T1556,Modify Authentication Process,C006,47,52,False
+18.0,T1556.001,Domain Controller Authentication,C006,47,58,False
+18.0,T1556.002,Password Filter DLL,C001,158,77,False
+18.0,T1556.003,Pluggable Authentication Modules,C131,1,0,True
+18.0,T1556.004,Network Device Authentication,C132,1,0,True
+18.0,T1556.005,Reversible Encryption,C133,1,0,True
+18.0,T1556.006,Multi-Factor Authentication,C003,55,63,False
+18.0,T1556.007,Hybrid Identity,C004,50,65,False
+18.0,T1556.008,Network Provider DLL,C134,1,0,True
+18.0,T1556.009,Conditional Access Policies,C003,55,88,False
+18.0,T1557,Adversary-in-the-Middle,C002,66,161,False
+18.0,T1557.001,LLMNR/NBT-NS Poisoning and SMB Relay,C005,47,125,False
+18.0,T1557.002,ARP Cache Poisoning,C001,158,29,False
+18.0,T1557.003,DHCP Spoofing,C135,1,0,True
+18.0,T1557.004,Evil Twin,C004,50,90,False
+18.0,T1558,Steal or Forge Kerberos Tickets,C003,55,16,False
+18.0,T1558.001,Golden Ticket,C001,158,45,False
+18.0,T1558.002,Silver Ticket,C136,1,0,True
+18.0,T1558.003,Kerberoasting,C001,158,114,False
+18.0,T1558.004,AS-REP Roasting,C137,1,0,True
+18.0,T1558.005,Ccache Files,C138,1,0,True
+18.0,T1559,Inter-Process Communication,C139,1,0,True
+18.0,T1559.001,Component Object Model,C005,47,130,False
+18.0,T1559.002,Dynamic Data Exchange,C001,158,197,False
+18.0,T1559.003,XPC Services,C140,1,0,True
+18.0,T1560,Archive Collected Data,C001,158,257,False
+18.0,T1560.001,Archive via Utility,C001,158,359,False
+18.0,T1560.002,Archive via Library,C005,47,122,False
+18.0,T1560.003,Archive via Custom Method,C002,66,219,False
+18.0,T1561,Disk Wipe,C141,1,0,True
+18.0,T1561.001,Disk Content Wipe,C005,47,130,False
+18.0,T1561.002,Disk Structure Wipe,C005,47,185,False
+18.0,T1562,Impair Defenses,C009,14,103,False
+18.0,T1562.001,Disable or Modify Tools,C001,158,365,False
+18.0,T1562.002,Disable Windows Event Logging,C009,14,111,False
+18.0,T1562.003,Impair Command History Logging,C008,22,138,False
+18.0,T1562.004,Disable or Modify System Firewall,C001,158,306,False
+18.0,T1562.006,Indicator Blocking,C007,29,93,False
+18.0,T1562.007,Disable or Modify Cloud Firewall,C142,1,0,True
+18.0,T1562.008,Disable or Modify Cloud Logs,C004,50,65,False
+18.0,T1562.009,Safe Mode Boot,C143,1,0,True
+18.0,T1562.010,Downgrade Attack,C144,1,0,True
+18.0,T1562.011,Spoof Security Alerting,C145,1,0,True
+18.0,T1562.012,Disable or Modify Linux Audit System,C146,1,0,True
+18.0,T1562.013,Disable or Modify Network Device Firewall,C005,47,55,False
+18.0,T1563,Remote Service Session Hijacking,C147,1,0,True
+18.0,T1563.001,SSH Hijacking,C148,1,0,True
+18.0,T1563.002,RDP Hijacking,C006,47,15,False
+18.0,T1564,Hide Artifacts,C149,1,0,True
+18.0,T1564.001,Hidden Files and Directories,C001,158,268,False
+18.0,T1564.002,Hidden Users,C002,66,135,False
+18.0,T1564.003,Hidden Window,C001,158,263,False
+18.0,T1564.004,NTFS File Attributes,C005,47,77,False
+18.0,T1564.005,Hidden File System,C007,29,5,False
+18.0,T1564.006,Run Virtual Instance,C150,1,0,True
+18.0,T1564.007,VBA Stomping,C151,1,0,True
+18.0,T1564.008,Email Hiding Rules,C003,55,73,False
+18.0,T1564.009,Resource Forking,C152,1,0,True
+18.0,T1564.010,Process Argument Spoofing,C153,1,0,True
+18.0,T1564.011,Ignore Process Interrupts,C008,22,67,False
+18.0,T1564.012,File/Path Exclusions,C006,47,67,False
+18.0,T1564.013,Bind Mounts,C154,1,0,True
+18.0,T1564.014,Extended Attributes,C155,1,0,True
+18.0,T1565,Data Manipulation,C006,47,52,False
+18.0,T1565.001,Stored Data Manipulation,C005,47,55,False
+18.0,T1565.002,Transmitted Data Manipulation,C005,47,55,False
+18.0,T1565.003,Runtime Data Manipulation,C005,47,55,False
+18.0,T1566,Phishing,C002,66,146,False
+18.0,T1566.001,Spearphishing Attachment,C001,158,382,False
+18.0,T1566.002,Spearphishing Link,C001,158,352,False
+18.0,T1566.003,Spearphishing via Service,C001,158,248,False
+18.0,T1566.004,Spearphishing Voice,C009,14,30,False
+18.0,T1567,Exfiltration Over Web Service,C004,50,178,False
+18.0,T1567.001,Exfiltration to Code Repository,C156,1,0,True
+18.0,T1567.002,Exfiltration to Cloud Storage,C001,158,329,False
+18.0,T1567.003,Exfiltration to Text Storage Sites,C157,1,0,True
+18.0,T1567.004,Exfiltration Over Webhook,C158,1,0,True
+18.0,T1568,Dynamic Resolution,C004,50,127,False
+18.0,T1568.001,Fast Flux DNS,C005,47,111,False
+18.0,T1568.002,Domain Generation Algorithms,C007,29,89,False
+18.0,T1568.003,DNS Calculation,C001,158,4,False
+18.0,T1569,System Services,C159,1,0,True
+18.0,T1569.001,Launchctl,C160,1,0,True
+18.0,T1569.002,Service Execution,C001,158,250,False
+18.0,T1569.003,Systemctl,C007,29,55,False
+18.0,T1570,Lateral Tool Transfer,C001,158,299,False
+18.0,T1571,Non-Standard Port,C001,158,270,False
+18.0,T1572,Protocol Tunneling,C001,158,276,False
+18.0,T1573,Encrypted Channel,C004,50,145,False
+18.0,T1573.001,Symmetric Cryptography,C001,158,269,False
+18.0,T1573.002,Asymmetric Cryptography,C001,158,184,False
+18.0,T1574,Hijack Execution Flow,C161,1,0,True
+18.0,T1574.001,DLL,C001,158,284,False
+18.0,T1574.004,Dylib Hijacking,C162,1,0,True
+18.0,T1574.005,Executable Installer File Permissions Weakness,C002,66,84,False
+18.0,T1574.006,Dynamic Linker Hijacking,C007,29,107,False
+18.0,T1574.007,Path Interception by PATH Environment Variable,C163,1,0,True
+18.0,T1574.008,Path Interception by Search Order Hijacking,C164,1,0,True
+18.0,T1574.009,Path Interception by Unquoted Path,C165,1,0,True
+18.0,T1574.010,Services File Permissions Weakness,C166,1,0,True
+18.0,T1574.011,Services Registry Permissions Weakness,C167,1,0,True
+18.0,T1574.012,COR_PROFILER,C001,158,21,False
+18.0,T1574.013,KernelCallbackTable,C005,47,92,False
+18.0,T1574.014,AppDomainManager,C168,1,0,True
+18.0,T1578,Modify Cloud Compute Infrastructure,C169,1,0,True
+18.0,T1578.001,Create Snapshot,C170,1,0,True
+18.0,T1578.002,Create Cloud Instance,C003,55,85,False
+18.0,T1578.003,Delete Cloud Instance,C003,55,77,False
+18.0,T1578.004,Revert Cloud Instance,C171,1,0,True
+18.0,T1578.005,Modify Cloud Compute Configurations,C172,1,0,True
+18.0,T1580,Cloud Infrastructure Discovery,C003,55,88,False
+18.0,T1583,Acquire Infrastructure,C002,66,204,False
+18.0,T1583.001,Domains,C001,158,388,False
+18.0,T1583.002,DNS Server,C006,47,68,False
+18.0,T1583.003,Virtual Private Server,C004,50,272,False
+18.0,T1583.004,Server,C002,66,169,False
+18.0,T1583.005,Botnet,C003,55,86,False
+18.0,T1583.006,Web Services,C001,158,343,False
+18.0,T1583.007,Serverless,C173,1,0,True
+18.0,T1583.008,Malvertising,C002,66,11,False
+18.0,T1584,Compromise Infrastructure,C174,1,0,True
+18.0,T1584.001,Domains,C002,66,158,False
+18.0,T1584.002,DNS Server,C003,55,63,False
+18.0,T1584.003,Virtual Private Server,C006,47,119,False
+18.0,T1584.004,Server,C006,47,234,False
+18.0,T1584.005,Botnet,C006,47,158,False
+18.0,T1584.006,Web Services,C006,47,106,False
+18.0,T1584.007,Serverless,C175,1,0,True
+18.0,T1584.008,Network Devices,C006,47,169,False
+18.0,T1585,Establish Accounts,C002,66,173,False
+18.0,T1585.001,Social Media Accounts,C002,66,293,False
+18.0,T1585.002,Email Accounts,C002,66,290,False
+18.0,T1585.003,Cloud Accounts,C009,14,30,False
+18.0,T1586,Compromise Accounts,C176,1,0,True
+18.0,T1586.001,Social Media Accounts,C002,66,106,False
+18.0,T1586.002,Email Accounts,C002,66,292,False
+18.0,T1586.003,Cloud Accounts,C004,50,65,False
+18.0,T1587,Develop Capabilities,C002,66,136,False
+18.0,T1587.001,Malware,C001,158,351,False
+18.0,T1587.002,Code Signing Certificates,C001,158,53,False
+18.0,T1587.003,Digital Certificates,C004,50,151,False
+18.0,T1587.004,Exploits,C006,47,146,False
+18.0,T1588,Obtain Capabilities,C177,1,0,True
+18.0,T1588.001,Malware,C003,55,239,False
+18.0,T1588.002,Tool,C001,158,447,False
+18.0,T1588.003,Code Signing Certificates,C002,66,217,False
+18.0,T1588.004,Digital Certificates,C005,47,187,False
+18.0,T1588.005,Exploits,C002,66,139,False
+18.0,T1588.006,Vulnerabilities,C006,47,158,False
+18.0,T1588.007,Artificial Intelligence,C008,22,51,False
+18.0,T1589,Gather Victim Identity Information,C003,55,243,False
+18.0,T1589.001,Credentials,C004,50,197,False
+18.0,T1589.002,Email Addresses,C002,66,281,False
+18.0,T1589.003,Employee Names,C002,66,150,False
+18.0,T1590,Gather Victim Network Information,C006,47,119,False
+18.0,T1590.001,Domain Properties,C002,66,78,False
+18.0,T1590.002,DNS,C178,1,0,True
+18.0,T1590.003,Network Trust Dependencies,C179,1,0,True
+18.0,T1590.004,Network Topology,C006,47,114,False
+18.0,T1590.005,IP Addresses,C009,14,106,False
+18.0,T1590.006,Network Security Appliances,C006,47,80,False
+18.0,T1591,Gather Victim Org Information,C002,66,249,False
+18.0,T1591.001,Determine Physical Locations,C009,14,78,False
+18.0,T1591.002,Business Relationships,C003,55,138,False
+18.0,T1591.003,Identify Business Tempo,C180,1,0,True
+18.0,T1591.004,Identify Roles,C006,47,165,False
+18.0,T1592,Gather Victim Host Information,C006,47,80,False
+18.0,T1592.001,Hardware,C181,1,0,True
+18.0,T1592.002,Software,C009,14,121,False
+18.0,T1592.003,Firmware,C182,1,0,True
+18.0,T1592.004,Client Configurations,C003,55,43,False
+18.0,T1593,Search Open Websites/Domains,C002,66,226,False
+18.0,T1593.001,Social Media,C002,66,133,False
+18.0,T1593.002,Search Engines,C002,66,108,False
+18.0,T1593.003,Code Repositories,C003,55,119,False
+18.0,T1594,Search Victim-Owned Websites,C002,66,191,False
+18.0,T1595,Active Scanning,C183,1,0,True
+18.0,T1595.001,Scanning IP Blocks,C007,29,93,False
+18.0,T1595.002,Vulnerability Scanning,C001,158,277,False
+18.0,T1595.003,Wordlist Scanning,C007,29,82,False
+18.0,T1596,Search Open Technical Databases,C002,66,161,False
+18.0,T1596.001,DNS/Passive DNS,C184,1,0,True
+18.0,T1596.002,WHOIS,C185,1,0,True
+18.0,T1596.003,Digital Certificates,C186,1,0,True
+18.0,T1596.004,CDNs,C187,1,0,True
+18.0,T1596.005,Scan Databases,C006,47,127,False
+18.0,T1597,Search Closed Sources,C002,66,14,False
+18.0,T1597.001,Threat Intel Vendors,C188,1,0,True
+18.0,T1597.002,Purchase Technical Data,C003,55,42,False
+18.0,T1598,Phishing for Information,C002,66,207,False
+18.0,T1598.001,Spearphishing Service,C189,1,0,True
+18.0,T1598.002,Spearphishing Attachment,C001,158,86,False
+18.0,T1598.003,Spearphishing Link,C002,66,292,False
+18.0,T1598.004,Spearphishing Voice,C003,55,85,False
+18.0,T1599,Network Boundary Bridging,C007,29,81,False
+18.0,T1599.001,Network Address Translation Traversal,C190,1,0,True
+18.0,T1600,Weaken Encryption,C191,1,0,True
+18.0,T1600.001,Reduce Key Space,C192,1,0,True
+18.0,T1600.002,Disable Crypto Hardware,C193,1,0,True
+18.0,T1601,Modify System Image,C194,1,0,True
+18.0,T1601.001,Patch System Image,C195,1,0,True
+18.0,T1601.002,Downgrade System Image,C196,1,0,True
+18.0,T1602,Data from Configuration Repository,C197,1,0,True
+18.0,T1602.001,SNMP (MIB Dump),C198,1,0,True
+18.0,T1602.002,Network Device Configuration Dump,C007,29,13,False
+18.0,T1606,Forge Web Credentials,C199,1,0,True
+18.0,T1606.001,Web Cookies,C200,1,0,True
+18.0,T1606.002,SAML Tokens,C201,1,0,True
+18.0,T1608,Stage Capabilities,C002,66,84,False
+18.0,T1608.001,Upload Malware,C001,158,316,False
+18.0,T1608.002,Upload Tool,C005,47,91,False
+18.0,T1608.003,Install Digital Certificate,C008,22,26,False
+18.0,T1608.004,Drive-by Target,C001,158,162,False
+18.0,T1608.005,Link Target,C001,158,85,False
+18.0,T1608.006,SEO Poisoning,C002,66,11,False
+18.0,T1609,Container Administration Command,C007,29,55,False
+18.0,T1610,Deploy Container,C007,29,55,False
+18.0,T1611,Escape to Host,C007,29,55,False
+18.0,T1612,Build Image on Host,C202,1,0,True
+18.0,T1613,Container and Resource Discovery,C007,29,55,False
+18.0,T1614,System Location Discovery,C006,47,91,False
+18.0,T1614.001,System Language Discovery,C003,55,113,False
+18.0,T1615,Group Policy Discovery,C006,47,67,False
+18.0,T1619,Cloud Storage Object Discovery,C203,1,0,True
+18.0,T1620,Reflective Code Loading,C002,66,203,False
+18.0,T1621,Multi-Factor Authentication Request Generation,C003,55,138,False
+18.0,T1622,Debugger Evasion,C002,66,84,False
+18.0,T1647,Plist File Modification,C204,1,0,True
+18.0,T1648,Serverless Execution,C205,1,0,True
+18.0,T1649,Steal or Forge Authentication Certificates,C004,50,65,False
+18.0,T1650,Acquire Access,C005,47,56,False
+18.0,T1651,Cloud Administration Command,C004,50,65,False
+18.0,T1652,Device Driver Discovery,C005,47,56,False
+18.0,T1653,Power Settings,C206,1,0,True
+18.0,T1654,Log Enumeration,C006,47,183,False
+18.0,T1656,Impersonation,C003,55,235,False
+18.0,T1657,Financial Theft,C003,55,232,False
+18.0,T1659,Content Injection,C001,158,7,False
+18.0,T1665,Hide Infrastructure,C004,50,84,False
+18.0,T1666,Modify Cloud Resource Hierarchy,C207,1,0,True
+18.0,T1667,Email Bombing,C009,14,30,False
+18.0,T1668,Exclusive Control,C208,1,0,True
+18.0,T1669,Wi-Fi Networks,C004,50,90,False
+18.0,T1671,Cloud Application Integration,C209,1,0,True
+18.0,T1672,Email Spoofing,C210,1,0,True
+18.0,T1673,Virtual Machine Discovery,C008,22,48,False
+18.0,T1674,Input Injection,C001,158,66,False
+18.0,T1675,ESXi Administration Command,C008,22,48,False
+18.0,T1677,Poisoned Pipeline Execution,C211,1,0,True
+18.0,T1678,Delay Execution,C002,66,84,False
+18.0,T1679,Selective Exclusion,C212,1,0,True
+18.0,T1680,Local Storage Discovery,C002,66,252,False
+18.0,T1681,Search Threat Vendor Data,C008,22,92,False

@@ -1,0 +1,5 @@
+# Already installed; required by bootstrap/figure and community analysis.
+numpy==1.26.4
+matplotlib==3.8.4
+networkx==3.4.2
+scikit-learn==1.7.2

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SI 671 · What changed when the count stayed at 39?</title>
+<!-- Designed in Paper ("SI 671 · Video slides"). Arrow keys / space to move; F for fullscreen; print for the PDF. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700;900&family=IBM+Plex+Mono:wght@400&family=Newsreader:ital,opsz,wght@1,6..72,400&display=block" rel="stylesheet">
+<style>
+  :root { --paper:#FFFFFF; --ink:#111111; --pencil:#6B6B6B; --body:#444444; --cobalt:#1F3FD6; --red:#E0301E; --rule:#D9D9D4; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { background:#1a1a1a; height:100%; overflow:hidden; }
+  body { font-family:"Inter Tight", sans-serif; color:var(--ink); }
+  .slide { position:absolute; top:50%; left:50%; width:1920px; height:1080px; background:var(--paper);
+    padding:96px 120px; display:none; flex-direction:column; justify-content:space-between;
+    transform:translate(-50%,-50%) scale(var(--s,1)); }
+  .slide.on { display:flex; }
+  .row { display:flex; } .col { display:flex; flex-direction:column; }
+  .kicker { font-size:24px; letter-spacing:.08em; text-transform:uppercase; color:var(--pencil); font-weight:500; }
+  .h1 { font-size:80px; font-weight:700; letter-spacing:-.03em; line-height:88px; }
+  .mono { font-family:"IBM Plex Mono", monospace; letter-spacing:0; }
+  .serif { font-family:"Newsreader", serif; font-style:italic; }
+  .num { font-weight:900; letter-spacing:-.04em; }
+  .muted { color:var(--pencil); } .body { color:var(--body); }
+  .blue { color:var(--cobalt); } .red { color:var(--red); }
+  .rule { border-top:2px solid var(--ink); }
+  .arrow { font-weight:300; color:var(--pencil); }
+  .head { gap:20px; }
+  @media print {
+    @page { size:1920px 1080px; margin:0; }
+    html, body { background:none; height:auto; overflow:visible; }
+    .slide { display:flex !important; position:relative; top:0; left:0; transform:none; break-after:page; }
+  }
+</style>
+</head>
+<body>
+
+<!-- 1 · 0:00 -->
+<section class="slide">
+  <div class="row kicker" style="justify-content:space-between;align-items:baseline">
+    <span>MITRE ATT&amp;CK · Enterprise</span><span class="mono">T1204.001 × T1566.002</span>
+  </div>
+  <div class="row" style="align-items:flex-end;gap:96px">
+    <div class="col" style="gap:8px"><span class="num" style="font-size:340px;line-height:300px;letter-spacing:-.05em">39</span><span class="muted" style="font-size:30px">v15.1 · 2024</span></div>
+    <span class="arrow" style="font-size:120px;line-height:200px">→</span>
+    <div class="col" style="gap:8px"><span class="num blue" style="font-size:340px;line-height:300px;letter-spacing:-.05em">39</span><span class="muted" style="font-size:30px">v18.0 · 2025</span></div>
+  </div>
+  <div class="row" style="justify-content:space-between;align-items:flex-end;gap:80px">
+    <div class="col" style="gap:12px;max-width:1100px">
+      <span style="font-size:64px;font-weight:700;letter-spacing:-.02em;line-height:72px">Malicious Link × Spearphishing Link</span>
+      <span class="body" style="font-size:32px;line-height:42px">threat groups documented using both techniques</span>
+    </div>
+    <span class="serif" style="font-size:40px;line-height:48px;text-align:right">Same number.<br>Same groups?</span>
+  </div>
+</section>
+
+<!-- 2 · 0:30 -->
+<section class="slide">
+  <div class="col head"><span class="kicker">Groups are baskets · techniques are items</span><span class="h1">The catalog grew between releases</span></div>
+  <div class="row" style="gap:120px;align-items:flex-end">
+    <div class="col" style="gap:16px;width:640px;flex-shrink:0">
+      <span class="muted" style="font-size:28px">Threat groups</span>
+      <div class="row" style="align-items:baseline;gap:28px">
+        <span class="num" style="font-size:150px;line-height:150px">149</span><span class="arrow" style="font-size:64px">→</span><span class="num" style="font-size:150px;line-height:150px">172</span>
+      </div>
+      <div class="row rule" style="align-items:baseline;gap:20px;padding-top:24px">
+        <span class="num blue" style="font-size:72px">148</span><span style="font-size:32px;line-height:40px">appear in both releases</span>
+      </div>
+    </div>
+    <div class="col" style="gap:22px;width:880px;flex-shrink:0">
+      <span class="muted" style="font-size:28px">Each release's 100 most frequent technique pairs</span>
+      <div class="col" style="gap:10px">
+        <!-- 111 units → 880px: each bar is 100 units, offset 11 units, overlap 89 -->
+        <div class="row mono" style="align-items:center;width:793px;height:52px;background:var(--ink);color:#fff;padding:0 18px;font-size:24px">v15.1 top 100</div>
+        <div class="row mono" style="align-items:center;justify-content:flex-end;width:793px;height:52px;background:var(--cobalt);color:#fff;padding:0 18px;font-size:24px;margin-left:87px">v18.0 top 100</div>
+      </div>
+      <div class="row rule" style="gap:64px;padding-top:24px">
+        <div class="row" style="align-items:baseline;gap:16px"><span class="num" style="font-size:72px">89</span><span style="font-size:32px">in both lists</span></div>
+        <div class="row" style="align-items:baseline;gap:16px"><span class="num blue" style="font-size:72px">111</span><span style="font-size:32px">pairs studied</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · 1:12 -->
+<section class="slide">
+  <div class="col head"><span class="kicker">Malicious Link × Spearphishing Link</span><span class="h1">A flat total hides two moves</span></div>
+  <div class="row" style="justify-content:space-between;align-items:flex-start;padding-bottom:40px;border-bottom:2px solid var(--ink)">
+    <div class="col" style="gap:10px;width:300px"><span class="num" style="font-size:180px;line-height:170px;letter-spacing:-.05em">39</span><span class="body" style="font-size:28px;line-height:36px">v15.1, all in the<br>148 shared groups</span></div>
+    <div class="col" style="gap:10px;width:360px"><span class="num red" style="font-size:180px;line-height:170px;letter-spacing:-.05em">−2</span><span class="body" style="font-size:28px;line-height:36px">shared groups no longer<br>documented with both</span></div>
+    <div class="col" style="gap:10px;width:360px"><span class="num blue" style="font-size:180px;line-height:170px;letter-spacing:-.05em">+2</span><span class="body" style="font-size:28px;line-height:36px">groups newly<br>added to the catalog</span></div>
+    <div class="col" style="gap:10px;width:300px;align-items:flex-end"><span class="num" style="font-size:180px;line-height:170px;letter-spacing:-.05em">39</span><span class="body" style="font-size:28px;line-height:36px">v18.0 total</span></div>
+  </div>
+  <div class="col" style="gap:28px">
+    <div class="row" style="justify-content:space-between;align-items:baseline">
+      <span style="font-size:32px;font-weight:700">Shuffled-link benchmark</span>
+      <span class="body" style="font-size:26px">● observed count 39 &nbsp;&nbsp;&nbsp; <span style="color:#9A9A95">━━</span> shuffled counts up to 95th percentile</span>
+    </div>
+    <!-- axis 0–45 over 1240px: q95 21 → 579px, 23 → 634px, observed 39 → 1075px centre -->
+    <div class="row null" style="align-items:center;gap:40px" data-q="579" data-c="var(--ink)" data-label="v15.1" data-v="21"></div>
+    <div class="row null" style="align-items:center;gap:40px" data-q="634" data-c="var(--cobalt)" data-label="v18.0" data-v="23"></div>
+  </div>
+</section>
+
+<!-- 4 · 2:05 -->
+<section class="slide">
+  <div class="col head"><span class="kicker">4,000 paired resamples of the 148 shared groups</span><span class="h1">Most pairs stay inside both margins</span></div>
+  <div class="row" style="align-items:flex-end;gap:80px">
+    <div class="col" id="waffle" style="gap:9px;flex-shrink:0"></div>
+    <div class="col" style="gap:20px">
+      <div class="col"><span class="num blue" style="font-size:120px;line-height:110px">84</span><span style="font-size:30px;line-height:38px">within both margins</span></div>
+      <div class="col"><span class="num" style="font-size:120px;line-height:110px">27</span><span style="font-size:30px;line-height:38px">inconclusive (□)</span></div>
+    </div>
+  </div>
+  <div class="row rule" style="gap:64px;padding-top:32px">
+    <div class="col" style="gap:10px;width:470px;flex-shrink:0"><span style="font-size:30px;font-weight:700">Support <span class="blue" style="font-weight:400">± 5 pts</span></span><span class="body" style="font-size:26px;line-height:36px">share of groups documenting both techniques</span></div>
+    <div class="col" style="gap:10px;width:470px;flex-shrink:0"><span style="font-size:30px;font-weight:700">Lift <span class="blue" style="font-weight:400">± 0.25</span></span><span class="body" style="font-size:26px;line-height:36px">how much more often than chance, given each technique's popularity</span></div>
+    <div class="col" style="gap:10px"><span style="font-size:30px;font-weight:700">LSASS Memory × PowerShell</span><span class="body" style="font-size:26px;line-height:36px">28 → 30 shared groups, inside both margins</span></div>
+  </div>
+</section>
+
+<!-- 5 · 3:03 -->
+<section class="slide">
+  <div class="row" style="justify-content:space-between;align-items:flex-end;gap:80px">
+    <div class="col head"><span class="kicker">Web Protocols → System Information Discovery</span><span class="h1">Two records changed target</span></div>
+    <div class="col" style="align-items:flex-end;gap:6px">
+      <span class="muted" style="font-size:26px">confidence</span>
+      <div class="row" style="align-items:baseline;gap:20px"><span class="num" style="font-size:72px">29/47</span><span class="arrow" style="font-size:44px">→</span><span class="num red" style="font-size:72px">27/47</span></div>
+    </div>
+  </div>
+  <div class="col rule">
+    <div class="row record" data-group="Chimera" data-rel="c3556085"></div>
+    <div class="row record" data-group="Confucius" data-rel="8135fc16"></div>
+  </div>
+  <div class="row" style="justify-content:space-between;align-items:flex-end;gap:80px">
+    <span style="font-size:30px;line-height:42px;max-width:1000px">Same record ID, same group, new technique. All 47 groups kept Web Protocols; these two edits explain the whole drop.</span>
+    <span class="serif" style="font-size:38px;line-height:46px;text-align:right">An editor changed the record,<br>not necessarily the attacker.</span>
+  </div>
+</section>
+
+<!-- 6 · 4:00 -->
+<section class="slide">
+  <div class="col head">
+    <span class="kicker">Drop every technique in either release's top ten</span>
+    <div class="row" style="align-items:baseline;gap:36px">
+      <span class="num" style="font-size:200px;line-height:180px;letter-spacing:-.05em">2</span>
+      <span style="font-size:64px;font-weight:700;letter-spacing:-.02em;line-height:72px">of 111 pairs remain,<br><span class="muted" style="font-weight:400">both inconclusive</span></span>
+    </div>
+  </div>
+  <div class="row" id="ticks" style="gap:6px;align-items:flex-end"></div>
+  <div class="row rule" style="gap:80px;padding-top:36px;align-items:flex-start">
+    <div class="col" style="gap:12px;width:820px;flex-shrink:0">
+      <span class="kicker blue" style="font-weight:600">Takeaway</span>
+      <span style="font-size:44px;font-weight:700;letter-spacing:-.02em;line-height:52px">Check which groups make up a count, and read the records, before calling a change.</span>
+    </div>
+    <div class="col" style="gap:28px">
+      <div class="col" style="gap:6px"><span class="muted" style="font-size:26px">Try any pair</span><span class="mono" style="font-size:26px">notebooks/pair_inspection.ipynb</span></div>
+      <div class="col" style="gap:6px"><span class="muted" style="font-size:26px">Next study</span><span style="font-size:30px;line-height:40px">Choose pairs in one release, test them on a later one.</span></div>
+    </div>
+  </div>
+</section>
+
+<script>
+// Repeated marks are generated so the counts stay exact: 84 + 27 = 111 squares, 111 ticks.
+const waffle = document.getElementById('waffle');
+for (let r = 0; r < 4; r++) {
+  const row = document.createElement('div'); row.className = 'row'; row.style.gap = '9px';
+  for (let c = 0; c < 28 && r * 28 + c < 111; c++) {
+    const i = r * 28 + c, sq = document.createElement('div');
+    sq.style.cssText = 'width:36px;height:36px;flex-shrink:0;' + (i < 84 ? 'background:var(--cobalt)' : 'border:3px solid var(--ink)');
+    row.appendChild(sq);
+  }
+  waffle.appendChild(row);
+}
+const ticks = document.getElementById('ticks');
+for (let i = 0; i < 111; i++) {
+  const t = document.createElement('div');
+  // shortcut: the two survivors are drawn at illustrative positions, not their rank order
+  t.style.cssText = 'width:9px;height:72px;flex-shrink:0;background:' + (i === 53 || i === 98 ? 'var(--ink)' : '#DADAD5');
+  ticks.appendChild(t);
+}
+document.querySelectorAll('.null').forEach(n => n.innerHTML =
+  `<span class="mono" style="font-size:24px;width:120px;flex-shrink:0">${n.dataset.label}</span>
+   <div style="position:relative;width:1240px;height:56px;flex-shrink:0">
+     <div style="position:absolute;left:0;top:26px;width:1240px;height:4px;background:#E4E4E0"></div>
+     <div style="position:absolute;left:0;top:22px;width:${n.dataset.q}px;height:12px;background:#B9B9B4"></div>
+     <div style="position:absolute;left:1061px;top:14px;width:28px;height:28px;border-radius:14px;background:${n.dataset.c}"></div>
+   </div>
+   <span class="body" style="font-size:26px">95th pct <b style="color:var(--ink)">${n.dataset.v}</b></span>`);
+document.querySelectorAll('.record').forEach(r => { r.style.cssText = 'align-items:center;gap:48px;padding:36px 0;border-bottom:1px solid var(--rule)'; r.innerHTML =
+  `<div class="col" style="gap:6px;width:420px;flex-shrink:0"><span style="font-size:52px;font-weight:700;letter-spacing:-.02em">${r.dataset.group}</span><span class="mono muted" style="font-size:22px">relationship--${r.dataset.rel}…</span></div>
+   <span class="arrow" style="font-size:44px;width:60px;flex-shrink:0">→</span>
+   <div class="col" style="gap:6px;width:520px;flex-shrink:0"><span class="mono red" style="font-size:24px">T1082 · v15.1</span><span class="muted" style="font-size:36px;text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:3px">System Information Discovery</span></div>
+   <div class="col" style="gap:6px"><span class="mono blue" style="font-size:24px">T1680 · v18.0</span><span style="font-size:36px;font-weight:700">Local Storage Discovery</span></div>`; });
+
+// Navigation and fit-to-window
+const slides = [...document.querySelectorAll('.slide')];
+let cur = Math.max(0, Math.min(slides.length - 1, (parseInt(location.hash.slice(1)) || 1) - 1));
+const show = i => { cur = Math.max(0, Math.min(slides.length - 1, i)); slides.forEach((s, j) => s.classList.toggle('on', j === cur)); history.replaceState(null, '', '#' + (cur + 1)); };
+const fit = () => document.documentElement.style.setProperty('--s', Math.min(innerWidth / 1920, innerHeight / 1080));
+addEventListener('resize', fit);
+addEventListener('keydown', e => {
+  if (['ArrowRight', 'ArrowDown', ' ', 'PageDown'].includes(e.key)) show(cur + 1);
+  if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) show(cur - 1);
+  if (e.key === 'f') document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+});
+addEventListener('click', e => show(cur + (e.clientX > innerWidth / 2 ? 1 : -1)));
+fit(); show(cur);
+</script>
+</body>
+</html>

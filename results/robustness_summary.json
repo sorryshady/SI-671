@@ -1,0 +1,202 @@
+{
+  "artifact_sha256": {
+    "changed_rule_dossiers.json": "cbaba22f7cdb9b36205bffeedd7a6979d8603893b61c22f41a3cf6f98145ba5b",
+    "robustness_crosswalk.csv": "2f98e7b2447244d2b9c923f3d7397a632ad9feed56da8cf3c0b45cad9ca1a84b"
+  },
+  "baseline_bootstrap_csv_sha256": "67c6c8332743b9f429eff7c19fa1a6c459ca4aa7268e6c2f5a255829a7f08fa0",
+  "baseline_categories": {
+    "inconclusive": 27,
+    "within_both_bands": 84
+  },
+  "baseline_reproduced_all_fields": true,
+  "command": "python3 scripts/robustness.py RAW_DIRECTORY",
+  "common_groups": 148,
+  "design_sha256": "d46ad6ff1779abc6b0a71d8fa31ba26eb963098bdf7b6c6198a9109a5ec72049",
+  "excluded_union": [
+    "T1036.005",
+    "T1053.005",
+    "T1059.001",
+    "T1059.003",
+    "T1071.001",
+    "T1082",
+    "T1105",
+    "T1204.002",
+    "T1547.001",
+    "T1566.001",
+    "T1588.002"
+  ],
+  "frequency_survivor_categories": {
+    "inconclusive": 2
+  },
+  "frequency_survivors": 2,
+  "limits": "Fixed selected originals; unique mapped pairs are not repeated observations. Exclusion/threshold survivor metrics unchanged by construction. Retention under separate checks is not joint factorial or whole-catalog/null/community robustness. Extreme cases not representative; source URLs not fetched; absent documentation not non-use.",
+  "manual_cases": {
+    "count": 20,
+    "negative": 10,
+    "positive": 10,
+    "review_note": "dossiers only; independent qualitative review is separate report/changed_rule_review.md, not human signoff",
+    "witness_count": 40
+  },
+  "numpy_version": "1.26.4",
+  "original_alias_parent_categories": {
+    "inconclusive": 31,
+    "within_both_bands": 76
+  },
+  "paired_weights_sha256": "0a28c176d03aca0e93533ca3f027d2fdbc44f7e1e5411240c552a96399789edb",
+  "parent_common_techniques": 202,
+  "parent_mapping_sha256": {
+    "15.1": "b057fe5321f25c34738d02c808679260786c08eb2965ac1e90aa8eb56116d5ed",
+    "18.0": "1fd0e990efa028da02b639f9eae6102cc3581c7bcf9120f1609d05c4800fd5e8"
+  },
+  "parent_pair_aliases": {
+    "T1003|T1059": 2,
+    "T1005|T1059": 2,
+    "T1016|T1059": 2,
+    "T1036|T1059": 2,
+    "T1053|T1059": 3,
+    "T1059|T1070": 2,
+    "T1059|T1071": 3,
+    "T1059|T1082": 2,
+    "T1059|T1083": 2,
+    "T1059|T1105": 3,
+    "T1059|T1204": 4,
+    "T1059|T1547": 3,
+    "T1059|T1566": 5,
+    "T1059|T1588": 2,
+    "T1105|T1204": 2,
+    "T1105|T1566": 2,
+    "T1204|T1566": 4
+  },
+  "parent_status_counts": {
+    "comparable": 107,
+    "self_collision": 4
+  },
+  "raw_source_sha256": {
+    "15.1": "a57988bffe402bb3e19d92dbe80a12143e1970b814e013e080f9df2fa5a3f6bc",
+    "18.0": "ff94838b09edfe7d59eec1cd7af0a1e229c4bc0ae0bdfa98ad170aeec9c3e272"
+  },
+  "retained_under_each_separate_check": 0,
+  "selected_original_pairs": 111,
+  "source_csv_sha256": {
+    "group_techniques.csv": "8f7824adc4781741fb8c3c38632e7021ce8132916ae913cca11fc57aa0adb714",
+    "groups.csv": "e35fb571e7e2e40f8852f8e86f43726b44b8b66cb59ee879640a3caf2d3cdcfa",
+    "techniques.csv": "5c64827d8a94c573001816faa8d638165ff91627bfbfa4aae76fe67e9636c6c3"
+  },
+  "support_thresholds": {
+    "1/10": {
+      "categories": {
+        "inconclusive": 27,
+        "within_both_bands": 84
+      },
+      "cutoff_count": 15,
+      "eligible_pairs": 111
+    },
+    "1/20": {
+      "categories": {
+        "inconclusive": 27,
+        "within_both_bands": 84
+      },
+      "cutoff_count": 8,
+      "eligible_pairs": 111
+    },
+    "1/5": {
+      "categories": {
+        "inconclusive": 7,
+        "within_both_bands": 49
+      },
+      "cutoff_count": 30,
+      "eligible_pairs": 56
+    }
+  },
+  "top_ten_by_release": {
+    "15.1": [
+      [
+        "T1204.002",
+        79
+      ],
+      [
+        "T1105",
+        76
+      ],
+      [
+        "T1566.001",
+        72
+      ],
+      [
+        "T1059.001",
+        69
+      ],
+      [
+        "T1588.002",
+        66
+      ],
+      [
+        "T1059.003",
+        60
+      ],
+      [
+        "T1036.005",
+        50
+      ],
+      [
+        "T1547.001",
+        50
+      ],
+      [
+        "T1071.001",
+        47
+      ],
+      [
+        "T1082",
+        46
+      ]
+    ],
+    "18.0": [
+      [
+        "T1204.002",
+        78
+      ],
+      [
+        "T1105",
+        77
+      ],
+      [
+        "T1059.001",
+        72
+      ],
+      [
+        "T1566.001",
+        72
+      ],
+      [
+        "T1588.002",
+        70
+      ],
+      [
+        "T1059.003",
+        59
+      ],
+      [
+        "T1036.005",
+        54
+      ],
+      [
+        "T1547.001",
+        50
+      ],
+      [
+        "T1053.005",
+        47
+      ],
+      [
+        "T1071.001",
+        47
+      ]
+    ]
+  },
+  "unique_comparable_parent_pairs": 79,
+  "unique_parent_categories": {
+    "inconclusive": 28,
+    "within_both_bands": 51
+  }
+}

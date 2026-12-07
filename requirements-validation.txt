@@ -1,0 +1,2 @@
+# Validation only; the production metrics use the Python standard library.
+mlxtend==0.23.4
