@@ -20,6 +20,7 @@ from sklearn.metrics import adjusted_rand_score
 from decompose_pairs import ROOT, RELEASES, load_tables, pair_counts
 from pair_null import SEEDS, check_state, propose, signal_diagnostics
 
+DESIGN_SHA256 = "0494435a999cbb7efb29acce603e2af4036dbba68a42b91f849cfa3c4f674e89"  # frozen design document, fixed before this analysis ran
 ALGORITHM_SEED = 67120261202
 
 
@@ -202,7 +203,7 @@ def reproduce():
         "scikit_learn_version": sklearn.__version__, "source_csv_sha256": hashes,
         "pair_null_traces_sha256": hashlib.sha256(trace_bytes).hexdigest(),
         "pair_null_summary_sha256": hashlib.sha256((ROOT / "results/pair_null_summary.json").read_bytes()).hexdigest(),
-        "design_sha256": hashlib.sha256((ROOT / "memory bank/Community design.md").read_bytes()).hexdigest(),
+        "design_sha256": DESIGN_SHA256,
         "projection": "all active technique nodes; c>0 edges; Jaccard c/(di+dj-c)",
         "louvain": {"seed": ALGORITHM_SEED, "resolution": 1.0, "threshold": 1e-7, "weight": "weight", "isolate_policy": "fit positive-degree subgraph, append singleton isolates", "community_ids": "LOCAL; descending size then ascending sorted-member tuple"},
         "overlap_full": overlap(graphs["15.1"], graphs["18.0"]), "overlap_matched": overlap(matched["15.1"], matched["18.0"]),

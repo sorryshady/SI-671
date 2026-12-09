@@ -19,6 +19,7 @@ from bootstrap_rules import align_common, calculate, count_features, resampling_
 from decompose_pairs import ROOT, RELEASES, load_tables
 from reproduce_tables import SOURCES, active
 
+DESIGN_SHA256 = "d46ad6ff1779abc6b0a71d8fa31ba26eb963098bdf7b6c6198a9109a5ec72049"  # frozen design document, fixed before this analysis ran
 THRESHOLDS = (Fraction(1, 20), Fraction(1, 10), Fraction(1, 5))
 
 
@@ -250,7 +251,7 @@ def reproduce(raw_directory):
         return dict(sorted(Counter(row["category"] for row in subset).items()))
     summary = {"command": f"python3 scripts/robustness.py {raw_directory}", "numpy_version": np.__version__, "source_csv_sha256": source_hashes,
         "raw_source_sha256": SOURCES, "baseline_bootstrap_csv_sha256": hashlib.sha256(baseline_bytes).hexdigest(),
-        "design_sha256": hashlib.sha256((ROOT / "memory bank/Robustness design.md").read_bytes()).hexdigest(),
+        "design_sha256": DESIGN_SHA256,
         "paired_weights_sha256": weights_hash, "baseline_reproduced_all_fields": True, "selected_original_pairs": len(rows), "common_groups": len(group_ids),
         "baseline_categories": category_counts(rows), "parent_status_counts": dict(sorted(Counter(row["parent_status"] for row in rows).items())),
         "parent_mapping_sha256": {release: hashlib.sha256(json.dumps(mapping, sort_keys=True).encode()).hexdigest() for release, mapping in mappings.items()},

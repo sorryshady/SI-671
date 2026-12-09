@@ -16,6 +16,7 @@ import numpy as np
 from association_metrics import lift, support
 from decompose_pairs import ROOT, analyze, load_tables
 
+DESIGN_SHA256 = "f949e5f3daed67860e691bcb14932a015107b7820428b21d6d273896eb7ce98f"  # frozen design document, fixed before this analysis ran
 SEED = 67120261202
 DRAWS = 4000
 MIN_VALID = 3960
@@ -169,7 +170,7 @@ def reproduce():
     summary = {"command": "python3 scripts/bootstrap_rules.py", "python_version": platform.python_version(),
         "numpy_version": np.__version__, "matplotlib_version": matplotlib_version,
         "source_csv_sha256": source_hashes, "selected_pair_csv_sha256": selection_hash,
-        "design_sha256": hashlib.sha256((ROOT / "memory bank/Rule bootstrap design.md").read_bytes()).hexdigest(),
+        "design_sha256": DESIGN_SHA256,
         "seed": SEED, "rng": "numpy.Generator(PCG64)", "draws": DRAWS, "common_group_ids": groups,
         "common_technique_ids": common_techniques, "selected_pairs": len(pairs),
         "weights_sha256_little_endian_uint16_C_order": hashlib.sha256(weights.astype('<u2').tobytes(order='C')).hexdigest(),

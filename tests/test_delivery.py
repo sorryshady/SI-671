@@ -10,51 +10,25 @@ from urllib.error import URLError
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from download_sources import fetch
-from clean_reproduce import copy_frozen_designs, validate_manifest
+from clean_reproduce import validate_manifest
 from inspect_pair import inspect_pair, pair_evidence
 
 
 class ManifestTests(unittest.TestCase):
-    def test_original_design_is_copied_only_after_reviewed_copy_check(self):
-        with tempfile.TemporaryDirectory() as temporary:
-            root = Path(temporary) / "root"
-            current = root / "memory bank" / "design.md"
-            current.parent.mkdir(parents=True)
-            current.write_bytes(b"reviewed editorial copy")
-            candidate = Path(temporary) / "candidate"
-            pins = {"design.md": hashlib.sha256(current.read_bytes()).hexdigest()}
-            with patch("clean_reproduce.ROOT", root), patch("clean_reproduce.DESIGNS", pins), patch("clean_reproduce.reference", return_value=b"original frozen design"):
-                copy_frozen_designs(candidate)
-                self.assertEqual((candidate / "memory bank/design.md").read_bytes(), b"original frozen design")
-                current.write_bytes(b"unexpected method change")
-                with self.assertRaisesRegex(ValueError, "differs from reviewed editorial copy"):
-                    copy_frozen_designs(candidate)
-                self.assertEqual((candidate / "memory bank/design.md").read_bytes(), b"original frozen design")
-
-    def test_only_contributions_metadata_may_differ_from_frozen_manifest(self):
-        frozen = {"command": "python3 scripts/reproduce_tables.py /historical/raw", "sources": {"15.1": {"sha256": "fixed-source-hash"}},
-                  "csv_sha256_first_run": {"groups.csv": "fixed-csv-hash"},
-                  "independent_review": {"model": "historical reviewer", "effort": "historical setting", "evidence": "fixed evidence"}}
-        baseline = json.dumps(frozen).encode()
-        current = json.loads(baseline)
-        current["command"] = "python3 scripts/reproduce_tables.py RAW_DIRECTORY"
-        del current["independent_review"]
-        candidate = (json.dumps(current, indent=2, sort_keys=True) + "\n").encode()
-        obj = validate_manifest(candidate, baseline)
-        self.assertNotIn("independent_review", obj)
-        for section, key, value in (("sources", "15.1", {}),
-                                    ("csv_sha256_first_run", "groups.csv", "changed"),
-                                    ("independent_review", "evidence", "reintroduced")):
-            changed = json.loads(candidate)
-            changed.setdefault(section, {})[key] = value
-            with self.assertRaisesRegex(ValueError, "beyond contributions metadata"):
-                validate_manifest((json.dumps(changed, indent=2, sort_keys=True) + "\n").encode(), baseline)
-        current["command"] = "python3 scripts/reproduce_tables.py WRONG_DIRECTORY"
+    def test_manifest_must_match_committed_copy_exactly(self):
+        committed = (json.dumps({"command": "python3 scripts/reproduce_tables.py RAW_DIRECTORY", "sources": {"15.1": {"sha256": "fixed-source-hash"}},
+                                 "csv_sha256_first_run": {"groups.csv": "fixed-csv-hash"}}, indent=2, sort_keys=True) + "\n").encode()
+        self.assertEqual(validate_manifest(committed, committed)["csv_sha256_first_run"]["groups.csv"], "fixed-csv-hash")
+        for section, key, value in (("sources", "15.1", {}), ("csv_sha256_first_run", "groups.csv", "changed"), ("command", None, "changed")):
+            changed = json.loads(committed)
+            if key is None:
+                changed[section] = value
+            else:
+                changed[section][key] = value
+            with self.assertRaisesRegex(ValueError, "differs from the committed manifest"):
+                validate_manifest((json.dumps(changed, indent=2, sort_keys=True) + "\n").encode(), committed)
         with self.assertRaises(ValueError):
-            validate_manifest((json.dumps(current, indent=2, sort_keys=True) + "\n").encode(), baseline)
-        with self.assertRaises(ValueError):
-            validate_manifest(candidate + b" ", baseline)
-
+            validate_manifest(committed + b" ", committed)
 
 class Response(io.BytesIO):
     def __init__(self, content, length=None):

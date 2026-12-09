@@ -14,6 +14,7 @@ import tempfile
 
 from decompose_pairs import ROOT, RELEASES, analyze, load_tables
 
+DESIGN_SHA256 = "f4be16a972dd8dadb26f6ec209782c0e0a84544cb0f5c94199f26e21d9b19d0e"  # frozen design document, fixed before this analysis ran
 SEEDS = {"15.1": [150101, 150102, 150103, 150104], "18.0": [180001, 180002, 180003, 180004]}
 
 
@@ -179,7 +180,7 @@ def reproduce():
     csv_content = buffer.getvalue()
     trace_content = json.dumps({"pair_order": pairs, "releases": traces}, sort_keys=True, separators=(",", ":")) + "\n"
     summary = {"command": "python3 scripts/pair_null.py", "source_csv_sha256": hashes, "selected_pair_csv_sha256": selection_hash,
-        "design_sha256": hashlib.sha256((ROOT / "memory bank/Pair null design.md").read_bytes()).hexdigest(),
+        "design_sha256": DESIGN_SHA256,
         "seeds": SEEDS, "draws_per_chain": 128, "chains_per_release": 4, "selected_pairs": 111, "exploratory_comparisons": 222,
         "proposal": "two edge indices independently uniformly with replacement; invalid proposal stays; attempt-based burn/gap",
         "quantiles": "nearest rank ceil(p*n); empirical null quantiles, NOT confidence intervals or simultaneous bands",

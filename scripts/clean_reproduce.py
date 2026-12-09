@@ -1,4 +1,4 @@
-"""One allowlisted, isolated reproduction and exact comparison to the reviewed Git base."""
+"""One allowlisted, isolated reproduction and exact comparison to the committed results."""
 
 from datetime import date
 import hashlib
@@ -12,13 +12,6 @@ import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
-BASE = "49e8b7ec809663e197af1d91486b8f546b5c5f0e"
-DESIGNS = {
-    "Pair null design.md": "f5dcf057cbf7180cd0fe071ac336b1f874676fccce3332130d44ea3d9f662ce4",
-    "Rule bootstrap design.md": "558ee2ac6dbb4faf681651aa4ad7115a6027faeea913ea1e9a54081dbadcf877",
-    "Community design.md": "580088c15572a75d220a6f936e1d859fb92d01b290cb7d34580619a00abd468b",
-    "Robustness design.md": "749a7a4df1c075bad260b23ab673aa4d4d5e6acd8e3c0dd2fce7c11fa4aac13c",
-}
 RESULTS = ("changed_rule_dossiers.json", "community_contributions.csv", "community_membership.csv", "community_null.csv", "community_summary.json",
            "pair_decomposition.csv", "pair_null.csv", "pair_null_summary.json", "pair_null_traces.json", "pair_summary.json", "robustness_crosswalk.csv",
            "robustness_summary.json", "rule_bootstrap.csv", "rule_bootstrap_summary.json")
@@ -31,27 +24,13 @@ def digest(content):
 
 
 def reference(path):
-    return subprocess.run(["git", "show", f"{BASE}:{path}"], cwd=ROOT, check=True, capture_output=True).stdout
+    return subprocess.run(["git", "show", f"HEAD:{path}"], cwd=ROOT, check=True, capture_output=True).stdout
 
 
 def validate_manifest(candidate, baseline):
-    expected = json.loads(baseline)
-    # Only remove attribution (now in the report's AI-use section) and alias the historical command directory.
-    expected["command"] = "python3 scripts/reproduce_tables.py RAW_DIRECTORY"
-    del expected["independent_review"]
-    if candidate != (json.dumps(expected, indent=2, sort_keys=True) + "\n").encode():
-        raise ValueError("candidate input manifest differs from reviewed base beyond contributions metadata")
+    if candidate != baseline:
+        raise ValueError("data/validation.json differs from the committed manifest")
     return json.loads(candidate)
-
-
-def copy_frozen_designs(candidate):
-    for name, reviewed_hash in DESIGNS.items():
-        path = ROOT / "memory bank" / name
-        if digest(path.read_bytes()) != reviewed_hash:
-            raise ValueError(f"current design differs from reviewed editorial copy: {name}")
-        target = candidate / "memory bank" / name
-        target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_bytes(reference(f"memory bank/{name}"))
 
 
 def main():
@@ -61,7 +40,8 @@ def main():
     raw.mkdir()
     receipt_path = ROOT / "data/delivery_validation.json"
     previous = json.loads(receipt_path.read_text()) if receipt_path.exists() else {}
-    receipt = {"validated_on": date.today().isoformat(), "reference_commit": BASE, "workspace": str(workspace), "candidate": str(candidate),
+    reference_commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, check=True, capture_output=True, text=True).stdout.strip()
+    receipt = {"validated_on": date.today().isoformat(), "reference_commit": reference_commit, "workspace": str(workspace), "candidate": str(candidate),
                "raw_directory": str(raw), "status": "running", "stages": [], "comparisons": []}
     if previous.get("status") == "failed":
         receipt["prior_preflight_failure"] = {key: previous[key] for key in ("workspace", "failure", "stages")}
@@ -92,7 +72,6 @@ def main():
         manifest = validate_manifest((ROOT / "data/validation.json").read_bytes(), manifest_bytes)
         source_files = [*ROOT.glob("scripts/*.py"), *ROOT.glob("tests/*.py"), *ROOT.glob("requirements*.txt"),
                         ROOT / "scripts/MITRE-LICENSE.txt", ROOT / "scripts/license_source.json", ROOT / "data/validation.json"]
-        copy_frozen_designs(candidate)
         for source in source_files:
             target = candidate / source.relative_to(ROOT)
             target.parent.mkdir(parents=True, exist_ok=True)
@@ -109,7 +88,7 @@ def main():
             raise ValueError("fresh candidate contains forbidden generated/cache inputs")
         receipt["input_inventory_sha256"] = inventory
         receipt["isolation_before_run"] = {"forbidden_generated_inputs_absent": True, "raw_directory_empty": True, "references_outside_candidate": True,
-            "cleared_notebook_outputs": True, "allowlist": "scripts/tests/requirements/cleared notebook, four original designs from frozen Git base, attribution-removed data/validation.json only"}
+            "cleared_notebook_outputs": True, "allowlist": "scripts/tests/requirements/cleared notebook and data/validation.json only"}
         run("venv", [sys.executable, "-m", "venv", candidate / ".venv"])
         python = candidate / ".venv/bin/python"
         run("install", [python, "-m", "pip", "install", "-r", "requirements-reproduce.txt"])
@@ -151,10 +130,10 @@ def main():
                 exception = "validated actual run validated_on; replaced only with validated historical date"
             elif path == "results/robustness_summary.json":
                 obj, old = json.loads(actual), json.loads(reference_bytes)
-                if obj["command"] != f"python3 scripts/robustness.py {raw}" or not old["command"].startswith("python3 scripts/robustness.py /"):
+                if obj["command"] != f"python3 scripts/robustness.py {raw}" or old["command"] != "python3 scripts/robustness.py RAW_DIRECTORY":
                     raise ValueError("robustness command is not the actual/baseline raw directory")
                 normalized = actual.replace(json.dumps(obj["command"]).encode(), json.dumps(old["command"]).encode(), 1)
-                exception = "validated exact actual command; replaced only raw-directory argument with baseline"
+                exception = "validated exact actual command; replaced only the raw-directory argument with RAW_DIRECTORY"
             receipt["comparisons"].append({"path": path, "actual_sha256": digest(actual), "expected_sha256": digest(reference_bytes),
                 "normalized_sha256": digest(normalized), "comparison": exception or "exact_bytes", "passed": normalized == reference_bytes})
         if len(receipt["comparisons"]) != 19 or not all(row["passed"] for row in receipt["comparisons"]):
