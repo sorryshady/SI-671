@@ -1,8 +1,13 @@
 \documentclass[sigconf,nonacm]{acmart}
-\usepackage{booktabs}
+\usepackage{booktabs,array}
+\graphicspath{{../figures/}}
 \settopmatter{printacmref=false}
 \renewcommand\footnotetextcopyrightpermission[1]{}
 \pagestyle{plain}
+\setlength{\textfloatsep}{12pt plus 2pt minus 2pt}
+\setlength{\floatsep}{10pt plus 2pt minus 2pt}
+\renewcommand{\topfraction}{.85}
+\renewcommand{\textfraction}{.12}
 \setlength{\emergencystretch}{2em}
 \def\UrlBreaks{\do\/\do\_\do\.\do\-}
 
@@ -20,7 +25,7 @@
   \country{USA}}
 
 \begin{abstract}
-Malicious Link and Spearphishing Link are documented together for 39 threat groups in both Enterprise ATT\&CK v15.1 and v18.0, yet the two 39s are not the same groups: two newly catalogued groups offset two shared groups that lost the pairing. This project separates such catalog-membership effects from changes among the 148 groups present in both releases. Of each release's 100 most frequent technique pairs, 89 overlap, giving 111 pairs to compare. Under paired resampling of the shared groups, 84 pairs stay within prespecified support/lift margins and 27 are inconclusive; none clearly moves beyond a margin. That stability is concentrated in a few popular techniques: excluding the top-ten techniques of either release leaves only two of the 111 pairs, both inconclusive. Source inspection shows how documentation can masquerade as change: one confidence decline is fully explained by two relationship records that kept their identifiers but were retargeted to a different technique. The results describe how catalog documentation persists and changes; they do not establish unchanged or changed attacker behavior.
+Malicious Link and Spearphishing Link are documented together for 39 threat groups in both Enterprise ATT\&CK v15.1 and v18.0, yet the two 39s are not the same groups: two newly catalogued groups offset two shared groups that lost the pairing. This project separates such catalog-membership effects from changes among the 148 groups present in both releases. Of each release's 100 most frequent technique pairs, 89 overlap, giving 111 pairs to compare. Under paired resampling of the shared groups, 84 pairs stay within prespecified support/lift margins and 27 are inconclusive; none clearly moves beyond a margin. That stability rests on a few popular techniques: excluding the top-ten techniques of either release leaves only two of the 111 pairs, both inconclusive. Reading the source records shows how documentation can look like change. Of the 81 links that shared groups lost, 57 are records that kept their identifier but now point to a different technique, and four such edits to one technique account for 27 of the 63 lost joint memberships among the selected pairs. The results describe how catalog documentation persists and changes; they do not establish unchanged or changed attacker behavior.
 \end{abstract}
 
 \begin{CCSXML}
@@ -40,5 +45,7 @@ Malicious Link and Spearphishing Link are documented together for 39 threat grou
 
 \bibliographystyle{ACM-Reference-Format}
 \bibliography{refs}
+
+\input{appendix}
 
 \end{document}

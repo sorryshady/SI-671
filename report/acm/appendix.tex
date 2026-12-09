@@ -1,0 +1,39 @@
+\appendix
+\section{All 20 reviewed rule changes}\label{sec:appendix}
+
+Table~\ref{tab:allcases} lists every confidence change examined in the source records. For each of the 111 pairs, only the direction with the larger change was considered, and the ten largest increases (R01 to R10) and ten largest decreases (R11 to R20) were kept. All fractions use the 148 groups present in both releases. The last column describes two groups per case, chosen by a fixed rule before reading, so it explains particular records and does not account for every group that moved. The cases overlap: R02, R11, R13 and R18 share the same two relabelled records, and R16 and R19 share a denominator. They should not be counted as 20 separate events.
+
+Two patterns stand out. In R16, R19 and R20 the same groups have both techniques in each release, so confidence falls only because the denominator grew. In R18 the denominator is unchanged and relabelling explains the whole drop.
+
+\begin{table*}[b]
+\caption{The 20 reviewed confidence changes. Fractions are groups with both techniques over groups with the first; the change is in percentage points. ``Both'' and ``First'' give how many shared groups gained and lost both techniques, and the first technique.}
+\label{tab:allcases}
+\footnotesize
+\begin{tabular}{@{}l>{\raggedright}p{5cm}lllll>{\raggedright\arraybackslash}p{6.2cm}@{}}
+\toprule
+Case & Rule & v15.1 & v18.0 & Change & Both & First & What two of the groups show \\
+\midrule
+R01 & File and Directory Discovery \(\to\) Tool & 22/41 & 27/43 & $+9.1$ & $+5$/$-0$ & $+2$/$-0$ & Lotus Blossom gained both links; Gamaredon gained Tool. \\
+R02 & System Information Discovery \(\to\) Tool & 23/46 & 26/45 & $+7.8$ & $+5$/$-2$ & $+3$/$-4$ & FIN7 gained the discovery link; Confucius left when its record was relabelled. \\
+R03 & Web Protocols \(\to\) Tool & 27/47 & 30/47 & $+6.4$ & $+3$/$-0$ & $+0$/$-0$ & Same 47 groups with Web Protocols; Gamaredon and OilRig gained Tool. \\
+R04 & Scheduled Task \(\to\) Tool & 30/44 & 35/47 & $+6.3$ & $+5$/$-0$ & $+3$/$-0$ & Sandworm Team gained Scheduled Task; Ember Bear swapped Tool for Scheduled Task. \\
+R05 & File Deletion \(\to\) Tool & 26/38 & 29/39 & $+5.9$ & $+3$/$-0$ & $+1$/$-0$ & Gamaredon gained Tool; Ember Bear lost Tool but gained File Deletion. \\
+R06 & Windows Command Shell \(\to\) Match Legitimate Resource Name or Location & 30/60 & 33/59 & $+5.9$ & $+3$/$-0$ & $+0$/$-1$ & Turla gained the second link; Ember Bear lost its shell link. \\
+R07 & Valid Accounts \(\to\) PowerShell & 22/34 & 26/37 & $+5.6$ & $+4$/$-0$ & $+3$/$-0$ & Indrik Spider gained Valid Accounts; Scattered Spider gained both. \\
+R08 & PowerShell \(\to\) Remote System Discovery & 24/69 & 29/72 & $+5.5$ & $+5$/$-0$ & $+3$/$-0$ & APT41 gained the discovery link; CURIUM gained PowerShell only. \\
+R09 & PowerShell \(\to\) Remote Desktop Protocol & 24/69 & 29/72 & $+5.5$ & $+5$/$-0$ & $+3$/$-0$ & Indrik Spider gained Remote Desktop Protocol; CURIUM gained PowerShell only. \\
+R10 & PowerShell \(\to\) Match Legitimate Resource Name or Location & 31/69 & 36/72 & $+5.1$ & $+5$/$-0$ & $+3$/$-0$ & Turla gained the second link; CURIUM gained PowerShell only. \\
+\midrule
+R11 & File and Directory Discovery \(\to\) System Information Discovery & 27/41 & 25/43 & $-7.7$ & $+1$/$-3$ & $+2$/$-0$ & Chimera's discovery record was relabelled; Lotus Blossom gained the first link only. \\
+R12 & Malicious Link \(\to\) Spearphishing Link & 39/39 & 37/40 & $-7.5$ & $+0$/$-2$ & $+2$/$-1$ & APT28 lost Spearphishing Link; Gamaredon gained Malicious Link only. \\
+R13 & System Network Configuration Discovery \(\to\) System Information Discovery & 27/35 & 26/37 & $-6.9$ & $+1$/$-2$ & $+2$/$-0$ & Chimera's record was relabelled; Lotus Blossom gained the first link only. \\
+R14 & Scheduled Task \(\to\) System Information Discovery & 24/44 & 23/47 & $-5.6$ & $+2$/$-3$ & $+3$/$-0$ & Sandworm Team joined; Ember Bear gained Scheduled Task only. \\
+R15 & Match Legitimate Resource Name or Location \(\to\) Malicious File & 32/50 & 32/54 & $-4.7$ & $+1$/$-1$ & $+5$/$-1$ & OilRig joined and another group left; Turla gained the first link only. \\
+R16 & Scheduled Task \(\to\) Windows Command Shell & 32/44 & 32/47 & $-4.6$ & $+0$/$-0$ & $+3$/$-0$ & Same 32 groups; Sandworm Team and Ember Bear gained Scheduled Task only. \\
+R17 & PowerShell \(\to\) Spearphishing Link & 28/69 & 26/72 & $-4.5$ & $+0$/$-2$ & $+3$/$-0$ & APT28 lost Spearphishing Link; CURIUM gained PowerShell only. \\
+R18 & Web Protocols \(\to\) System Information Discovery & 29/47 & 27/47 & $-4.3$ & $+0$/$-2$ & $+0$/$-0$ & Chimera's and Confucius's records were relabelled, explaining both losses. \\
+R19 & Scheduled Task \(\to\) Registry Run Keys / Startup Folder & 29/44 & 29/47 & $-4.2$ & $+0$/$-0$ & $+3$/$-0$ & Same 29 groups; Sandworm Team and Ember Bear gained Scheduled Task only. \\
+R20 & System Network Configuration Discovery \(\to\) Windows Command Shell & 27/35 & 27/37 & $-4.2$ & $+0$/$-0$ & $+2$/$-0$ & Same 27 groups; Lotus Blossom and Scattered Spider gained the first link only. \\
+\bottomrule
+\end{tabular}
+\end{table*}

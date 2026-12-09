@@ -2,5 +2,6 @@
 !.gitignore
 !main.tex
 !body.tex
+!appendix.tex
 !refs.bib
 !README.md

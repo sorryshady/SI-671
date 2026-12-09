@@ -1,431 +1,454 @@
-\section{Introduction and prior
-work}\label{introduction-and-prior-work}
+\section{Introduction}\label{sec:intro}
 
-ATT\&CK associations can help organize detection coverage: if documented
-groups that use technique A usually also use B, a defender who sees A
-has reason to look for B. These associations are mined from published
-reports, however, rather than from a census of attacks. A release can
-add groups, alter technique definitions or edit links, so a change in a
-mined association may reflect the catalog rather than the attackers.
-Comparing raw counts without accounting for these changes can conflate
-documentation coverage with a different pattern among the same groups.
+MITRE ATT\&CK is a public catalog of what attackers have been seen doing. It lists \emph{techniques}, such as PowerShell or Spearphishing Link, and \emph{groups}, such as APT28, and it links a group to a technique when a published report documents the group using it. Security teams use these links to decide what to watch for. If documented groups that use technique A usually also use B, a defender who sees A has reason to look for B.
 
-Rahman and Williams~\cite{rahman2022} apply association-rule mining and network
-analysis to group and malware technique records. Al-Shaer, Spring and
-Christou~\cite{alshaer2020} use hierarchical clustering to infer technique
-associations from APT and software records. Those studies establish
-useful analytical approaches; this project examines how selected
-associations compare across two pinned snapshots. It does not claim that
-cross-version analysis is absent from the literature. Its scope is
-Enterprise ATT\&CK v15.1 (2024) and v18.0 (2025), direct
-group-to-technique documentation, and the specific selected cohort
-described below.
+That reasoning treats the catalog as a record of attacker behavior. It is really a record of \emph{documentation}. Links are written by analysts from published reports rather than from a census of attacks, and MITRE revises the catalog with each release. A release can add groups, alter technique definitions or edit links, so a change in a mined association may reflect the catalog rather than the attackers.
 
-The research question is: \textbf{How do documented technique
-associations compare across these releases once catalog membership and
-shared-group link changes are separated?} Three complementary views
-answer different parts: exact count accounting, sensitivity to
-reweighting shared groups, and comparison with randomized graphs
-preserving profile sizes and technique popularity.
+One example shows the problem. Malicious Link and Spearphishing Link are documented together for 39 groups in release v15.1 and for 39 groups in release v18.0. The count looks perfectly stable. It is not the same 39 groups. Among groups present in both releases, APT28 and Ember Bear lost the pairing, and two groups new to the catalog, RedCurl and TA577, brought the total back up. An analyst comparing only the totals would report that nothing happened.
 
-\section{Data and methods}\label{data-and-methods}
+The research question is: \textbf{How do documented technique associations compare across these releases once catalog membership and shared-group link changes are separated?} Four views answer different parts of it:
 
-\subsection{Data construction and
-selection}\label{data-construction-and-selection}
+\begin{enumerate}
+\item \textbf{Count accounting.} Split each change in a pair's count into a part from groups entering or leaving the catalog and a part from edits to groups present in both releases (Section~\ref{sec:accounting}).
+\item \textbf{Resampling.} Check how sensitive each pair's change in support and lift is to which shared groups are counted (Section~\ref{sec:bootstrap}).
+\item \textbf{Randomized references.} Compare each count with graphs that keep every group's profile size and every technique's popularity but shuffle who uses what (Section~\ref{sec:null}).
+\item \textbf{Source records.} Trace changed links back to individual records to see what kind of edit produced them (Section~\ref{sec:records}).
+\end{enumerate}
 
-The sources are the versioned MITRE STIX JSON files~\cite{mitre151,mitre180},
-identified by SHA-256 in \nolinkurl{data/validation.json}. Active means
-neither \texttt{revoked} nor \nolinkurl{x_mitre_deprecated}; this filter
-applies to both nodes and relationships. Groups are active
-\texttt{intrusion-set} objects; techniques are active
-\texttt{attack-pattern} objects, including subtechniques. Only active,
-direct group-to-technique \texttt{uses} relationships survive UUID
-joins. External IDs use the exact \texttt{mitre-attack} source. Pairs
-are deduplicated; indirect software/campaign paths are excluded.
-Complete node tables retain isolates.
+The main findings are as follows. The most frequent pairs largely persist: 89 of the top 100 recur, and 84 of the 111 compared pairs stay within the chosen margins. That persistence is narrow, because it comes from a small set of very common techniques. Most growth in pair counts comes from the catalog adding groups. And many of the links that disappeared were not withdrawn at all: 57 of 81 were relabelled to a different technique.
+
+The scope is Enterprise ATT\&CK v15.1 (2024) and v18.0 (2025), direct group-to-technique documentation, and the selected set of pairs described below.
+
+\section{Related work}\label{sec:related}
+
+\textbf{Mining ATT\&CK.} ATT\&CK has a large research literature, surveyed by Al-Sada, Sadighian and Oligeri~\cite{alsada2024}. Two studies are closest to this one. Rahman and Williams~\cite{rahman2022} apply association-rule mining and network analysis to group and malware technique records. Al-Shaer, Spring and Christou~\cite{alshaer2020} use hierarchical clustering to infer technique associations from APT and software records. Both establish useful ways to find associations in the catalog. This project asks a different question: once an association has been found in one release, how does it compare in a later one, and what produced the difference? It does not claim that cross-version analysis is absent from the literature.
+
+\textbf{Association rules.} The project uses the market-basket setting introduced by Agrawal, Imieli\'nski and Swami~\cite{agrawal1993}: a group is a basket, and each documented technique is an item. Support and confidence are easy to read but can mislead, because two popular items will often appear together by chance. Brin, Motwani and Silverstein~\cite{brin1997} moved beyond support and confidence by testing whether items are statistically dependent. Tan, Kumar and Srivastava~\cite{tan2002} showed that different interestingness measures can rank the same patterns differently, so no single one is right for every task. This report therefore gives support and lift together and never relies on one alone.
+
+\textbf{Comparing patterns between datasets.} Dong and Li~\cite{dong1999} define \emph{emerging patterns} as itemsets whose support rises sharply from one dataset to another. That approach takes a difference in support as the thing to discover. Here the difference is the starting point, and the work is to explain it: did the support change because the set of baskets changed, because the contents of the same baskets changed, or because an item was renamed?
+
+\textbf{Randomized references.} Gionis et al.~\cite{gionis2007} assess data mining results by swap randomization, which shuffles a 0/1 matrix while keeping every row and column total. This project uses the same idea on the group--technique graph. It answers a precise question: is a pair seen together more often than popularity and profile size alone would produce? For communities, modularity optimization is known to have a resolution limit~\cite{fortunato2007} and many near-equal solutions~\cite{good2010}, which is why the community results here are treated as context rather than as a main finding.
+
+\section{Data}\label{sec:data}
+
+\subsection{Construction}
+
+The sources are the versioned MITRE STIX JSON files~\cite{mitre151,mitre180}, identified by SHA-256 in \nolinkurl{data/validation.json}. STIX is the standard format MITRE publishes the catalog in. Each group, technique and link is a separate record with its own permanent identifier.
+
+A record is \emph{active} if it is neither \texttt{revoked} nor \nolinkurl{x_mitre_deprecated}; this filter applies to groups, techniques and links. Groups are active \texttt{intrusion-set} objects. Techniques are active \texttt{attack-pattern} objects, including subtechniques. Only active, direct group-to-technique \texttt{uses} links are kept. Duplicates are removed, and indirect paths through software or campaigns are excluded, so a technique counts for a group only when MITRE links the two directly. Groups and techniques with no links are kept in the tables.
+
+Table~\ref{tab:data} summarizes both releases. They share 148 active group IDs and 636 active technique IDs. A shared ID means the same catalog entry, not necessarily the same description or meaning. Each group is one basket containing its documented techniques, and a group with no links still counts in the denominator.
 
 \begin{table}[t]
-\caption{Active nodes and direct group--technique links per release.}
+\caption{Active nodes and direct group--technique links per release. Isolated counts groups with no links; mean and median are links per group.}
 \label{tab:data}
 \small
-\begin{tabular}{@{}lrrrr@{}}
+\begin{tabular}{@{}lrrrrrr@{}}
 \toprule
-Release & Groups & Techniques & Links & Isolated groups \\
+Release & Groups & Techniques & Links & Isolated & Mean & Median \\
 \midrule
-15.1 & 149 & 637 & 3,387 & 6 \\
-18.0 & 172 & 691 & 4,362 & 4 \\
+v15.1 & 149 & 637 & 3,387 & 6 & 22.7 & 14.0 \\
+v18.0 & 172 & 691 & 4,362 & 4 & 25.4 & 16.5 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Table~\ref{tab:data} summarizes both releases.
+\subsection{How the catalog changed}\label{sec:catalog}
 
-The releases share 148 active group IDs and 636 active technique IDs.
-Stable IDs define correspondence, not necessarily stable descriptions or
-semantics. Each group is a transaction containing its documented
-techniques; an empty transaction still contributes to the denominator.
+Between the releases the catalog gained 975 links, about 29\%. Table~\ref{tab:links} shows where they came from. The 24 new groups bring 619 links, which is most of the growth. One group, Bouncing Golf, left, and it had no links. Among the 148 shared groups, 437 links were added and 81 removed, so 3,306 of the original 3,387 links (97.6\%) are still there.
 
-Within each release, unordered distinct-technique pairs are ranked by
-descending number of groups containing both, with ascending canonical ID
-tuples breaking ties. The first 100 per release yield a union of 111.
-Selection uses raw co-occurrence, not lift, and uses both observed
-releases. In v15.1 the cutoff is 25 groups: 97 pairs exceed it and three
-of nine tied pairs are selected. In v18.0 the cutoff is 30: 84 exceed it
-and all 16 tied pairs are included. No alternative tie-policy analysis
-was performed. Evidence: \nolinkurl{results/pair_summary.json}.
+\begin{table}[t]
+\caption{From 3,387 links to 4,362. A relabelled record keeps its identifier and group but points to a different technique, so it removes one link and adds another.}
+\label{tab:links}
+\small
+\begin{tabular}{@{}p{5cm}rr@{}}
+\toprule
+Step & Change & Running total \\
+\midrule
+Links in v15.1 & & 3,387 \\
+Record relabelled: link to the old technique removed & $-57$ & 3,330 \\
+Record no longer present & $-24$ & 3,306 \\
+Record relabelled: link to the new technique added & $+57$ & 3,363 \\
+New record for a shared group & $+380$ & 3,743 \\
+Records for the 24 new groups & $+619$ & 4,362 \\
+\bottomrule
+\end{tabular}
+\end{table}
 
-\subsection{Exact count accounting and association
-metrics}\label{exact-count-accounting-and-association-metrics}
+The edits to shared groups are concentrated. Eighty-six of the 148 have exactly the same techniques in both releases. Three groups, Volt Typhoon, Ember Bear and Mustang Panda, received 133 of the 437 additions, and Ember Bear alone accounts for 16 of the 81 removals. This matters later: a change among shared groups is often a change in how thoroughly a few groups are documented.
 
-For a pair, let \(F_r\) count all active groups containing both
-techniques in release \(r\). If both technique IDs are shared, let
-\(M_r\) restrict this count to shared groups. Then
+\subsection{Selecting pairs}
 
+Within each release, every unordered pair of distinct techniques is ranked by how many groups have both, with technique IDs breaking ties. The first 100 from each release give a union of \textbf{111 pairs}, which are fixed for the rest of the analysis. Selection uses raw co-occurrence, not lift, and uses both releases. In v15.1 the cutoff is 25 groups: 97 pairs exceed it and three of nine tied pairs are selected. In v18.0 the cutoff is 30: 84 exceed it and all 16 tied pairs are included. No alternative tie-policy analysis was performed.
+
+The 111 pairs involve only 31 different techniques. PowerShell appears in 26 of the pairs, Ingress Tool Transfer in 21 and Malicious File in 16. Table~\ref{tab:top} lists the most common techniques. Selecting by frequency was a deliberate choice, since a pair seen in three groups cannot support any comparison, but it means the cohort describes the catalog's most popular techniques and little else. Section~\ref{sec:robust} measures how much this matters.
+
+\begin{table}[t]
+\caption{The eleven techniques that make up either release's top ten, with the number of groups documented using each.}
+\label{tab:top}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+ID & Technique (v18.0 name) & v15.1 & v18.0 \\
+\midrule
+T1105 & Ingress Tool Transfer & 76 & 85 \\
+T1204.002 & Malicious File & 79 & 84 \\
+T1059.001 & PowerShell & 69 & 83 \\
+T1588.002 & Tool & 66 & 79 \\
+T1566.001 & Spearphishing Attachment & 72 & 77 \\
+T1059.003 & Windows Command Shell & 60 & 71 \\
+T1036.005 & Match Legitimate Resource Name or Location & 50 & 59 \\
+T1071.001 & Web Protocols & 47 & 56 \\
+T1547.001 & Registry Run Keys / Startup Folder & 50 & 55 \\
+T1082 & System Information Discovery & 46 & 55 \\
+T1053.005 & Scheduled Task & 44 & 54 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Methods}\label{sec:methods}
+
+\subsection{Association measures}
+
+Suppose there are \(N\) groups, \(n_A\) of them have technique A, \(n_B\) have B, and \(n_{AB}\) have both. Then
+\begin{equation}
+\text{support}=\frac{n_{AB}}{N},\quad
+\text{conf}(A\to B)=\frac{n_{AB}}{n_A},\quad
+\text{lift}=\frac{N\,n_{AB}}{n_A\,n_B}.
+\label{eq:measures}
+\end{equation}
+
+Support is the share of groups with both techniques. Confidence is the share of A's groups that also have B, so it has a direction. Lift compares the observed overlap with what independence would give: 1 means no association, and 2 means twice as often as expected.
+
+For example, take LSASS Memory (A) and PowerShell (B) among the 148 shared groups in v15.1. Thirty-four groups have A, 69 have B, and 28 have both. Support is \(28/148=0.189\). Confidence from A to B is \(28/34=0.824\), which looks strong. But PowerShell is common anyway, at \(69/148=0.466\), so lift is only \(0.824/0.466=1.77\). Confidence alone would overstate this pair.
+
+If neither technique is absent but no group has both, lift is zero. If either technique is absent, lift is undefined. Full-release measures use \(N=149\) or \(172\); matched measures use the \(N=148\) shared groups.
+
+\subsection{Count accounting}\label{sec:accounting}
+
+For a pair, let \(F_r\) count all groups with both techniques in release \(r\), and let \(M_r\) count only the shared groups. The change in the total splits exactly into two parts:
 \begin{equation}
 \begin{aligned}
 F_{18}-F_{15} &= \underbrace{(F_{18}-M_{18})-(F_{15}-M_{15})}_{\text{catalog contribution}}\\
-&\quad+\underbrace{M_{18}-M_{15}}_{\text{common-link contribution}}.
+&\quad+\underbrace{M_{18}-M_{15}}_{\text{common-link contribution}}
 \end{aligned}
 \label{eq:decomp}
 \end{equation}
 
-For release-exclusive technique pairs, \(M_r=0\) is bookkeeping and the
-matched comparison is ineligible, not a zero-valued matched support.
-This convention assigns simultaneous group/technique turnover once to
-the catalog residual. The identity is accounting, not causal
-attribution, and it is not applied to support ratios. All 40,234 pairs
-observed in either release passed the identity and matched-count bounds.
-All 111 selected pairs involve shared technique IDs, so their catalog
-residuals concern group membership turnover.
+The \emph{catalog contribution} comes from groups that are in only one release. The \emph{common-link contribution} comes from edits to groups in both. For Malicious Link and Spearphishing Link, \(F_{15}=39\), \(M_{15}=39\), \(F_{18}=39\) and \(M_{18}=37\). The catalog contribution is \((39-37)-(39-39)=+2\) and the common-link contribution is \(37-39=-2\). They cancel, which is how the total stayed at 39.
 
-For \(N\) group profiles, support is \(n_{AB}/N\), directional
-confidence is \(n_{AB}/n_A\), and symmetric lift is
-\(Nn_{AB}/(n_A n_B)\). Zero joint count with positive marginals gives
-zero lift; a zero marginal makes lift undefined. Full metrics use
-\(N=149\) or \(172\); matched metrics use \(N=148\).
+If a pair involves a technique found in only one release, \(M_r\) is set to zero for bookkeeping and the matched comparison is marked ineligible, not treated as a real zero. The identity is accounting, not a causal claim, and it is not applied to support ratios. All 40,234 pairs observed in either release passed the identity and bounds checks. All 111 selected pairs use shared techniques, so their catalog contributions come only from groups entering or leaving.
 
-\subsection{Paired group resampling and practical
-bands}\label{paired-group-resampling-and-practical-bands}
+\subsection{Paired resampling and practical bands}\label{sec:bootstrap}
 
-For the fixed 111 pairs, 4,000 paired bootstrap draws reweight the same
-148 shared group IDs in both releases and every pair. PCG64 seed
-67120261202 and a recorded multiplicity-matrix hash make the draws
-reproducible. Each draw recomputes support and lift;
-linear-interpolation 2.5th and 97.5th percentiles of the new-minus-old
-differences form pointwise intervals. Lift intervals require defined
-observed values and at least 3,960 jointly defined draws; all real pairs
-had 4,000.
+An observed change might depend heavily on a few groups. To measure that, the 148 shared groups are resampled 4,000 times with replacement~\cite{efron1979}. The draws are \emph{paired}: each one uses the same groups with the same weights in both releases and for every pair, so the two releases differ only in their links. Each draw recomputes support and lift, and the 2.5th and 97.5th percentiles of the change form an interval. A fixed seed (PCG64, 67120261202) makes the draws reproducible. Lift intervals require at least 3,960 defined draws; all pairs had 4,000.
 
-Before examining output, absolute practical bands were set to
-\(\pm0.05\) support (five percentage points) and \(\pm0.25\) lift units.
-A pair is \textbf{within both bands} only if both entire intervals lie
-in their respective closed bands; \textbf{beyond a band} if either
-entire interval lies strictly beyond its band; otherwise it is
-\textbf{inconclusive}. Undefined lift takes priority as unestimable.
-These are analyst-chosen sensitivity labels, not a calibrated joint
-equivalence test. Containing zero alone does not establish stability.
-The results concern 111 symmetric pairs, not 222 independent directional
-tests.
+Before looking at any output, two margins were set for a change large enough to matter: \(\pm0.05\) in support (five percentage points) and \(\pm0.25\) in lift. Each pair then gets one label:
+\begin{itemize}
+\item \textbf{Within both bands}: both whole intervals lie inside their margins.
+\item \textbf{Beyond a band}: at least one whole interval lies outside its margin.
+\item \textbf{Inconclusive}: anything else. An interval crosses a margin, so the data do not settle it.
+\end{itemize}
 
-\subsection{Degree-preserving references and
-communities}\label{degree-preserving-references-and-communities}
+If lift is undefined the pair is labelled unestimable instead. These labels are chosen by the analyst. They are not a formal equivalence test. An interval that contains zero is not enough to call a pair stable, because a very wide interval also contains zero.
 
-For each full release, a simple bipartite group-technique graph
-preserves every node's degree, including isolates. Four seeded chains
-start from sorted observed edges. Each attempt independently samples two
-edge indices with replacement and swaps technique endpoints only when
-groups and techniques differ and neither cross edge exists; invalid
-proposals stay. Burn-in is 20 times the edge count in attempts, with one
-edge-count of attempts between 128 retained states per chain: 512 states
-per release. Every retained state is checked for exact degrees, node
-universes, edge count and uniqueness. Pair counts are compared with
-nearest-rank empirical null quantiles, using strict observed-count
-greater than the 95th percentile.
+\subsection{Randomized references}\label{sec:null}
 
-For technique graphs, an edge exists when at least one group documents
-both techniques. Its Jaccard weight is \(c_{ij}/(d_i+d_j-c_{ij})\),
-where \(d_i\) is technique i's group count. Binary overlap is edge
-intersection/union; weighted overlap is summed minimum/summed maximum
-weight, missing weights zero. Matched overlap restricts both groups and
-techniques before recomputing weights.
+Two popular techniques will overlap in many groups even if they have nothing to do with each other. To find out how much overlap popularity alone would produce, each release's links are shuffled so that every group keeps its number of techniques and every technique keeps its number of groups~\cite{gionis2007}. One step picks two links at random, say group 1 with technique X and group 2 with technique Y, and swaps the techniques, unless the swap would repeat an existing link. Invalid swaps are skipped.
 
-Louvain modularity optimization~\cite{blondel2008}, implemented in NetworkX 3.4.2,
-fits positive-degree nodes with resolution 1, threshold \(10^{-7}\) and
-seed 67120261202. Isolates are appended as singleton bookkeeping
-communities. Local community labels are not matched across releases.
-Adjusted Rand index (ARI) compares observed partitions only on shared
-techniques nonisolated in both graphs.
+Four separate chains run per release. Each starts from the real links, makes 20 attempted swaps per link to move away from them, then saves 128 shuffled graphs with one attempted swap per link between saves, for 512 graphs per release. Every saved graph is checked to confirm that all totals are unchanged. A pair is flagged when its real count is strictly above the 95th percentile of its 512 shuffled counts.
 
-Observed global weighted modularity \(Q\) is the sum of each community's
-contribution \(q_c=w_c/W-(k_c/(2W))^2\), with internal weight \(w_c\),
-weighted degree sum \(k_c\) and total edge weight \(W\). Community
-references replay states 8,16,\ldots,128 from each prior chain,
-independently projecting and refitting all 64 graphs per release. Global
-\(Q\) is compared with null \(Q_{95}\); each nonisolated observed
-\(q_c\) with the null maximum-community-\(q\) 95th percentile. Isolates
-are untested. These size-sensitive, optimized-partition comparisons are
-exploratory.
+\subsection{Communities}
 
-\section{Findings}\label{findings}
+The technique graph connects two techniques if at least one group has both. The connection is weighted by Jaccard similarity, \(c_{ij}/(d_i+d_j-c_{ij})\), where \(c_{ij}\) is the number of groups with both and \(d_i\) is the number with technique \(i\). Louvain modularity optimization~\cite{blondel2008,newman2004}, implemented in NetworkX 3.4.2, finds groups of techniques more connected to each other than to the rest (resolution 1, threshold \(10^{-7}\), seed 67120261202). Techniques with no connections are left out of fitting and counted separately.
+
+Modularity \(Q\) sums each community's contribution \(q_c=w_c/W-(k_c/(2W))^2\), where \(w_c\) is the weight inside the community, \(k_c\) is its total weighted degree and \(W\) is the total weight of the graph. Sixty-four of the shuffled graphs per release are put through the same steps. The real \(Q\) is compared with their 95th percentile, and each real \(q_c\) with the 95th percentile of the largest \(q_c\) in each shuffled graph. Adjusted Rand index (ARI)~\cite{hubert1985} measures how far the two releases agree on which techniques belong together, where 1 is perfect agreement and 0 is chance level.
+
+\subsection{Robustness and record-level checks}
+
+Three separate checks test whether the resampling result depends on how the data were set up: replacing every subtechnique with its parent, removing the most common techniques, and raising the minimum support. Each one changes a single thing, and the checks are not combined.
+
+Two record-level analyses look at the source itself. First, the 20 largest confidence changes (ten increases, ten decreases) were read in the STIX files, with two groups examined per case. Second, every v15.1 link record was looked up in v18.0 by its identifier. If the identifier is still active but points to a different technique, the record was \emph{relabelled}. This second analysis was added after the planned analysis was finished, prompted by what the case review found, so it is descriptive and was not specified in advance.
+
+\section{Findings}\label{sec:findings}
+
+\subsection{Similar totals can conceal different contributions}
+
+Of the 111 pairs, 105 increase in total count, four are unchanged and two decrease. On its face this says that nearly every association is growing. The accounting says otherwise. Summed over the 111 pairs, counts rise by 477, of which 365 (77\%) come from the catalog contribution and 112 (23\%) from shared groups. Most of the apparent growth is the catalog adding groups.
+
+Figure~\ref{fig:decomp} shows every pair. Both parts are nonzero for 75 pairs: in 58 they point the same way and in 17 they point in opposite directions. Another 32 changed only through the catalog, two only through shared groups, and two not at all. The 17 opposing pairs, shaded in the figure, all have a \emph{growing} catalog contribution and a \emph{shrinking} common-link contribution. Two of them cancel exactly. A reader of the totals would miss that direction completely.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{decomposition.pdf}
+\caption{The two contributions to each pair's change in count. Numbers give how many of the 111 pairs fall at each point. In the shaded region the shared groups lost the pairing while new groups added to it.}
+\Description{Bubble chart of catalog contribution against common-link contribution, with 17 pairs in a shaded region below zero.}
+\label{fig:decomp}
+\end{figure}
+
+Table~\ref{tab:pairs} lists named examples. Malicious File with Spearphishing Attachment is the most common pair in either release, and its gain of four is entirely new groups: the same 70 shared groups' count did not move. PowerShell with Windows Command Shell gains seven in total even though the shared groups \emph{lost} one. Scheduled Task with PowerShell, the largest increase in the table at nine, gets a third of its gain from shared groups.
+
+\begin{table*}[t]
+\caption{Selected pairs. Total counts use all groups; matched counts use the 148 shared groups.}
+\label{tab:pairs}
+\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{Total} & \multicolumn{2}{c}{Matched} & \multicolumn{2}{c}{Contribution} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-7}
+Pair & v15.1 & v18.0 & v15.1 & v18.0 & Catalog & Links \\
+\midrule
+Malicious File / Spearphishing Attachment & 70 & 74 & 70 & 70 & $+4$ & $0$ \\
+PowerShell / Ingress Tool Transfer & 49 & 56 & 49 & 50 & $+6$ & $+1$ \\
+Ingress Tool Transfer / Malicious File & 53 & 54 & 53 & 52 & $+2$ & $-1$ \\
+PowerShell / Windows Command Shell & 43 & 50 & 43 & 42 & $+8$ & $-1$ \\
+Scheduled Task / PowerShell & 36 & 45 & 36 & 39 & $+6$ & $+3$ \\
+Ingress Tool Transfer / Tool & 43 & 51 & 43 & 47 & $+4$ & $+4$ \\
+Malicious Link / Spearphishing Link & 39 & 39 & 39 & 37 & $+2$ & $-2$ \\
+Malicious File / Spearphishing Link & 34 & 34 & 34 & 32 & $+2$ & $-2$ \\
+Spearphishing Attachment / Spearphishing Link & 33 & 32 & 33 & 31 & $+1$ & $-2$ \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Most pairs are stable within the chosen margins}
+
+With the catalog effect removed, 84 of the 111 pairs are within both bands and 27 are inconclusive. None is beyond a band and none is unestimable. Figure~\ref{fig:bootstrap} shows one pair of each kind, and Figure~\ref{fig:intervals} shows all 111 intervals.
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.75\textwidth]{../figures/rule_bootstrap.png}
-\caption{Paired-bootstrap differences with separate support and lift
-units. Shading marks the analyst-chosen practical bands; points are
-observed differences and bars are pointwise 95\% percentile intervals.
-Illustrative category-based selection is not evidence of calibrated
-joint or postselection coverage.}
-\Description{Two panels of interval plots showing new-minus-old differences in support and lift for example pairs, with shaded practical bands.}
+\includegraphics[width=0.75\textwidth]{rule_bootstrap.png}
+\caption{The first pair, in ID order, with each label: LSASS Memory / PowerShell (within both bands) and Data from Local System / PowerShell (inconclusive). Shading marks the practical bands.}
+\Description{Two panels of interval plots showing changes in support and lift for two example pairs, with shaded practical bands.}
 \label{fig:bootstrap}
 \end{figure*}
 
+LSASS Memory with PowerShell is a typical stable pair. Its matched count goes from 28 to 30. Support changes by \(2/148\approx0.014\), with interval [0, 0.034], and lift changes by \(-0.053\), with interval [\(-0.164\), 0.029]. Both intervals fit inside the bands. Support rises while lift falls slightly, because both techniques also became more common on their own, so a little more overlap was expected anyway.
 
-\subsection{Similar totals can conceal different
-contributions}\label{similar-totals-can-conceal-different-contributions}
+Data from Local System with PowerShell is inconclusive. Its support interval [0.007, 0.054] runs just past the \(+0.05\) margin. The interval excludes zero, so the change is visible, but it may or may not be large enough to matter.
 
-Of the 111 selected pairs, 105 increase in full group count, four are
-unchanged and two decrease. Both contributions are nonzero for 75 pairs:
-58 share a sign and 17 oppose. Another 32 are catalog-only, two
-common-link-only and two neither. Two unchanged totals conceal opposing
-contributions.
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.82\textwidth]{intervals.pdf}
+\caption{Resampling intervals for all 111 pairs, each panel sorted by its own change. Shading marks the practical bands. Points are observed changes and bars are pointwise 95\% percentile intervals, with no joint or post-selection guarantee.}
+\Description{Two panels of 111 horizontal intervals for change in support and change in lift, most inside shaded bands.}
+\label{fig:intervals}
+\end{figure*}
 
-Scheduled Task/PowerShell (T1053.005/T1059.001) rises from 36 to 45: +6
-catalog and +3 common links, with matched count 36 to 39. Malicious
-Link/Spearphishing Link (T1204.001/T1566.002) stays at 39: +2 catalog
-offsets -2 common links, with matched count 39 to 37. Thus equal totals
-do not identify an unchanged shared-group pattern. Evidence:
-\nolinkurl{results/pair_decomposition.csv}.
+The inconclusive pairs fail in two distinct ways. Twelve miss only the support band, 13 miss only the lift band and two miss both. The 14 support misses are all on the upper side: these pairs may have grown by more than five points. The 15 lift misses are mostly on the lower side, 12 against three. The two patterns are different questions about the same data, and they call for different responses. A pair that misses on support may be becoming more common, while a pair that misses on lift may be becoming less distinctive.
 
-\subsection{Operational stability is narrower than an unchanged
-number}\label{operational-stability-is-narrower-than-an-unchanged-number}
+The lift misses also reveal a side effect of the method. A margin of \(\pm0.25\) is the same size for every pair, but it is 23\% of a lift of 1.1 and only 7\% of a lift of 3.6. The strongest associations therefore have the hardest time being called stable. Malicious Link with Spearphishing Link has the highest lift of any pair in both releases, 3.61 and then 3.51, and its lift interval of [\(-0.47\), 0.22] is far too wide for the band. Of the 16 pairs with v15.1 lift of at least 1.9, only five are within both bands. Inconclusive here often means strong and based on few groups, rather than changing.
 
-Eighty-four pairs are within both chosen bands and 27 are inconclusive;
-none is beyond a band or unestimable. LSASS Memory/PowerShell
-(T1003.001/T1059.001) has matched count 28 to 30. Its support change is
-\(2/148\approx0.01351\), with interval {[}0,0.03378{]}; lift change is
--0.05345, with interval {[}-0.16445,0.02861{]}. Both intervals fit
-inside the chosen bands. This is an operational within-band example, not
-a proof of behavioral stability.
+\subsection{The count of 84 depends on the margins}
 
-The 84 depends on the analyst-chosen margins, so it should always be
-quoted with them. Re-classifying the stored intervals (without new
-resampling) gives 48, 71, 84, 90 and 96 within-band pairs for support
-margins of 0.03, 0.04, 0.05, 0.06 and 0.10 (lift fixed at 0.25), and 50,
-73, 84, 92 and 97 for lift margins of 0.15, 0.20, 0.25, 0.35 and 0.50
-(support fixed at 0.05). No pair is beyond a band under any of these
-margins; the margin choice only moves pairs between ``within'' and
-``inconclusive.''
+Because the margins were chosen by the analyst, the 84 should always be quoted with them. Figure~\ref{fig:margins} re-labels the stored intervals under other margins, without new resampling. Support margins of 0.03, 0.04, 0.05, 0.06 and 0.10 give 48, 71, 84, 90 and 96 stable pairs. Lift margins of 0.15, 0.20, 0.25, 0.35 and 0.50 give 50, 73, 84, 92 and 97. The curves are steep below the chosen values and flatten above them. Halving a margin would change the story, and doubling one would not. Under every margin listed, no pair is beyond a band: the choice only moves pairs between stable and inconclusive.
 
-Data from Local System/PowerShell (T1005/T1059.001) is inconclusive: its
-support interval {[}0.00676,0.05405{]} crosses the +0.05 boundary
-despite excluding zero. Figure~\ref{fig:bootstrap} illustrates the first canonical pair in
-each nonempty estimable category, following the prespecified selection
-rule. Evidence: \nolinkurl{results/rule_bootstrap.csv} and
-\nolinkurl{results/rule_bootstrap_summary.json}.
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{margins.pdf}
+\caption{How many of the 111 pairs (dotted line) are within both bands as one margin varies. The other margin is held at its chosen value.}
+\Description{Two rising curves that flatten past the chosen margins.}
+\label{fig:margins}
+\end{figure}
 
+\subsection{Some pairs are common only because their parts are common}
 
-\subsection{Graph references add context, not significance
-claims}\label{graph-references-add-context-not-significance-claims}
+In each release, 45 of the 111 pairs are above their 95th percentile in the randomized graphs (Figure~\ref{fig:null}). Thirty-nine are above it in both releases, and 51 in at least one. The other 60 pairs are never above it: they made the top 100, but their counts are no higher than popularity and profile size can produce.
 
-For each release separately, 45 of 111 observed counts exceed its
-empirical null 95th percentile. Malicious Link/Spearphishing Link has
-observed count 39 in each; null means are 16.8945 and 18.5859, with 95th
-percentiles 21 and 23. These are empirical graph-reference quantiles,
-not confidence intervals or simultaneous bands.
+Malicious Link with Spearphishing Link is the clearest example of a real excess. Its count is 39 in both releases, against randomized means of 16.9 and 18.6 and 95th percentiles of 21 and 23. Malicious File with Spearphishing Attachment is larger still, at 74 in v18.0 against a mean of 47.9. Both make sense: they are the two ways of delivering something by email and the two things a victim then does with it. By contrast, many pairs that include PowerShell or Ingress Tool Transfer sit close to the diagonal, because those techniques are in almost half of all profiles.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.85\textwidth]{pair_null.pdf}
+\caption{Observed pair counts against the mean of 512 randomized graphs that keep profile sizes and technique popularity. Points on the dashed line occur as often as popularity alone would give. The percentiles are references, not significance tests.}
+\Description{Two scatter plots of observed against randomized mean counts for each release, with 45 highlighted points above the diagonal in each.}
+\label{fig:null}
+\end{figure*}
+
+This view and the previous one answer different questions, and a pair can pass one and fail the other. Malicious Link with Spearphishing Link is far above its reference, yet inconclusive under resampling. It is a strong association whose \emph{change} cannot be pinned down.
+
+\subsection{Communities agree only moderately}
+
+Both releases have more community structure than the randomized graphs (Table~\ref{tab:graph}, Figure~\ref{fig:comm}). In each release only one community exceeds the randomized reference for the largest community, and it is the biggest one: 160 techniques in v15.1 and 158 in v18.0. In both it contains the five most common techniques in the catalog, namely Malicious File, Ingress Tool Transfer, Spearphishing Attachment, PowerShell and Tool. The structure that stands out is therefore the same popular core that dominates the 111 pairs.
 
 \begin{table}[t]
-\caption{Technique-graph community results against degree-preserving null references.}
+\caption{Technique-graph community results against randomized references.}
 \label{tab:graph}
 \small
 \begin{tabular}{@{}lrr@{}}
 \toprule
-Graph measure & v15.1 & v18.0 \\
+Measure & v15.1 & v18.0 \\
 \midrule
-Nonisolated fitted communities & 8 & 9 \\
-Singleton projected isolates & 216 & 203 \\
-Observed modularity $Q$ & 0.30878 & 0.27420 \\
-Empirical null $Q_{95}$ & 0.25427 & 0.22638 \\
-Null maximum-community $q_{95}$ & 0.06529 & 0.06078 \\
+Communities found & 8 & 9 \\
+Techniques with no connections & 216 & 203 \\
+Observed modularity \(Q\) & 0.309 & 0.274 \\
+Randomized \(Q\), 95th percentile & 0.254 & 0.226 \\
+Randomized largest \(q_c\), 95th percentile & 0.065 & 0.061 \\
+Communities above that reference & 1 & 1 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Table~\ref{tab:graph} reports the community comparison.
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.85\textwidth]{communities.pdf}
+\caption{Left: modularity of 64 randomized graphs per release, with the observed value dashed. Right: each community's contribution, with the randomized reference dotted (gray v15.1, blue v18.0). Community numbers are not matched between releases.}
+\Description{Histogram of randomized modularity with observed values to the right, and a bar chart of community contributions.}
+\label{fig:comm}
+\end{figure*}
 
-One fitted community per release exceeds the null maximum-q reference;
-the other seven/eight do not. Full binary/weighted edge overlap is
-0.68571/0.54563; matched overlap is 0.79516/0.67690. ARI is 0.56923 on
-415 jointly nonisolated shared techniques; 221 shared IDs are excluded.
-The higher matched overlaps describe a restricted comparison, not a
-causal estimate of catalog-growth effects. Evidence:
-\nolinkurl{results/pair_null.csv},
-\nolinkurl{results/community_summary.json} and
-\nolinkurl{results/community_contributions.csv}.
+Agreement between releases is moderate. ARI is 0.569 on the 415 shared techniques connected in both graphs. The two graphs share 69\% of their connections, or 55\% when weighted by strength. Restricted to shared groups and techniques, these rise to 80\% and 68\%. The rise fits with catalog growth being a large part of the difference, but it compares different sets of nodes, so it does not measure that effect.
 
-Finite-chain diagnostics passed their prespecified checks. Pair-trace
-maximum split-Rhat values were 1.02064/1.02035 (threshold 1.10), with no
-constant signals; maximum early/late edge-retention differences were
-0.00240/0.00187 (threshold 0.02). Community \(Q\) and maximum-\(q\)
-diagnostics separately remained below 1.20. Passing heuristic checks
-does not establish convergence, uniformity or independent samples. No
-escalation was used.
+Diagnostics on the shuffling passed their preset checks. The largest split-\(\widehat{R}\) value for pair counts was 1.021, below the limit of 1.10 set for this project, and community diagnostics stayed below their limit of 1.20. These limits are loose: the 1.01 recommended for simulation studies~\cite{vehtari2021} would not be met. Passing does not prove that the chains fully converged.
 
-\subsection{Separate sensitivity checks change the eligible
-question}\label{separate-sensitivity-checks-change-the-eligible-question}
+\subsection{Stability does not survive removing popular techniques}\label{sec:robust}
 
-Parent collapse follows each release's active \texttt{subtechnique-of}
-relationships, not ID prefixes. Full profiles are collapsed and
-deduplicated before intersecting transformed universes. Among the 111
-originals, 107 comparable aliases represent only 79 unique parent pairs;
-four become self-pairs. Fifty-one of 79 unique parent results are within
-both bands, corresponding to 76 of 107 original aliases. Duplicated
-aliases are not independent observations.
+Table~\ref{tab:robust} summarizes the three checks. They do not agree, and the disagreement is informative.
 
-Removing the union of release-specific top-ten frequency lists excludes
-11 technique IDs and leaves only two original pairs; both remain
-baseline-inconclusive. Support thresholds 0.05/0.10/0.20 require counts
-8/15/30 in both releases and retain 111/111/56 originals. At the last
-cutoff, 49 are within bands and seven inconclusive. Filtering leaves
-survivor metrics unchanged by construction.
+\begin{table}[t]
+\caption{Separate robustness checks on the 111 pairs: how many are left, and how many of those are within both bands or inconclusive.}
+\label{tab:robust}
+\small
+\begin{tabular}{@{}>{\raggedright}p{3.9cm}rrr@{}}
+\toprule
+Check & Left & Within & Inconcl. \\
+\midrule
+Baseline & 111 & 84 & 27 \\
+Subtechniques replaced by parents (unique pairs) & 79 & 51 & 28 \\
+Either release's top-ten techniques removed & 2 & 0 & 2 \\
+Minimum support 0.05 & 111 & 84 & 27 \\
+Minimum support 0.10 & 111 & 84 & 27 \\
+Minimum support 0.20 & 56 & 49 & 7 \\
+\bottomrule
+\end{tabular}
+\end{table}
 
-No original pair has a within-band baseline and comparable within-band
-parent result while also surviving frequency removal and all support
-cutoffs. This strict zero-retention result is driven by the fixed
-frequency-heavy cohort's eligibility, not proof that all associations
-are unstable. The checks were separate, not a factorial transformation,
-and did not rerun prior null/community conclusions. Evidence:
-\nolinkurl{results/robustness_crosswalk.csv} and
-\nolinkurl{results/robustness_summary.json}.
+Replacing subtechniques with their parents leaves 107 comparable pairs, which reduce to 79 unique ones; the other four become a technique paired with itself. Fifty-one of the 79 are stable, or 65\% against 76\% at baseline. Raising the minimum support only removes pairs, so the ones left keep their labels.
 
-\subsection{A source-record edit explains an observed confidence
-change}\label{a-source-record-edit-explains-an-observed-confidence-change}
+Removing popular techniques is the severe test. The two top-ten lists together cover 11 techniques, and dropping them leaves two pairs out of 111: Malicious Link with Spearphishing Link, and Visual Basic with Spearphishing Link. Both are inconclusive. Every stable pair includes at least one of the 11 most common techniques. This does not show that associations among rarer techniques are unstable. It shows that this cohort, chosen by frequency, cannot say anything about them.
 
-Twenty purposefully selected confidence-change extremes were inspected
-in local STIX records: ten increases and ten decreases, one orientation
-per distinct selected pair. Exact rational confidence differences
-determine orientation and ranking; two deterministic group witnesses per
-case expose numerator and antecedent-denominator churn. These cases are
-not a representative sample.
+\subsection{Many lost links are relabelled records}\label{sec:records}
 
-In case R18, Web Protocols to System Information Discovery (T1071.001 to
-T1082) falls from \(29/47\) to \(27/47\). All 47 groups retained Web
-Protocols. For two of those groups, Chimera and Confucius, the same
-active relationship identifiers that pointed to T1082 in v15.1 point to
-Local Storage Discovery (T1680) in v18.0. Those edits account for both
-lost joint memberships. This is an observed confidence change explained
-by documented retargeting; it is not a beyond-band finding or evidence
-that the groups stopped using a technique. The complete identifiers and
-case-specific interpretations are in
-\nolinkurl{results/changed_rule_dossiers.json} and
-\nolinkurl{report/changed_rule_review.md}. The inspection read local
-source records and citation metadata, not the publications linked by
-those records.
+The case review suggested that some changes were edits to the catalog's own labels. Table~\ref{tab:cases} gives six of the 20 cases, chosen to show the different ways a confidence value can move. Appendix~\ref{sec:appendix} lists all 20.
 
-\section{Limitations and
-conclusions}\label{limitations-and-conclusions}
+\begin{table*}[t]
+\caption{Six of the 20 reviewed confidence changes, among the 148 shared groups. Fractions are groups with both techniques over groups with the first.}
+\label{tab:cases}
+\small
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Case & Rule & v15.1 & v18.0 & What changed in the records \\
+\midrule
+R03 & Web Protocols \(\to\) Tool & 27/47 & 30/47 & Same 47 groups; three gained Tool \\
+R10 & PowerShell \(\to\) Match Legitimate Name & 31/69 & 36/72 & More groups with both; more with PowerShell \\
+R12 & Malicious Link \(\to\) Spearphishing Link & 39/39 & 37/40 & Two groups lost the pair; two others gained Malicious Link only \\
+R16 & Scheduled Task \(\to\) Windows Command Shell & 32/44 & 32/47 & Same 32 groups; the denominator grew \\
+R18 & Web Protocols \(\to\) System Information Discovery & 29/47 & 27/47 & Two records relabelled \\
+R19 & Scheduled Task \(\to\) Registry Run Keys & 29/44 & 29/47 & Same 29 groups; the denominator grew \\
+\bottomrule
+\end{tabular}
+\end{table*}
 
-Three conclusions follow. First, the most frequent documented pairings
-are largely persistent between v15.1 and v18.0: 89 of 100 top pairs
-recur, and 84 of the 111 compared pairs stay within the chosen margins
-on shared groups. Second, that persistence is narrow: it rests on a
-small set of very common techniques, since frequency exclusion leaves
-only two pairs and the 0.20 support cutoff retains 56. Third, raw totals
-and confidence values are unreliable signals of change on their own:
-equal totals can conceal offsetting contributions, and a confidence
-decline can come from denominator growth or a retargeted source record
-rather than an operational change. For analysts using ATT\&CK
-associations, the practical recommendation is to decompose a count by
-group membership and read the underlying relationship records before
-treating an association change as evidence about attackers. Neither the
-84 within-band labels nor the 89/100 top-pair overlap establishes
-unchanged attacker behavior.
+R16 and R19 fall without any group losing the pairing: three more groups were documented using Scheduled Task, so the denominator grew. R12 ends a perfect 39 out of 39. R18 is the most striking. All 47 groups kept Web Protocols. The two that left the numerator, Chimera and Confucius, have records with the same identifier in both releases, but in v15.1 those records point to System Information Discovery (T1082) and in v18.0 to Local Storage Discovery (T1680), a technique created in September 2025. The records were moved to a newer, more specific technique. Nothing in them says that either group stopped doing anything.
 
-ATT\&CK is a documentation catalog; missing links mean undocumented, not
-non-use. Groups are not established random population samples. Selection
-uses both full releases and favors frequent techniques and large
-profiles. Pointwise bootstrap intervals have no calibrated joint,
-equivalence, simultaneous or postselection guarantee. Null draws are
-finite and correlated; optimized community scores depend on resolution,
-seed and community size. ID correspondence does not ensure unchanged
-semantics. Sensitivity of null/community conclusions and alternate tie
-policies were not assessed. No campaign-recovery outcome is reported;
-that optional proposal objective was dropped under its stated time
-fallback.
+That raised a wider question: how often does this happen? Checking every record gives a clear answer. Of the 81 links that shared groups lost, \textbf{57 (70\%) are relabelled records}, spread over 44 groups. In all 57 the group stayed the same and only the technique changed. The other 24 have no such explanation, and 16 of the 81 removals belong to one group, Ember Bear.
 
-Three follow-up studies would address these limits: select pairs in one
-release and evaluate an untouched later release; track relationship UUID
-retargeting separately from genuinely added/deleted records across
-several versions; and evaluate detection-oriented predictions on dated,
-independently sourced incidents or campaigns with group leakage
-controlled. Additional community seeds/resolutions and selection-aware
-uncertainty would test the current descriptive conclusions. Such studies
-require new validation rather than stronger wording about the present
-evidence.
+Table~\ref{tab:relabel} shows that most relabelling is tidying within a technique family: 52 of the 57 keep the same parent technique. The largest case is DLL Side-Loading (T1574.002), which was revoked and whose links now point to the broader DLL entry (T1574.001). Only five move to a different parent, and four of those are the same T1082 to T1680 edit seen in R18.
 
-\section{Reproducibility, software and
-attribution}\label{reproducibility-software-and-attribution}
+\begin{table}[t]
+\caption{What the 57 relabelled records changed to.}
+\label{tab:relabel}
+\small
+\begin{tabular}{@{}>{\raggedright}p{2.7cm}r>{\raggedright\arraybackslash}p{4cm}@{}}
+\toprule
+Kind of edit & Records & Most frequent example \\
+\midrule
+Parent to one of its subtechniques & 26 & Account Manipulation, T1098 \(\to\) T1098.007 (7) \\
+Between subtechniques of one parent & 24 & DLL Side-Loading, T1574.002 \(\to\) T1574.001 (19) \\
+Subtechnique to its parent & 2 & T1036.005 \(\to\) T1036 (1) \\
+To a different parent & 5 & T1082 \(\to\) T1680 (4) \\
+\bottomrule
+\end{tabular}
+\end{table}
 
-Code, results and run instructions are at
-\url{https://github.com/sorryshady/SI-671}. To reproduce everything,
-install Python 3.12.3 and run \texttt{python3}
-\nolinkurl{scripts/clean_reproduce.py} from the repository root; the
-README also lists each step separately, and
-\nolinkurl{notebooks/pair_inspection.ipynb} lets a reader inspect any
-technique pair. The repository includes an editable pair-inspection
-notebook, verified downloader, pinned dependencies, tests and scripts.
-The one command creates a fresh
-environment without system packages and an allowlisted temporary source
-tree, downloads both pinned releases, runs the complete pipeline, and
-executes the notebook in its own private kernel. The latest run, on
-December 9, passed 31 tests and 19 artifact comparisons against the
-committed results: 17 were byte-identical; two differed only in
-narrowly validated metadata, the actual validation date and temporary
-raw-directory argument.
-A separate recomputation from the raw STIX files, written without
-importing any project code, reproduced every headline figure in this
-paper: the node and link counts, the 89/111 pair overlap, the 39/39 and
-39/37 counts, the R18 retargeting, and the two pairs surviving frequency
-exclusion. No numerical, version, figure or scientific fields were
-normalized. \nolinkurl{data/delivery_validation.json} records the runtime,
-commands, source hashes, per-artifact comparisons and notebook
-semantics. The default notebook independently displays the 39/39 total,
-39/37 matched counts, +2/-2 components and null references; other
-editable inputs recompute their own explanation, with
-unavailable/undefined values distinguished from zero.
+These few edits weigh heavily on the pairs. Across the 111, shared groups lost a pairing 63 times and gained one 175 times. Of the 63 losses, \textbf{27 come from the four T1082 edits} (Chimera, Confucius, ToddyCat and Volt Typhoon) and another \textbf{27 come from Ember Bear} alone. Everything else contributes nine. So four relabelled records and one re-documented group account for 54 of the 63 losses, or 86\%. A popular technique takes part in many pairs, so a single edit is counted many times over. Seventeen pairs show a net loss among shared groups; without Ember Bear it would be 12.
 
-The stdlib metric functions passed hand calculations and eight actual
-mlxtend comparisons (24 values, maximum error \(4.44\times10^{-16}\)
-versus tolerance \(10^{-12}\)). NumPy supports paired resampling;
-NetworkX and scikit-learn provide Louvain and ARI; Matplotlib produces Figure~\ref{fig:bootstrap}. Exact versions and dependency pins accompany the code.
-File paths in this paper are relative to the repository root.
+\section{Discussion}\label{sec:discussion}
 
-MITRE owns the source data and trademarks. Original source notices are
-Copyright 2015-2024 and Copyright 2015-2025, The MITRE Corporation. The
-applicable upstream license and these distinct release notices accompany
-downloads; \nolinkurl{scripts/MITRE-LICENSE.txt} and
-\nolinkurl{scripts/license_source.json} retain the retrieved license and
-its hash/origin. The license reference is given in \cite{mitrelicense}. Public data
-availability does not make the source public domain.
+\textbf{What the stability result means.} Two statements are both true. The most popular ATT\&CK pairs are very stable between these releases, and that fact is much less interesting than it sounds. The pairs were chosen for being popular, 60 of the 111 are never more common than popularity predicts, and removing 11 techniques leaves almost nothing. A team that built detection rules from the top pairs in v15.1 would not have had to change much for v18.0, but largely because those rules say that common techniques are common.
 
-\section{AI use and contributions}\label{ai-use-and-contributions}
+\textbf{Which pairs are worth attention.} Combining the views gives a better answer than any one alone. A pair above its randomized reference in both releases carries information beyond popularity, and 39 of the 111 qualify. Within those, the resampling label says whether the association has held steady, and the record check says whether an apparent change is real. Malicious Link with Spearphishing Link is a useful pair by this standard even though its stability is inconclusive, while a stable pair that only reflects two popular techniques is not.
 
-Generative AI assisted this project, as the course permits with
-citation. Akhil Nishad chose the question and scope, made the analysis
-decisions, reviewed the generated
-code, results and text, found and fixed issues in them, and is
-responsible for the submitted work.
+\textbf{What catalog edits do to mined rules.} The relabelling result is the one most likely to apply elsewhere. Someone who mines each release separately and compares the rules would see 63 lost pairings and might read them as groups dropping techniques. At least 27 come from a single kind of edit, moving records from System Information Discovery to Local Storage Discovery. The same problem should be expected in any curated dataset with versions, such as medical codes, product categories or library subject headings: when the labels are revised, a pattern can vanish without anything in the world changing.
 
-\textbf{OpenAI Codex} (GPT-family coding agents) set up the repository
-boilerplate and function skeletons and tests, which the student reviewed
-and revised. It was also used to check results against the data.
+\textbf{Practical advice for analysts.} The results suggest four steps before reporting that an ATT\&CK association changed:
+\begin{enumerate}
+\item Split the change by group membership. If it comes from the catalog contribution, the catalog grew.
+\item Compare the count with a randomized reference. If it is not above the reference, popularity is enough to explain it.
+\item Look up the link records by identifier. If a record still exists under a different technique, it was relabelled.
+\item Check how many groups are responsible. If it is one or two, read their entries.
+\end{enumerate}
+None of these needs more than the public STIX files.
 
-\textbf{Anthropic Claude} helped with background research for the
-proposal, and in the final week evaluated the project, designed the
-video slides, revised the narration, edited this report, and re-verified
-the pipeline with a fresh clean reproduction and an independent
-recomputation of the headline figures from the raw MITRE files.
+\section{Limitations}\label{sec:limits}
 
-Model-assisted checks are described as ``independent'' only in the sense
-that they did not reuse the production code; they are not human peer
-review.
+\textbf{The catalog is not behavior.} A missing link means undocumented, not unused. Nothing here establishes that attackers changed or did not change, and neither the 84 stable pairs nor the 89 recurring pairs should be read that way.
+
+\textbf{Selection.} Pairs were chosen for frequency using both releases, which favors common techniques and groups with long profiles, and makes persistence more likely. Ties at the cutoff were broken by ID, and other tie rules were not tested.
+
+\textbf{Resampling.} The 148 groups are not a random sample of attackers, so the intervals measure sensitivity to reweighting these groups rather than uncertainty about a wider population. They are pointwise: with 111 pairs and two measures, some would cross a margin by chance, and no correction is applied. Groups may also share reporting sources, which the resampling ignores.
+
+\textbf{Randomized graphs.} The shuffled graphs are finite and correlated with each other. Community results also depend on the resolution, the seed and the community size, and other settings were not tried.
+
+\textbf{Record-level analysis.} This was added after the planned work. It detects relabelling only where the identifier was kept. If MITRE deleted a record and wrote a replacement, it is counted as one removal and one addition, so 57 is a lower bound. The 20 reviewed cases were extremes, not a sample, and the reports they cite were not read.
+
+\textbf{Scope.} Only two releases are compared, so nothing can be said about rates of change or about the releases between them. The proposal included an optional campaign-recovery check, which was dropped under its stated time fallback.
+
+\section{Follow-up studies}\label{sec:followup}
+
+Each limitation suggests a concrete next step.
+
+\textbf{1. Choose pairs in one release and test them in another.} Here the pairs were selected using both releases. A cleaner design would select and fix them using v15.1 only, write down predictions, and evaluate them on a release published afterwards. Selecting by lift or by distance above the randomized reference, instead of raw count, would bring in rarer techniques that this cohort cannot describe.
+
+\textbf{2. Follow relabelling across every release.} The record check needs no tuning and could be run on each consecutive pair of ATT\&CK releases. That would show whether relabelling comes in bursts, which techniques are revised most, and how much of the apparent change in published ATT\&CK mining is editorial. It could also produce a \emph{corrected} comparison, in which v15.1 links are rewritten with v18.0 labels before any pattern is mined.
+
+\textbf{3. Test against dated incidents.} The question defenders care about is whether knowing A helps find B. That needs independent incident reports with dates. Rules mined from releases before a date would be scored on incidents after it, keeping every incident from a given group on one side of the split so that a group's own history cannot leak into its test. A baseline that always predicts the most popular techniques would be essential, since this project shows how strong popularity is.
+
+\textbf{4. Improve the stability measure.} A relative margin, such as a change in log lift, would stop the method from penalizing strong associations. Selection-aware intervals would correct for testing 111 pairs chosen from the same data, and several seeds and resolutions would show which communities are dependable.
+
+\section{Conclusion}\label{sec:conclusion}
+
+This project compared documented technique associations in ATT\&CK v15.1 and v18.0 after separating growth of the catalog from edits to groups in both. Three conclusions follow. First, the most frequent pairings largely persist: 89 of the top 100 recur, and 84 of 111 stay within the chosen margins. Second, that persistence is narrow. It rests on a small set of very common techniques, and removing them leaves two pairs. Third, totals and confidence values are unreliable signals of change on their own. Equal totals can hide opposite movements, a confidence value can fall because its denominator grew, and 57 of the 81 links that shared groups lost were relabelled rather than withdrawn.
+
+The practical recommendation is simple: before reading a change in an ATT\&CK association as a change in attackers, check which groups make up the count, and read the underlying records.
+
+\section{Reproducibility and software}\label{sec:repro}
+
+\textbf{How to run it.} Code, results and instructions are at \url{https://github.com/sorryshady/SI-671}. With Python 3.12.3 installed, run the following from the repository root:
+
+\begin{verbatim}
+python3 scripts/clean_reproduce.py
+\end{verbatim}
+
+This creates a fresh environment, downloads both pinned releases, runs the full pipeline and tests, executes the notebook, and compares the output with the committed results. The README lists each step separately. The figures added to this report and the record-level counts come from one further script, which takes the folder holding the two downloaded releases:
+
+\begin{verbatim}
+python3 scripts/report_figures.py RAW_DIRECTORY
+\end{verbatim}
+
+\textbf{How to inspect it.} The notebook \nolinkurl{notebooks/pair_inspection.ipynb} lets a reader enter any two techniques and see their counts, contributions and randomized reference. It opens on Malicious Link and Spearphishing Link. The files behind each result are in \nolinkurl{results/}, and the full review of the 20 cases is in \nolinkurl{report/changed_rule_review.md}. File paths in this paper are relative to the repository root.
+
+\textbf{Validation.} The latest clean run, on December 9, passed 31 tests and 19 comparisons with the committed results. Seventeen files were byte-identical, and two differed only in the run date and a folder name. A separate recomputation from the raw files, written without importing project code, reproduced the headline counts. The association measures also matched hand calculations and the mlxtend library. The record-level script checks its own totals against the main pipeline, but it was not part of the clean run or the separate recomputation.
+
+\textbf{Software and data.} NumPy supports the resampling, NetworkX and scikit-learn provide Louvain and ARI, and Matplotlib draws the figures; exact versions are pinned in the repository. MITRE owns the source data and trademarks: Copyright 2015--2024 and 2015--2025, The MITRE Corporation. The license (\nolinkurl{scripts/MITRE-LICENSE.txt}) and release notices accompany the downloads.
+
+\section{Contributions and AI use}\label{sec:ai}
+
+Akhil Nishad is the only author. Generative AI assisted this project, as the course permits with citation. Akhil Nishad chose the question and scope, directed the analysis, reviewed the generated code, results and text, and is responsible for the submitted work.
+
+\textbf{OpenAI Codex} (GPT-family coding agents) set up the repository boilerplate, function skeletons and tests. Akhil Nishad filled in the analysis logic. Codex was also used to check results against the data.
+
+\textbf{Anthropic Claude} helped with background research for the proposal, designed the video slides, revised the narration, helped write and edit this report, wrote the script for some figures (\nolinkurl{scripts/report_figures.py}), and re-verified the pipeline and headline figures.
+
+Checks made with these tools did not reuse the production code, but they are not human peer review.

@@ -1,16 +1,18 @@
 # ACM conference-format version of the report
 
-Two-column ACM `sigconf` layout (the format KDD and most data-mining venues use), built from the same text as `../report.md`.
+Two-column ACM `sigconf` layout (the published conference format). This is the submitted report: it extends the shorter text in `../report.md` to meet the 10 to 15 page requirement.
 
 - `main.tex`: title block, abstract, CCS concepts, keywords
-- `body.tex`: sections 1 to 6 (converted from `../report.md`)
+- `body.tex`: all sections
+- `appendix.tex`: the 20 reviewed rule changes
 - `refs.bib`: references in BibTeX, rendered with `ACM-Reference-Format`
 
 Build (needs TeX Live with the `acmart` class):
 
 ```sh
 cd report/acm
-latexmk -pdf main.tex
+python3 ../../scripts/report_figures.py RAW_DIRECTORY   # figures, run once
+latexmk -pdf main.tex   # or: tectonic main.tex
 cp main.pdf ../SI671-final-report-acm.pdf
 ```
 
