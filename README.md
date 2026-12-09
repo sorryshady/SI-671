@@ -4,7 +4,7 @@ Course project on how technique-to-technique associations across documented grou
 
 Start with [memory bank/README.md](memory%20bank/README.md) and [memory bank/Current progress.md](memory%20bank/Current%20progress.md). Repository rules are in [AGENTS.md](AGENTS.md).
 
-**Final deliverables** · [Read the report](report/SI671-final-report.pdf) · [Open the timed narration](video/script.md) · [Present the six slides](video/slides.html) ([PDF](video/SI671-video-visuals.pdf)) 
+**Final deliverables** · [Read the report](report/SI671-final-report-acm.pdf) · [Open the timed narration](video/script.md) · [Present the six slides](video/slides.html) ([PDF](video/SI671-video-visuals.pdf)) 
 
 Estimated preparation is **91%**. Analysis, clean reproduction, report review and presentation materials are complete. The remaining milestone is to rehearse, record and check the five-minute video. [Progress tracker](memory%20bank/Progress%20tracker.md)
 
