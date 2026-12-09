@@ -1,0 +1,44 @@
+\documentclass[sigconf,nonacm]{acmart}
+\usepackage{booktabs}
+\settopmatter{printacmref=false}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+\pagestyle{plain}
+\setlength{\emergencystretch}{2em}
+\def\UrlBreaks{\do\/\do\_\do\.\do\-}
+
+\begin{document}
+
+\title{Stable Patterns or Changing Documentation?}
+\subtitle{Technique Associations across Enterprise ATT\&CK v15.1 and v18.0}
+
+\author{Akhil Nishad}
+\affiliation{%
+  \institution{University of Michigan}
+  \department{School of Information}
+  \city{Ann Arbor}
+  \state{Michigan}
+  \country{USA}}
+
+\begin{abstract}
+Malicious Link and Spearphishing Link are documented together for 39 threat groups in both Enterprise ATT\&CK v15.1 and v18.0, yet the two 39s are not the same groups: two newly catalogued groups offset two shared groups that lost the pairing. This project separates such catalog-membership effects from changes among the 148 groups present in both releases. Of each release's 100 most frequent technique pairs, 89 overlap, giving 111 pairs to compare. Under paired resampling of the shared groups, 84 pairs stay within prespecified support/lift margins and 27 are inconclusive; none clearly moves beyond a margin. That stability is concentrated in a few popular techniques: excluding the top-ten techniques of either release leaves only two of the 111 pairs, both inconclusive. Source inspection shows how documentation can masquerade as change: one confidence decline is fully explained by two relationship records that kept their identifiers but were retargeted to a different technique. The results describe how catalog documentation persists and changes; they do not establish unchanged or changed attacker behavior.
+\end{abstract}
+
+\begin{CCSXML}
+<ccs2012>
+<concept><concept_id>10002951.10003227.10003351</concept_id><concept_desc>Information systems~Data mining</concept_desc><concept_significance>500</concept_significance></concept>
+<concept><concept_id>10002978.10002997</concept_id><concept_desc>Security and privacy~Intrusion/anomaly detection and malware mitigation</concept_desc><concept_significance>300</concept_significance></concept>
+</ccs2012>
+\end{CCSXML}
+\ccsdesc[500]{Information systems~Data mining}
+\ccsdesc[300]{Security and privacy~Intrusion/anomaly detection and malware mitigation}
+
+\keywords{MITRE ATT\&CK, association rules, threat intelligence, dataset versioning, bootstrap, community detection}
+
+\maketitle
+
+\input{body}
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{refs}
+
+\end{document}
